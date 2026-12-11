@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -118,7 +120,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 
     _selectedRegionId ??= profile?.regionId;
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.surface,
       appBar: AppHeader(
         title: 'Buat Postingan',

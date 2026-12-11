@@ -1,3 +1,5 @@
+import '../../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../models/evacuation_point.dart';
@@ -29,11 +31,7 @@ class FacilityCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.card),
         child: Container(
           padding: const EdgeInsets.all(AppSpacing.base),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: AppColors.border),
-          ),
+          decoration: AtlasSurfaces.card(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

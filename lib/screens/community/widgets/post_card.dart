@@ -1,3 +1,5 @@
+import '../../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../models/community_post.dart';
@@ -45,18 +47,7 @@ class PostCard extends StatelessWidget {
     final firstImage = post.images.isNotEmpty ? post.images.first : null;
 
     return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AtlasSurfaces.card(),
       clipBehavior: Clip.antiAlias,
       child: Material(
         color: Colors.transparent,

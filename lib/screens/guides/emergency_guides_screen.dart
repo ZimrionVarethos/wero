@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,7 +55,7 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
     final goBagState = ref.watch(goBagChecklistProvider);
     final totalGoBag = OfflineGuideService.defaultGoBagItems.length;
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.canvasBlue,
       appBar: const AppHeader(title: 'Panduan Darurat'),
       body: Column(

@@ -26,6 +26,7 @@ import '../screens/operations/volunteer_tasks_screen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/statistics_screen.dart';
 import '../screens/system/app_state_screen.dart';
+import '../screens/simulation/volcano_tour_screen.dart';
 
 abstract final class AppRoutes {
   static const String onboarding = '/';
@@ -46,6 +47,7 @@ abstract final class AppRoutes {
   static const String moderation = '/moderation';
   static const String bmkgQuakes = '/bmkg-quakes';
   static const String connectionLost = '/connection-lost';
+  static const String volcanoTour = '/volcano-tour';
 }
 
 class RouterNotifier extends ChangeNotifier {
@@ -78,6 +80,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           state.matchedLocation == AppRoutes.onboardingRegion;
 
       final publicInformation =
+          state.matchedLocation == AppRoutes.volcanoTour ||
           state.matchedLocation == '/magma' ||
           state.matchedLocation.startsWith('/magma/');
 
@@ -95,6 +98,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(
+        path: AppRoutes.volcanoTour,
+        builder: (context, state) => const VolcanoTourScreen(),
+      ),
       GoRoute(
         path: '/volunteer-tasks',
         builder: (context, state) => const VolunteerTasksScreen(),

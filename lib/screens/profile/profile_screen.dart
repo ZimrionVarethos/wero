@@ -1,3 +1,6 @@
+import '../../widgets/cards/app_card.dart';
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,59 +89,71 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final profileAsync = ref.watch(userProfileProvider);
     final regionsAsync = ref.watch(regionsListProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       appBar: AppHeader(showBackButton: context.canPop()),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.pagePadding),
         children: [
-          Center(
-            child: CircleAvatar(
-              radius: 40,
-              backgroundColor: AppColors.canvasBlue,
-              child: Text(
-                (user?.email != null && user!.email!.isNotEmpty)
-                    ? user.email![0].toUpperCase()
-                    : 'U',
-                style: AppTextStyles.displayEmphasis.copyWith(fontSize: 32),
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.base),
-          profileAsync.when(
-            data: (p) => Column(
+          AppCard(
+            child: Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      p?.displayName ?? 'Pengguna',
-                      style: AppTextStyles.screenTitle,
+                Center(
+                  child: CircleAvatar(
+                    radius: 40,
+                    backgroundColor: const Color(0xFFFFE4D2),
+                    child: Text(
+                      (user?.email != null && user!.email!.isNotEmpty)
+                          ? user.email![0].toUpperCase()
+                          : 'U',
+                      style: AppTextStyles.displayEmphasis.copyWith(
+                        fontSize: 32,
+                      ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.edit_outlined, size: 18),
-                      onPressed: () => _editDisplayName(p),
-                    ),
-                  ],
+                  ),
                 ),
-                Text(
-                  user?.email ?? 'Belum masuk akun',
-                  style: AppTextStyles.caption,
+                const SizedBox(height: AppSpacing.base),
+                profileAsync.when(
+                  data: (p) => Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              p?.displayName ?? 'Pengguna',
+                              style: AppTextStyles.screenTitle,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.edit_outlined, size: 18),
+                            onPressed: () => _editDisplayName(p),
+                          ),
+                        ],
+                      ),
+                      Text(
+                        user?.email ?? 'Belum masuk akun',
+                        style: AppTextStyles.caption,
+                      ),
+                    ],
+                  ),
+                  loading: () => const AppFeedbackCard(
+                    kind: AppFeedbackKind.loading,
+                    title: 'Memuat profil',
+                    message: 'Mengambil nama dan wilayah pantauan.',
+                    compact: true,
+                  ),
+                  error: (_, _) => AppFeedbackCard(
+                    kind: AppFeedbackKind.error,
+                    title: 'Profil belum dapat dimuat',
+                    message: 'Coba lagi untuk mengambil data akun.',
+                    onRetry: () => ref.invalidate(userProfileProvider),
+                    compact: true,
+                  ),
                 ),
               ],
-            ),
-            loading: () => const AppFeedbackCard(
-              kind: AppFeedbackKind.loading,
-              title: 'Memuat profil',
-              message: 'Mengambil nama dan wilayah pantauan.',
-              compact: true,
-            ),
-            error: (_, _) => AppFeedbackCard(
-              kind: AppFeedbackKind.error,
-              title: 'Profil belum dapat dimuat',
-              message: 'Coba lagi untuk mengambil data akun.',
-              onRetry: () => ref.invalidate(userProfileProvider),
-              compact: true,
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
@@ -159,6 +174,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   p?.regionName ??
                   'Belum memilih wilayah';
               return ListTile(
+                tileColor: AppColors.surfaceWhite,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.card),
                   side: const BorderSide(color: AppColors.border),
@@ -201,6 +217,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
           const SizedBox(height: AppSpacing.base),
           ListTile(
+            tileColor: AppColors.surfaceWhite,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadius.card),
               side: const BorderSide(color: AppColors.border),

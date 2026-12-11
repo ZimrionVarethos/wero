@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../atlas_scaffold.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -23,22 +23,9 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = BorderSide(
-      color: borderColor ?? AppColors.borderNeutral,
-      width: 1.0,
-    );
-
-    final decoration = BoxDecoration(
-      color: backgroundColor ?? AppColors.surfaceWhite,
-      borderRadius: BorderRadius.circular(AppRadius.card),
-      border: Border.fromBorderSide(border),
-      boxShadow: const [
-        BoxShadow(
-          color: Color(0x0A000000),
-          blurRadius: 8,
-          offset: Offset(0, 2),
-        ),
-      ],
+    final decoration = AtlasSurfaces.card(
+      color: backgroundColor,
+      accent: borderColor,
     );
 
     if (onTap != null) {

@@ -11,3 +11,7 @@ FCM, Mapbox, dan Gemini adalah runtime opsional; default proyek menggunakan inbo
 Aset gambar/ilustrasi lama, font, dan konten edukasi memerlukan catatan pencipta/sumber dan lisensi. Font di prototipe menyertakan OFL.txt. Jangan menganggap ilustrasi lama otomatis MIT karena README lama pernah menampilkan badge MIT.
 
 CA Supabase di web/certs adalah trust anchor publik, diperoleh dari https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt; bukan kredensial.
+
+Plus Jakarta Sans pada aplikasi Flutter dibundel di `assets/fonts/` (14 varian normal/italic). Sumber file mengikuti manifest hash `google_fonts` 6.3.3; seluruh SHA-256 diverifikasi pada unduhan. Lisensi SIL Open Font License 1.1 ada pada `assets/fonts/OFL.txt` dan didaftarkan ke Flutter LicenseRegistry. Sumber keluarga font dan lisensi: https://github.com/google/fonts/tree/main/ofl/plusjakartasans. Laporan integritas ada pada `docs/security/bundled-fonts.json`.
+
+Geometri gunung rekaan pada tur 3D dibentuk oleh kode lokal proyek. Ringkasan istilah edukasi merujuk pada glosarium Volcano Hazards Program USGS: https://www.usgs.gov/glossary/volcano-hazards-program-glossary. Model tidak menggunakan elevasi atau zona bahaya gunung nyata.

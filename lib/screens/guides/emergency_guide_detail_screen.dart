@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../models/emergency_guide.dart';
@@ -16,7 +18,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.canvasBlue,
       appBar: AppHeader(title: guide.title),
       body: SingleChildScrollView(

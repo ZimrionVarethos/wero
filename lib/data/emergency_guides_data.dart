@@ -84,8 +84,7 @@ const List<EmergencyGuide> defaultEmergencyGuides = [
     title: 'Protokol Evakuasi Cepat Tsunami',
     category: GuideCategory.tsunami,
     iconName: 'tsunami',
-    summary:
-        'Penyelamatan diri pasca gempa besar pesisir (Golden Time 20 Menit).',
+    summary: 'Panduan kesiapsiagaan dan keselamatan untuk wilayah pesisir.',
     emergencyNumbers: ['112 (Darurat)', '115 (Basarnas)'],
     phases: [
       GuidePhase(

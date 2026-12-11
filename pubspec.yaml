@@ -1,5 +1,5 @@
 name: wero
-description: "Wero — Activity tracking fitness app prototype."
+description: "Wero - pantauan geologi, kesiapsiagaan, dan koordinasi bantuan."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -38,6 +38,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/atlas/
+    - assets/fonts/
     - logodantulisan.png
     - logo.png
     - ornamen.png

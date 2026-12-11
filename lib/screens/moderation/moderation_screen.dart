@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -100,7 +102,7 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen>
   Widget build(BuildContext context) {
     final pendingAsync = ref.watch(pendingReportsProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.canvasBlue,
       appBar: AppHeader(
         title: 'Moderasi Komunitas',

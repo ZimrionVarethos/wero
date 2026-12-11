@@ -131,3 +131,11 @@ flutter test
 Sinkronisasi terjadwal berada di `.github/workflows/magma_sync.yml`. Atur GitHub Actions secrets `WERO_BACKEND_URL` dan `WERO_CRON_SECRET` sesuai deployment. Uji timeout, retry, dan kuota dengan stub lokal; jangan membebani API panitia.
 
 Komentar penjelas kode telah dibersihkan untuk handoff. Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.
+
+## Desain mobile dan tur gunung 3D
+
+Layar konten menggunakan latar Atlas bersama dengan warna krem, kontur halus, panel navy/oranye, radius kartu, input, dan tipografi yang konsisten. Template splash/onboarding tetap menggunakan desain Atlas yang sudah ada. Komponen utama ada di `lib/widgets/atlas_scaffold.dart`, `atlas_section_hero.dart`, dan `cards/app_card.dart`.
+
+Tur native tersedia di `/volcano-tour`, dapat dibuka dari Beranda, Explore, dan Pantauan MAGMA. Pengguna dapat memutar/memperbesar model, mengatur ulang sudut, memilih enam bagian, serta menjeda ilustrasi abu/awan panas/lahar. Model dan font dibundel sehingga tur tidak membutuhkan API atau koneksi setelah aplikasi terpasang. Tur menggunakan gunung rekaan dan bukan prakiraan erupsi, peta kawasan rawan, atau penetapan rute evakuasi.
+
+Font Plus Jakarta Sans dibundel dalam `assets/fonts/` dengan lisensi SIL OFL. Lihat [catatan desain mobile](docs/MOBILE_DESIGN.md) untuk struktur renderer, sumber edukasi, dan pemeriksaan layout.

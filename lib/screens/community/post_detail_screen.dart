@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -85,7 +87,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
     final currentUser = ref.watch(currentUserProvider);
     final isAuthor = currentUser?.id == widget.post.authorId;
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.surface,
       appBar: AppHeader(
         title: 'Detail Postingan',

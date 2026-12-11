@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-11T12:06:44.312Z",
+  "checkedAt": "2026-12-11T16:16:31.199Z",
   "webUnitTests": 19,
-  "flutterUnitTests": 10,
+  "flutterUnitTests": 28,
   "webLint": "passed",
   "webTypecheck": "passed-via-production-build",
   "flutterAnalyze": "passed-no-issues",
@@ -22,11 +22,12 @@
     "sdkPackagesExcluded": true
   },
   "publicArtifactSecretScan": {
+    "checkedAt": "2026-12-11T16:14:58.025Z",
+    "filesScanned": 131,
+    "apkEntriesScanned": 84,
     "passed": true,
-    "filesScanned": 128,
-    "apkEntriesScanned": 83,
-    "legacyDemoPasswordChecked": true,
-    "negativeControl": "Old APK was detected; rebuilt APK passed"
+    "unexpectedFiles": [],
+    "valuesPrinted": false
   },
   "sourceSecretScan": {
     "checkedAt": "2026-12-11T12:04:05.202Z",
@@ -45,8 +46,8 @@
   },
   "apk": {
     "path": "web/public/wero.apk",
-    "bytes": 71975253,
-    "sha256": "5baa62b6a2c759502a66ca285d3ffa24ff665a1885ed3fc85c61e06e02ac74be"
+    "bytes": 72660092,
+    "sha256": "d62255322227f968c38ca57ed27a79284172b06d8576a717733a5e50da052652"
   },
   "comments": "Explanatory comments removed from owned source; necessary tooling directives and generated third-party/license notices preserved",
   "gitDiffCheck": "passed",
@@ -57,5 +58,6 @@
     "Family contacts/check-in tables are absent from repository migrations; no simulated success or sample family fallback is used",
     "APK uses demo debug signing; iOS build not run on this Windows host"
   ],
-  "scope": "Code review, unit tests, read-only query planning, rollback RLS fixtures, package advisories and configured-secret artifact scan; not a guarantee of absence of all vulnerabilities"
+  "scope": "Code review, unit tests, read-only query planning, rollback RLS fixtures, package advisories and configured-secret artifact scan; not a guarantee of absence of all vulnerabilities",
+  "mobileDesignReport": "docs/security/mobile-design-validation.json"
 }

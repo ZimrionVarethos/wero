@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,7 +64,7 @@ class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
   Widget build(BuildContext context) {
     final quakesAsync = ref.watch(recentBmkgQuakesProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.canvasBlue,
       appBar: const AppHeader(title: 'Gempa BMKG'),
       body: Column(

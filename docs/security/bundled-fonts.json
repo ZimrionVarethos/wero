@@ -1,0 +1,78 @@
+{
+  "checkedAt": "2026-12-11T15:53:49.999Z",
+  "family": "Plus Jakarta Sans",
+  "license": "SIL-OFL-1.1",
+  "licenseSource": "https://github.com/google/fonts/tree/main/ofl/plusjakartasans",
+  "files": [
+    {
+      "name": "PlusJakartaSans-ExtraLight.ttf",
+      "bytes": 63380,
+      "sha256": "18957f66e783faa14c9aa99f338d8184a801b007b9a42e4483200d34a8aa89d1"
+    },
+    {
+      "name": "PlusJakartaSans-Light.ttf",
+      "bytes": 63356,
+      "sha256": "b174b658c98eea68d1c3ce9711ee58b229eafcffa43d3e9d18f39bc8b9ca0526"
+    },
+    {
+      "name": "PlusJakartaSans-Regular.ttf",
+      "bytes": 63320,
+      "sha256": "80501e2c94323d8b8d48b29bc73aa042539f0a6e62c3afe318980de7b7b19267"
+    },
+    {
+      "name": "PlusJakartaSans-Medium.ttf",
+      "bytes": 63388,
+      "sha256": "d69a8aa421db9df3e7d624119c9ee103d342e1dacff8bb29e36eebd379fdb7de"
+    },
+    {
+      "name": "PlusJakartaSans-SemiBold.ttf",
+      "bytes": 63392,
+      "sha256": "ba0432c50b99a58d041dc19291e1ff0a3c0e17fa254fe58510a96248426718d6"
+    },
+    {
+      "name": "PlusJakartaSans-Bold.ttf",
+      "bytes": 63316,
+      "sha256": "dbf8d18a2d1c11f9b68005f52aaefe3974273175b1048047d662a13858c1e9e6"
+    },
+    {
+      "name": "PlusJakartaSans-ExtraBold.ttf",
+      "bytes": 63352,
+      "sha256": "16b18d8f75d223acf2959d157e76addcbf64e153a7262b05aefc2f4c6f47ebca"
+    },
+    {
+      "name": "PlusJakartaSans-ExtraLightItalic.ttf",
+      "bytes": 65104,
+      "sha256": "1ea6f3114fbf4aae7d3cc3de3cc56878cf07a0088350efac4536700edd42d01f"
+    },
+    {
+      "name": "PlusJakartaSans-LightItalic.ttf",
+      "bytes": 65068,
+      "sha256": "f0dff7904682a62a34e0c9aa004319305486e553283027d1b51fc2c2e3029a81"
+    },
+    {
+      "name": "PlusJakartaSans-Italic.ttf",
+      "bytes": 64828,
+      "sha256": "181a6e4792af7d3878854d6dedee37754d6fdd09aee75cc4c8496f0805ec1f7b"
+    },
+    {
+      "name": "PlusJakartaSans-MediumItalic.ttf",
+      "bytes": 65056,
+      "sha256": "54733416ee101f6ab6718e846bb122f00c81f408ba74e8c4a6e1245de17461a5"
+    },
+    {
+      "name": "PlusJakartaSans-SemiBoldItalic.ttf",
+      "bytes": 65048,
+      "sha256": "73e900263d446d8d6d65e00e39c4be642591c398ea04d5c8e677ae3f3b049865"
+    },
+    {
+      "name": "PlusJakartaSans-BoldItalic.ttf",
+      "bytes": 64916,
+      "sha256": "a3b0c71066c8d932908ce35542b61906d070f2ab8a73fa8e62dae8a794743be7"
+    },
+    {
+      "name": "PlusJakartaSans-ExtraBoldItalic.ttf",
+      "bytes": 64996,
+      "sha256": "f7710499cf2ee44fc47c02c39faa68050749c9fb886b8d6c6d82c99910fd8187"
+    }
+  ]
+}

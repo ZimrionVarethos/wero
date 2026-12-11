@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-11T16:16:31.199Z",
+  "sharedAtlasScreens": 19,
+  "flutterAnalyze": "passed-no-issues",
+  "flutterTests": 28,
+  "layoutCases": 16,
+  "screenSizes": [
+    {
+      "width": 320,
+      "textScale": 1.35
+    },
+    {
+      "width": 390,
+      "textScale": 1
+    }
+  ],
+  "nativeSceneTests": [
+    "bounded finite mesh",
+    "perspective projection",
+    "rotate",
+    "zoom clamps",
+    "reset",
+    "reduced motion"
+  ],
+  "sosContrast": "passed-minimum-4.5",
+  "flutterWebBuild": "passed-isolated-staging",
+  "androidApkBuild": "passed-demo-debug-signing",
+  "compiledWebPreview": {
+    "checkedAt": "2026-12-11T16:14:56.994Z",
+    "hash": "#/volcano-tour",
+    "flutterView": true,
+    "overflow": false,
+    "firstFrame": true,
+    "uncaughtErrors": [],
+    "externalFontRequests": 1,
+    "directMagmaRequests": 0,
+    "productionDataBlocked": true,
+    "passed": true
+  },
+  "assetSecretScan": true,
+  "bundledFontVariants": 14,
+  "fontLicense": "SIL-OFL-1.1",
+  "apk": {
+    "bytes": 72660092,
+    "sha256": "d62255322227f968c38ca57ed27a79284172b06d8576a717733a5e50da052652"
+  },
+  "preview": "http://localhost:3100/app/index.html#/volcano-tour",
+  "fixtures": "UI screenshots use simulation accounts and data; compiled browser preview blocks production data access",
+  "limitations": [
+    "No physical-phone performance test",
+    "Web first load can still request renderer fallback resources; Plus Jakarta Sans variants are bundled",
+    "No Vercel deployment or Git push performed"
+  ]
+}

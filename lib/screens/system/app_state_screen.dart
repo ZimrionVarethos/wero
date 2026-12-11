@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,7 +21,7 @@ class AppStateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       body: SafeArea(
         child: LayoutBuilder(

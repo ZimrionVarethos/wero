@@ -1,3 +1,5 @@
+import '../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -44,7 +46,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     final latestQuakeAsync = ref.watch(latestBmkgQuakeProvider);
     final recentQuakesAsync = ref.watch(recentBmkgQuakesProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       appBar: AppHeader(showBackButton: Navigator.canPop(context)),
       body: RefreshIndicator(

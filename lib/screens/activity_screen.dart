@@ -1,3 +1,7 @@
+import '../widgets/atlas_section_hero.dart';
+import '../widgets/volcano_tour_entry.dart';
+import '../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -34,7 +38,7 @@ class ActivityScreen extends ConsumerWidget {
         profile?.regionName;
     final recentPosts = ref.watch(recentLocalPostsProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       appBar: AppHeader(showBackButton: Navigator.canPop(context)),
       body: SafeArea(
@@ -64,7 +68,19 @@ class ActivityScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               const SosButton(),
-              const SizedBox(height: AppSpacing.base),
+              const SizedBox(height: 16),
+              AtlasSectionHero(
+                eyebrow: 'Wero · Ruang siaga',
+                title: 'Lebih siap,\nlebih tenang.',
+                description: 'Baca sumber resmi, kenali lingkungan, dan siapkan bantuan bersama.',
+                icon: Icons.wb_sunny_outlined,
+                trailing: OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.volcanoTour),
+                  icon: const Icon(Icons.view_in_ar_outlined),
+                  label: const Text('Tur gunung 3D'),
+                ),
+              ),
+              const SizedBox(height: 18),
               const ConditionSummaryBanner(),
               TextButton.icon(
                 onPressed: () => context.push('/volunteer-tasks'),
@@ -89,6 +105,8 @@ class ActivityScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.sm),
               const SizedBox(height: AppSpacing.lg),
               const QuickAccessBar(),
+              const SizedBox(height: AppSpacing.lg),
+              const VolcanoTourEntry(),
               const SizedBox(height: AppSpacing.xl),
               LocalCommunitySection(
                 cityName: regionName ?? 'Lokal',

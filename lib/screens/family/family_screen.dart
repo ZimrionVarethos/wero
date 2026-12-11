@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -54,7 +56,7 @@ class _FamilyScreenState extends ConsumerState<FamilyScreen>
     final contactsAsync = ref.watch(emergencyContactsProvider);
     final checkinsAsync = ref.watch(familyCheckinsProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.canvasBlue,
       appBar: AppHeader(
         title: 'Kerabat Siaga',

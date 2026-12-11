@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
@@ -144,7 +146,7 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
     final activeMission = ref.watch(activeVolunteerMissionProvider);
     final currentUser = ref.watch(currentUserProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       bottomNavigationBar: const AppBottomNavigation(currentTab: AtlasTab.map),
       appBar: AppHeader(

@@ -91,3 +91,13 @@ Error backend dapat mengandung `code` diagnosis seperti `DATABASE_NOT_CONFIGURED
 Jalankan pemeriksaan pada README. Coba satu gunung dari katalog, buka laporan, putuskan jaringan dan cek label salinan, lalu baca inbox. Uji satu SOS privat menggunakan akun warga, petugas, dan relawan terpisah; pastikan akun luar wilayah ditolak. Uji alarm pada wilayah yang sesuai dan tidak sesuai menggunakan data simulasi, tanpa mengirim siaran darurat nyata.
 
 Setelah mengedit Flutter, rebuild lewat script staging dan ganti APK. Setelah mengedit backend atau environment Vercel, redeploy proyek yang sama. Perubahan lokal tidak mengubah deployment yang sedang live.
+
+## Sistem desain dan simulasi mobile
+
+Gunakan `AtlasScaffold` untuk halaman konten agar latar bertekstur, jarak, dan permukaan tetap seragam. `AtlasSurfaces.card`/`AppCard` menyediakan radius 22, border lembut, dan bayangan. `AtlasSectionHero` menyediakan judul/intro halaman; `AppFeedbackCard` tetap dipakai untuk loading, kosong, error, dan offline. Warna status resmi dan tindakan SOS tetap dibedakan dari warna dekorasi.
+
+Tur berada di `lib/screens/simulation/volcano_tour_screen.dart`, dengan data langkah di `lib/models/volcano_tour.dart` serta mesh/proyeksi/painter pada `lib/widgets/volcano/`. Renderer menggambar geometri 3D lokal melalui Canvas Flutter. Terrain dan partikel dipisahkan agar terrain tidak digambar ulang setiap tick animasi. Tidak ada WebView, token API, atau pengambilan data bahaya nyata pada tur.
+
+Rute `/volcano-tour` adalah informasi publik. Entry point tersedia pada hero Beranda, kartu Explore, dan hero MAGMA. Simulasi tetap memakai label gunung rekaan. Level aktivitas gunung nyata tetap berasal dari backend MAGMA dan tidak dihitung dari animasi.
+
+Font lokal memiliki nama yang cocok dengan `google_fonts` versi terkunci. Runtime fetching dimatikan. Sertakan lisensi dan seluruh aset font saat mengubah pipeline build. Pemeriksaan UI menggunakan fixture berlabel simulasi di `test/mobile_design_test.dart`; jangan memindahkan fixture tersebut ke source produksi.

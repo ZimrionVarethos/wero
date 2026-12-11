@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,7 +13,6 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_feedback.dart';
 import '../../widgets/app_header.dart';
-import '../../widgets/contour_wave_background.dart';
 import 'widgets/community_filter_sheet.dart';
 import 'widgets/empty_region_prompt.dart';
 import 'widgets/post_card.dart';
@@ -48,7 +49,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
     final hasActiveFilter =
         state.selectedCategoryId != null || state.scope != 'LOCAL';
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       appBar: AppHeader(
         showBackButton: false,
@@ -57,11 +58,6 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const Positioned.fill(
-            child: IgnorePointer(
-              child: ContourWaveBackground(variant: ContourVariant.community),
-            ),
-          ),
           SafeArea(
             child: Column(
               children: [

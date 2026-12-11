@@ -1,3 +1,7 @@
+import '../widgets/atlas_section_hero.dart';
+import '../widgets/volcano_tour_entry.dart';
+import '../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +24,7 @@ class ExploreScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final eventsAsync = ref.watch(disasterEventsProvider);
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       appBar: const AppHeader(showBackButton: false),
       bottomNavigationBar: const AppBottomNavigation(
@@ -37,14 +41,11 @@ class ExploreScreen extends ConsumerWidget {
             AppSpacing.xxl,
           ),
           children: [
-            Semantics(
-              header: true,
-              child: Text('Explore', style: AppTextStyles.display),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'Buletin resmi kebencanaan, dalam satu tempat.',
-              style: AppTextStyles.bodySecondary,
+            const AtlasSectionHero(
+              eyebrow: 'Jelajah Wero',
+              title: 'Baca kabar.\nKenali lingkungan.',
+              description: 'Laporan bersumber dan ruang belajar untuk membantu warga bersiap.',
+              icon: Icons.explore_outlined,
             ),
             const SizedBox(height: AppSpacing.lg),
             _sectionHeading(
@@ -100,6 +101,8 @@ class ExploreScreen extends ConsumerWidget {
                 );
               },
             ),
+            const SizedBox(height: AppSpacing.xl),
+            const VolcanoTourEntry(),
             const SizedBox(height: AppSpacing.xl),
             _sectionHeading(
               'Bersiap di desa',

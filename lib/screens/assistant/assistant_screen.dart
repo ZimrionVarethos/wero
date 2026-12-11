@@ -1,3 +1,5 @@
+import '../../widgets/atlas_scaffold.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,7 +9,6 @@ import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_header.dart';
-import '../../widgets/contour_wave_background.dart';
 import 'widgets/chat_bubble.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/suggested_prompts.dart';
@@ -56,7 +57,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
     ref.listen(aiChatProvider, (previous, next) => _scrollToBottom());
 
-    return Scaffold(
+    return AtlasScaffold(
       backgroundColor: AppColors.backgroundCream,
       appBar: AppHeader(
         showBackButton: false,
@@ -72,11 +73,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const Positioned.fill(
-            child: IgnorePointer(
-              child: ContourWaveBackground(variant: ContourVariant.assistant),
-            ),
-          ),
           SafeArea(
             child: Column(
               children: [
