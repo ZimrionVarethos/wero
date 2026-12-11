@@ -1,0 +1,26 @@
+{
+  "merapi-sleman": {
+    "mountain": "Merapi",
+    "title": "Laporan aktivitas Merapi, 6–12 Maret 2026",
+    "publishedAt": "2026-03-13",
+    "url": "https://geologi.esdm.go.id/index.php/media-center/laporan-aktivitas-gunung-merapi-6-12-maret-2026",
+    "source": "MAGMA Indonesia, PVMBG",
+    "mode": "archive"
+  },
+  "semeru-lumajang": {
+    "mountain": "Semeru",
+    "title": "Kejadian awan panas guguran di Semeru",
+    "publishedAt": "2026-01-15",
+    "url": "https://geologi.esdm.go.id/index.php/media-center/kejadian-awan-panas-guguran-di-g-semeru-jawa-timur",
+    "source": "MAGMA Indonesia, PVMBG",
+    "mode": "archive"
+  },
+  "marapi-agam": {
+    "mountain": "Marapi",
+    "title": "Perkembangan aktivitas Marapi di Sumatera Barat",
+    "publishedAt": "2024-03-29",
+    "url": "https://geologi.esdm.go.id/media-center/update-aktivitas-terkini-g-marapi-sumatera-barat",
+    "source": "MAGMA Indonesia, PVMBG",
+    "mode": "archive"
+  }
+}

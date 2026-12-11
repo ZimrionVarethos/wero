@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-11T10:28:01.161Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "path": "/pantauan",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "path": "/app/index.html",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/magma/cron",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "path": "/api/bmkg/cron",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "path": "/api/sos/public",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "path": "/api/magma/volcanoes",
+      "status": 503,
+      "expected": 503,
+      "passed": true
+    }
+  ],
+  "note": "MAGMA 503 is expected before the new database migration; no upstream MAGMA request was made."
+}

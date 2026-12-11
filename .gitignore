@@ -1,0 +1,86 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# Markdown drafts: allow repository guides and README files
+*.md
+!README.md
+!readme.md
+**/*.md
+!**/README.md
+!**/readme.md
+!/AGENTS.md
+!/ARCHITECTURE.md
+!/PRODUCT.md
+!/DEVELOPMENT.md
+!/DEMO_CHECKLIST.md
+!/IMPLEMENTATION_PLAN.md
+
+# Environment and sensitive keys
+.env*
+*.env
+*.env.local
+**/google-services.json
+
+# Web dependencies and build cache
+web/node_modules/
+web/.next/
+web/.vercel/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+*.apk
+!web/public/wero.apk
+
+# Widget Preview related
+.widget_preview/
+
+# Internal testing and scratch
+/scratch/
+.temp/
+supabase/.temp/
+
+# Submission documents and safe configuration templates
+!**/.env.example
+!/SECURITY.md
+!/SUBMISSION.md
+!/THIRD_PARTY.md
+!/AI_USAGE.md
+!docs/
+!docs/**
+/.vercel/
+

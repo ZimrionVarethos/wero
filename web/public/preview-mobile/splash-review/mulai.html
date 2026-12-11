@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wero</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+.launch{width:min(390px,100%);height:min(844px,calc(100svh - 32px));position:relative;overflow:hidden;background:#12263f;border-radius:28px;isolation:isolate}
+@media(max-width:480px){.launch{width:100%;height:100svh;border-radius:0}}
+.dawn{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.72);animation:dawn 1.2s ease-out both}
+.brand{position:absolute;width:42%;left:29%;top:13%;background:#f4f2ee;border-radius:30px;padding:8px 15px;animation:appear .5s ease-out both}
+.tera{position:absolute;width:51%;left:25%;bottom:8%;animation:peek .85s cubic-bezier(.2,.75,.3,1) both}
+.ridge{position:absolute;bottom:-8%;left:-30%;width:160%;height:22%;background:#12263f;border-radius:60% 50% 0 0;rotate:-5deg}
+.status{position:absolute;bottom:4%;width:100%;text-align:center;color:#f4f2ee;font-size:14px;font-weight:600}
+.status::before{content:"";display:block;background:#f2ae7d;width:24px;height:3px;border-radius:3px;margin:0 auto 10px;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes dawn{from{transform:scale(1.035)}}
+@keyframes appear{from{opacity:0}}
+@keyframes peek{from{transform:translateY(75px) rotate(-7deg)}}
+@keyframes pulse{to{transform:scaleX(.45);opacity:.5}}
+</style>
+<link rel="stylesheet" href="../atlas/opening.css">
+</head>
+<body><main class="launch" aria-label="Membuka Wero">
+<img class="dawn" src="../atlas/merapi.svg" alt=""><img class="brand" src="../wordmark.webp" alt="Wero">
+<img class="tera" src="../atlas/tera-tunggu.svg" alt=""><div class="ridge"></div>
+<p class="status" role="status" hidden>Sebentar, Wero sedang bersiap.</p>
+<noscript><a style="position:absolute;bottom:4%;left:40%;color:white" href="./">Mulai</a></noscript>
+</main>
+<script>
+const statusText = document.querySelector('.status');
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function start() {
+  try {
+    const slow = new URLSearchParams(location.search).has('loading');
+    const ready = Promise.all([...document.images].map(image => image.decode()));
+    const timer = setTimeout(() => { statusText.hidden = false; }, 1450);
+    const connection = setTimeout(() => { statusText.textContent = 'Masih menghubungkan…'; }, 5500);
+    try {
+      await Promise.all([ready, wait(slow ? 3500 : 1250)]);
+    } finally {
+      clearTimeout(timer);
+      clearTimeout(connection);
+    }
+    location.replace('./#splash');
+  } catch {
+    statusText.hidden = false;
+    statusText.textContent = 'Pembuka gagal dimuat. ';
+    const retry = document.createElement('button');
+    retry.textContent = 'Coba lagi';
+    retry.onclick = () => location.reload();
+    statusText.append(retry);
+  }
+}
+start();
+</script></body></html>

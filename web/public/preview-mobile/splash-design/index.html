@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F2EE">
+<meta name="robots" content="noindex">
+<title>Wero · Splash Merapi</title>
+<style>
+@font-face{
+  font-family:"Plus Jakarta Sans";src:url("./plus-jakarta-sans.woff2") format("woff2");
+  font-style:normal;font-weight:400 800;font-display:swap;
+}
+:root{
+  color-scheme:light;--cream:#f4f2ee;--navy:#12263f;--orange:#e8590c;
+  --text:#1a1d21;--muted:#5f6b76;
+  font:16px/1.5 "Plus Jakarta Sans",sans-serif;color:var(--navy);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d5cd;display:grid;min-height:100svh;place-items:center;padding:16px}
+.splash{
+  width:min(390px,100%);min-height:clamp(660px,calc(100svh - 32px),844px);position:relative;
+  isolation:isolate;overflow:hidden;border-radius:28px;background:var(--cream);
+  display:flex;flex-direction:column;padding:44px 24px 28px;
+}
+.landscape{
+  position:absolute;z-index:-1;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center bottom;pointer-events:none;
+}
+.wordmark{display:block;width:108px;height:auto;margin:0 auto}
+.intro{text-align:center;padding-top:clamp(26px,7svh,63px)}
+h1{font-size:clamp(35px,11vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.055em;margin:0 0 16px}
+.intro p{margin:0 auto;color:var(--muted);font-size:15px;line-height:1.58;max-width:316px}
+.mascot{
+  appearance:none;position:absolute;right:25px;bottom:106px;padding:0;width:clamp(114px,38vw,150px);
+  aspect-ratio:152/156;border:0;background:transparent;cursor:pointer;transform-origin:50% 92%;
+}
+.mascot img{width:100%;height:100%;display:block;object-fit:contain}
+.mascot-wave{position:absolute;inset:0;opacity:0}
+.mascot.is-wave .mascot-wave{opacity:1}
+.mascot.is-wave .mascot-idle{visibility:hidden}
+.mascot.is-wave{animation:hop 360ms cubic-bezier(.22,.75,.32,1)}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+.greet{
+  position:absolute;right:calc(100% - 41px);bottom:75%;min-width:max-content;
+  background:var(--cream);color:var(--navy);border-radius:12px 12px 2px 12px;
+  padding:9px 12px;opacity:0;transform:translateY(4px);
+  transition:opacity 180ms,transform 180ms;font-size:13px;font-weight:700;pointer-events:none;
+}
+.mascot.is-wave .greet{opacity:1;transform:translateY(0)}
+.actions{margin-top:auto;position:relative;padding-top:340px;pointer-events:none}
+.cta{
+  appearance:none;position:relative;width:100%;min-height:56px;border:0;border-radius:14px;
+  background:var(--orange);color:var(--text);font:800 16px/1.2 "Plus Jakarta Sans",sans-serif;
+  text-align:center;cursor:pointer;pointer-events:auto;transition:transform 120ms;
+}
+.arrow{position:absolute;right:20px;top:50%;width:18px;height:2px;background:currentColor;transform:translateY(-50%)}
+.arrow::after{content:"";display:block;width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:translate(8px,-4px) rotate(45deg)}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible,.mascot:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.mascot:focus-visible{border-radius:14px}
+@media(max-width:480px){
+  body{padding:0;background:var(--cream);display:block}
+  .splash{width:100%;max-width:480px;min-height:max(100svh,660px);margin:auto;border-radius:0;padding-top:max(40px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+}
+@media(max-height:750px){.splash{padding-top:30px}.intro{padding-top:25px}.actions{padding-top:300px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="./onboarding.css">
+</head>
+<body>
+<main class="splash welcome" id="splash" tabindex="-1">
+  <img class="landscape" src="./merapi.svg" alt="">
+  <img class="wordmark" src="../wordmark.webp" alt="Wero">
+  <div class="intro">
+    <h1>Siap di lereng<br>Merapi.</h1>
+    <p>Pantau kabar gunung, simpan peta desa, dan tahu ke mana minta bantuan.</p>
+  </div>
+  <button class="mascot" type="button" aria-label="Sapa Tera, maskot Wero" aria-pressed="false">
+    <img class="mascot-idle" src="../tera.webp" alt="">
+    <img class="mascot-wave" src="../tera-sapa.webp" alt="">
+    <span class="greet" role="status"></span>
+  </button>
+  <div class="actions">
+    <a class="cta" href="#wilayah">Mulai <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+</main>
+<main class="splash region" id="wilayah" tabindex="-1" hidden>
+  <header>
+    <a class="back-link" href="#splash" aria-label="Kembali ke pembuka">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 7-7m-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <img class="wordmark" src="../wordmark.webp" alt="Wero">
+  </header>
+  <h1>Wilayah mana yang mau kamu pantau?</h1>
+  <p class="explainer">Wero menampilkan kabar gunung dan peta sesuai wilayah pilihanmu.</p>
+  <div class="region-art">
+    <img src="./wilayah.svg" alt="">
+    <button class="mascot" type="button" aria-label="Sapa Tera, maskot Wero" aria-pressed="false">
+      <img class="mascot-idle" src="../tera.webp" alt="">
+      <img class="mascot-wave" src="../tera-sapa.webp" alt="">
+      <span class="greet" role="status"></span>
+    </button>
+  </div>
+  <form id="monitoring-region">
+    <fieldset>
+      <legend>Wilayah yang tersedia</legend>
+      <label class="region-option">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 20 9-16 4 8 2-3 5 11ZM8 10l3 2 2-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>Lereng Merapi</strong><small>Sleman, DI Yogyakarta</small></span>
+        <input type="radio" name="wilayah" value="merapi-sleman" required>
+      </label>
+    </fieldset>
+    <div class="region-actions">
+      <button class="cta" type="submit" disabled>Simpan wilayah</button>
+      <p class="region-feedback" role="status"></p>
+    </div>
+  </form>
+</main>
+<script src="./onboarding.js" defer></script>
+</body>
+</html>

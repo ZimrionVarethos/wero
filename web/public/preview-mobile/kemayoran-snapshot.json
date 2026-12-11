@@ -1,0 +1,128 @@
+[
+  {
+    "local_datetime": "2026-12-09 09:00:00",
+    "weather_desc": "Berawan",
+    "t": 31,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-09 12:00:00",
+    "weather_desc": "Berawan",
+    "t": 29,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-09 15:00:00",
+    "weather_desc": "Berawan",
+    "t": 29,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-09 18:00:00",
+    "weather_desc": "Berawan",
+    "t": 28,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-09 21:00:00",
+    "weather_desc": "Berawan",
+    "t": 27,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 00:00:00",
+    "weather_desc": "Berawan",
+    "t": 27,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 03:00:00",
+    "weather_desc": "Berawan",
+    "t": 26,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 06:00:00",
+    "weather_desc": "Hujan Ringan",
+    "t": 26,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 09:00:00",
+    "weather_desc": "Cerah",
+    "t": 30,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 12:00:00",
+    "weather_desc": "Cerah",
+    "t": 30,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 15:00:00",
+    "weather_desc": "Berawan",
+    "t": 29,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 18:00:00",
+    "weather_desc": "Hujan Ringan",
+    "t": 27,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-10 21:00:00",
+    "weather_desc": "Berawan",
+    "t": 25,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 00:00:00",
+    "weather_desc": "Berawan",
+    "t": 25,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 03:00:00",
+    "weather_desc": "Berawan",
+    "t": 25,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 06:00:00",
+    "weather_desc": "Berawan",
+    "t": 26,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 09:00:00",
+    "weather_desc": "Berawan",
+    "t": 30,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 12:00:00",
+    "weather_desc": "Berawan",
+    "t": 31,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 15:00:00",
+    "weather_desc": "Berawan",
+    "t": 27,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 18:00:00",
+    "weather_desc": "Berawan",
+    "t": 26,
+    "analysis_date": "2026-12-09T00:00:00"
+  },
+  {
+    "local_datetime": "2026-12-11 21:00:00",
+    "weather_desc": "Berawan",
+    "t": 26,
+    "analysis_date": "2026-12-09T00:00:00"
+  }
+]

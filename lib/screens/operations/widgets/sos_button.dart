@@ -1,0 +1,105 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/providers/operations_providers.dart';
+import '../../../theme/app_colors.dart';
+import '../../../widgets/sos_manage_sheet.dart';
+import 'sos_dialog.dart';
+
+/// Shared entry point and latest resident status on Beranda and Peta.
+class SosButton extends ConsumerWidget {
+  const SosButton({super.key});
+
+  static Future<void> _confirm(BuildContext context, WidgetRef ref) async {
+    final sent = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const SosConfirmationDialog(),
+    );
+    if (sent == true && context.mounted) await _showStatus(context, ref);
+  }
+
+  static Future<void> _showStatus(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final startNew = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => Consumer(
+        builder: (context, ref, _) {
+          final sos = ref.watch(activeSosProvider).asData?.value;
+          return AlertDialog(
+            scrollable: true,
+            title: const Text('Bantuan saya'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Status terakhir dari server'),
+                Text(sos?.residentStatus ?? 'Status belum tersedia'),
+                if (sos?.note case final note?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(note),
+                  ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Tutup'),
+              ),
+              if (sos?.isActive == true)
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext, false),
+                  child: const Text('Kelola SOS'),
+                ),
+              if (sos?.isActive == false)
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext, true),
+                  child: const Text('Buat SOS baru'),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+    if (!context.mounted) return;
+    if (startNew == true) {
+      await _confirm(context, ref);
+    } else if (startNew == false) {
+      final sos = ref.read(activeSosProvider).asData?.value;
+      if (sos != null && sos.isActive) await SosManageSheet.show(context, sos);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(activeSosProvider);
+    final sos = status.asData?.value;
+    final color = sos != null ? AppColors.primaryNavy : AppColors.surfaceWhite;
+
+    return Material(
+      color: sos != null ? AppColors.surfaceWhite : AppColors.awas,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(
+          color: sos != null ? AppColors.borderNeutral : AppColors.awas,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        onTap: sos != null
+            ? () => _showStatus(context, ref)
+            : () => _confirm(context, ref),
+        leading: Icon(Icons.warning_amber_rounded, color: color),
+        title: Text(
+          sos != null ? 'Lihat status bantuan' : 'SOS · Butuh bantuan darurat',
+          style: TextStyle(color: color, fontWeight: FontWeight.w700),
+        ),
+        subtitle: sos != null ? Text(sos.residentStatus) : null,
+        trailing: Icon(Icons.chevron_right, color: color),
+      ),
+    );
+  }
+}

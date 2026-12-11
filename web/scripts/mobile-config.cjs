@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const {loadEnvConfig}=require('@next/env');
+const root=path.resolve(__dirname,'../..');
+loadEnvConfig(path.join(root,'web'));
+const values={SUPABASE_URL:process.env.NEXT_PUBLIC_SUPABASE_URL||'',SUPABASE_ANON_KEY:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||'',BACKEND_URL:process.env.WERO_BACKEND_URL||process.env.BACKEND_URL||'https://wero-mu.vercel.app'};
+if(!values.SUPABASE_URL||!values.SUPABASE_ANON_KEY)throw Error('Public Supabase configuration is missing');
+fs.mkdirSync(path.join(root,'.temp'),{recursive:true});
+fs.writeFileSync(path.join(root,'.temp/flutter-defines.json'),JSON.stringify(values,null,2));
+console.log('Public mobile build configuration written; no server credentials included.');

@@ -1,0 +1,15 @@
+name: Optional BMKG synchronization
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Synchronize BMKG through authenticated backend
+        env:
+          WERO_URL: ${{ secrets.WERO_BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.WERO_CRON_SECRET }}
+        run: |
+          test -n "$WERO_URL" && test -n "$CRON_SECRET"
+          curl --fail --silent --show-error --max-time 30 --header "Authorization: Bearer $CRON_SECRET" "$WERO_URL/api/bmkg/cron"

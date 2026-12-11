@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-11T10:32:21.135Z",
+  "webUnitTests": 9,
+  "flutterUnitTests": 4,
+  "webLint": "passed",
+  "webTypecheck": "passed",
+  "flutterAnalyze": "passed-no-issues",
+  "flutterWebBuild": "passed-isolated-staging",
+  "androidApkBuild": "passed-demo-debug-signing",
+  "npmAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "database": "Existing connection checked with certificate verification. New migrations not applied to live database; staging RLS and concurrency checks remain required.",
+  "deployment": "Not deployed or pushed.",
+  "video": "Recording not created; scenario documented in DEMO_CHECKLIST.md.",
+  "nextProductionBuild": "passed-Next-16.5.1-Node-24.24.0",
+  "publicArtifactSecretScan": "passed"
+}
