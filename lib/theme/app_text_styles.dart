@@ -3,10 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Centralized text styles for the Siagaku design system.
-/// Uses Plus Jakarta Sans with strict hierarchy and readability under stress.
 abstract final class AppTextStyles {
-  // Display & Main Titles
   static TextStyle get display => GoogleFonts.plusJakartaSans(
     fontSize: 28,
     fontWeight: FontWeight.w700,
@@ -32,7 +29,6 @@ abstract final class AppTextStyles {
     color: AppColors.primaryText,
   );
 
-  // Body Copy
   static TextStyle get body => GoogleFonts.plusJakartaSans(
     fontSize: 14,
     fontWeight: FontWeight.w400,
@@ -47,7 +43,6 @@ abstract final class AppTextStyles {
     height: 1.4,
   );
 
-  // Labels, Captions, Badges
   static TextStyle get label => GoogleFonts.plusJakartaSans(
     fontSize: 13,
     fontWeight: FontWeight.w500,
@@ -67,7 +62,6 @@ abstract final class AppTextStyles {
     letterSpacing: 0.5,
   );
 
-  // Backward compatibility aliases
   static TextStyle get displayTitle => display;
   static TextStyle get displayEmphasis => display;
 }

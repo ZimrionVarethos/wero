@@ -3,7 +3,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/emergency_guides_data.dart';
 import '../models/emergency_guide.dart';
 
-/// Service managing offline survival guides and the Disaster Go-Bag checklist.
 class OfflineGuideService {
   const OfflineGuideService();
 
@@ -22,7 +21,6 @@ class OfflineGuideService {
     'Uang tunai pecahan kecil secukupnya',
   ];
 
-  /// Get survival guides with optional category and search query filters.
   List<EmergencyGuide> getGuides({
     GuideCategory? category,
     String? searchQuery,
@@ -45,14 +43,12 @@ class OfflineGuideService {
     return list;
   }
 
-  /// Load checked Go-Bag items from persistent SharedPreferences.
   Future<Set<String>> loadCheckedGoBagItems() async {
     final prefs = await SharedPreferences.getInstance();
     final list = prefs.getStringList(_goBagPrefKey) ?? [];
     return list.toSet();
   }
 
-  /// Save checked Go-Bag items to persistent SharedPreferences.
   Future<void> saveCheckedGoBagItems(Set<String> items) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_goBagPrefKey, items.toList());

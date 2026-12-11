@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card displaying a family member's safety check-in status.
 class FamilyCheckinCard extends StatelessWidget {
   const FamilyCheckinCard({super.key, required this.checkin, this.onShare});
 

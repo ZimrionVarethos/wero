@@ -5,7 +5,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Top header bar for NotificationLogSheet with icon, title, and "Hapus Semua" action.
 class NotificationLogHeader extends StatelessWidget {
   const NotificationLogHeader({
     super.key,
@@ -77,7 +76,6 @@ class NotificationLogHeader extends StatelessWidget {
   }
 }
 
-/// Information hint banner indicating how to interact with notifications.
 class NotificationFcmBanner extends StatelessWidget {
   const NotificationFcmBanner({super.key});
 

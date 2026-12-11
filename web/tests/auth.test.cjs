@@ -1,7 +1,7 @@
 const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const Module=require('node:module');const ts=require('typescript');const {NextResponse}=require('next/server');
 class HttpError extends Error{constructor(status,message){super(message);this.status=status;}}
 const errorResponse=(error,fallback)=>NextResponse.json({success:false,error:error instanceof HttpError?error.message:fallback},{status:error instanceof HttpError?error.status:500});
-function route(file,stubs){const mod=new Module(file,module);mod.paths=module.paths;const original=mod.require.bind(mod);mod.require=id=>Object.hasOwn(stubs,id)?stubs[id]:original(id);mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);return mod.exports;}
+function route(file,stubs){const mod=new Module(file,module);mod.paths=module.paths;const original=mod.require.bind(mod);mod.require=id=>id==='@/lib/http'?route('src/lib/http.ts',{'@/lib/admin/session':session}):Object.hasOwn(stubs,id)?stubs[id]:original(id);mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);return mod.exports;}
 const session={HttpError,errorResponse,isUuid:value=>typeof value==='string'&&/^[a-f0-9-]{36}$/i.test(value)};
 test('public SOS actions reject unauthenticated callers before connecting to the database',async()=>{
   let connections=0;

@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-11T12:49:41.853Z",
+  "desktop": {
+    "width": 1440,
+    "horizontalOverflow": false,
+    "navOverflow": false,
+    "magmaLink": true,
+    "disclaimer": true,
+    "canvas": 1
+  },
+  "mobile": {
+    "width": 390,
+    "horizontalOverflow": false,
+    "navOverflow": false,
+    "magmaLink": true,
+    "disclaimer": true,
+    "canvas": 1
+  },
+  "responsive": [
+    {
+      "width": 320,
+      "horizontalOverflow": false,
+      "navOverflow": false,
+      "magmaLink": true,
+      "disclaimer": true,
+      "canvas": 1
+    },
+    {
+      "width": 768,
+      "horizontalOverflow": false,
+      "navOverflow": false,
+      "magmaLink": true,
+      "disclaimer": true,
+      "canvas": 1
+    },
+    {
+      "width": 1024,
+      "horizontalOverflow": false,
+      "navOverflow": false,
+      "magmaLink": true,
+      "disclaimer": true,
+      "canvas": 1
+    }
+  ],
+  "volcano": {
+    "title": "Lahar",
+    "selected": "Lahar",
+    "canvas": 1
+  },
+  "reducedMotion": {
+    "title": "Kawah",
+    "selected": "Kawah"
+  },
+  "uncaughtErrors": [],
+  "embeddedMobileNetworkBlocked": true,
+  "passed": true,
+  "sourceBranch": "feat/magma-landing-redesign",
+  "sourceCommit": "510e6e2",
+  "scope": "Landing page, volcano illustration, and interactive educational journey; no admin dashboard changes in source branch",
+  "integration": "Applied selected branch files to the working tree; existing uncommitted security/mobile changes preserved",
+  "copyCorrections": [
+    "MAGMA source and public monitoring link",
+    "Offline reports and shelter metadata instead of offline map tiles",
+    "SOS location access and educational simulation labels"
+  ],
+  "lint": "passed",
+  "productionBuild": "passed",
+  "webTypecheck": "passed"
+}

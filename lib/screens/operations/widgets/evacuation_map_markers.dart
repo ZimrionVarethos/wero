@@ -5,7 +5,6 @@ import 'package:latlong2/latlong.dart';
 import '../../../models/evacuation_point.dart';
 import '../../../theme/app_colors.dart';
 
-/// Marker helper for pins and user location on Evacuation Map.
 class EvacuationMapMarkers {
   const EvacuationMapMarkers._();
 

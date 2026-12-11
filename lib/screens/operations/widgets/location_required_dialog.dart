@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Informative blocking dialog shown when GPS location is not enabled or denied.
 class LocationRequiredDialog extends StatelessWidget {
   const LocationRequiredDialog({super.key, required this.reason});
 

@@ -209,7 +209,6 @@ function nationalBulletins() {
   return newsRequest;
 }
 
-// Decorative field illustrations keep their meaning separate from the live forecast.
 function weatherArt(kind) {
   if (kind === 'forecast') return '<span class="forecast-symbol" aria-hidden="true"></span>';
   const drawing = '<g fill="none" stroke="#63839a"><ellipse cx="77" cy="66" rx="58" ry="37" transform="rotate(-32 77 66)"/><ellipse cx="77" cy="66" rx="44" ry="25" transform="rotate(-32 77 66)"/><ellipse cx="77" cy="66" rx="27" ry="13" transform="rotate(-32 77 66)"/><path d="M0 89L134 28M65 0l31 98" stroke-dasharray="2 5"/></g><circle cx="83" cy="61" r="7" fill="#ff985d"/><circle cx="83" cy="61" r="2.5" fill="#12263f"/>';
@@ -297,7 +296,7 @@ const regionalWeather = {
 };
 
 async function regionalAlertDetail(item, region) {
-  // Accept only the official detail URLs advertised by BMKG's Indonesian feed.
+
   if (!/^https:\/\/www\.bmkg\.go\.id\/alerts\/nowcast\/id\/[\w-]+_alert\.xml$/i.test(item.link ?? '')) return null;
   try {
     const response = await fetch(item.link, {signal: AbortSignal.timeout(6500)});
@@ -319,7 +318,7 @@ async function regionalAlertDetail(item, region) {
       return {title, areas, start, end, instruction: value(info, 'instruction'), link: item.link};
     }
   } catch {
-    // Without the official area and expiry, leave this slot empty.
+
   }
   return null;
 }
@@ -417,8 +416,6 @@ function mountNews(page) {
       Math.abs(slide.offsetLeft-track.scrollLeft) < Math.abs(closest.offsetLeft-track.scrollLeft) ? slide : closest);
   }
 
-  // Keep a real, interactive neighbour on either side, including at the wrap.
-  // Moving nodes preserves loaded forecasts, report links and keyboard focus.
   function centerEdge() {
     if (!track.isConnected) return;
     const current = nearestSlide();
@@ -466,7 +463,7 @@ function mountNews(page) {
     event.preventDefault();
     advance(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  // Reading or navigating manually gives the resident control for this visit.
+
   const stop = () => clearInterval(highlightsTimer);
   for (const event of ['pointerdown','touchstart','focusin','wheel']) track.addEventListener(event, stop, {passive:true});
   highlightsTimer = setInterval(() => {

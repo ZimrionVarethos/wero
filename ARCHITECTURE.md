@@ -1,5 +1,7 @@
 # Arsitektur Wero — Peringatan Cepat dan Respons Darurat
 
+Status implementasi dan batas fitur terbaru ada di [README](README.md) serta [handoff frontend](docs/FRONTEND_HANDOFF.md). Dokumen ini tetap memuat rancangan produk dan kebutuhan lanjutan yang belum seluruhnya diterapkan.
+
 **Status · Draf diskusi tim.** Dokumen ini mengikuti `pengembangan-ide.md`. Usulan tim mencakup peringatan lintas bahaya, panduan evakuasi yang dapat dibuka saat offline, fitur **Saya Aman**, dan koordinasi bantuan. Contoh di bawah menelusuri satu kejadian agar tim bisa menguji desainnya. Jenis bahaya pertama dan wilayah uji masih perlu dipilih.
 
 ## Yang dialami warga dan posko

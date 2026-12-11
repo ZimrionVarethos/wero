@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 
-/// Reusable network image with bounded aspect ratio, shimmer loader, and offline error fallback.
-/// Strictly enforces Requirement 4 from the design system.
 class AppNetworkImage extends StatelessWidget {
   const AppNetworkImage({
     super.key,

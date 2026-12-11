@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { createClient } from '@/lib/supabase/server';
+import { errorResponse } from '@/lib/admin/session';
 
 export async function GET() {
   try {
@@ -13,7 +14,7 @@ export async function GET() {
       `);
       return NextResponse.json({ success: true, data: result.rows });
     } catch (pgError) {
-      console.warn('Postgres pool error fetching regions, falling back to Supabase REST:', pgError);
+      console.warn('Postgres pool error fetching regions, falling back to Supabase REST:', { type: pgError instanceof Error ? pgError.name : "UnknownError" });
       const supabase = await createClient();
       const { data, error } = await supabase
         .from('regions')
@@ -25,10 +26,6 @@ export async function GET() {
       return NextResponse.json({ success: true, data: data || [] });
     }
   } catch (error: unknown) {
-    console.error('Failed to fetch regions:', error);
-    return NextResponse.json(
-      { success: false, error: (error instanceof Error ? error.message : '') || 'Gagal mengambil daftar daerah' },
-      { status: 500 }
-    );
+    return errorResponse(error, 'Gagal mengambil daftar daerah');
   }
 }

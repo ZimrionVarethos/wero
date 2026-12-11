@@ -148,7 +148,7 @@ export default function BroadcastPage() {
           </Alert>
         ) : null}
 
-        {/* Live BMKG Official Earthquake Banner Card */}
+        {                                               }
         <BmkgLiveCard
           onUseInDraft={handleUseBmkgInDraft}
           onBroadcasted={() => historyQ.reload()}
@@ -306,7 +306,7 @@ export default function BroadcastPage() {
             </div>
           </Card>
 
-          {/* Broadcast history including BMKG events */}
+          {                                             }
           <BroadcastHistoryCard
             history={history}
             loading={historyQ.loading}

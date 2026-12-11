@@ -4,18 +4,18 @@ import { syncBmkgToDatabase, resolveBmkgSeverity } from '@/lib/bmkg';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-/**
- * Autonomous Cron Worker for BMKG Real-time Disaster Alert Synchronization
- *
- * This endpoint is called automatically by Vercel Cron (or external cron runners)
- * every 2-5 minutes in the cloud, 24/7, without requiring an admin browser session.
- *
- * When a new significant earthquake or tsunami warning occurs:
- * 1. BMKG TEWS API is fetched.
- * 2. Event is ingested into public.disaster_events.
- * 3. High-priority FCM push notification with emergency vibration is broadcasted
- *    to all citizens' mobile devices immediately.
- */
+
+
+
+
+
+
+
+
+
+
+
+
 export async function GET(req: NextRequest) {
   try {
     const authHeader = req.headers.get('authorization');
@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
       pushDelivered: syncResult.delivered,
     });
   } catch (error: unknown) {
-    console.error('[BMKG Cron] Autonomous sync error:', error);
+    console.error('[BMKG Cron] Autonomous sync error:', { type: error instanceof Error ? error.name : "UnknownError" });
     return NextResponse.json(
       {
         success: false,

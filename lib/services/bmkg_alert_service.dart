@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/config/app_config.dart';
 import '../models/bmkg_quake.dart';
 
-/// Service for fetching official real-time earthquake & tsunami early warnings from BMKG.
 class BmkgAlertService {
   const BmkgAlertService();
 
@@ -16,9 +15,7 @@ class BmkgAlertService {
       'https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json';
   static const String _cacheKeyLatest = 'bmkg_latest_quake_cache';
 
-  /// Fetch the latest significant earthquake from BMKG autogempa endpoint.
   Future<BmkgQuake> fetchLatestQuake() async {
-    // 1. Try web backend proxy first to avoid CORS on web and use cached data
     try {
       final backendUri = Uri.parse(
         '${AppConfig.webBackendUrl}/api/bmkg?type=latest',
@@ -37,11 +34,8 @@ class BmkgAlertService {
           return quake;
         }
       }
-    } catch (_) {
-      // Fallback to direct BMKG endpoint
-    }
+    } catch (_) {}
 
-    // 2. Direct BMKG endpoint
     try {
       final res = await http
           .get(Uri.parse(_autoQuakeUrl))
@@ -57,9 +51,7 @@ class BmkgAlertService {
           return quake;
         }
       }
-    } catch (_) {
-      // Network failure or timeout, fallback to cache
-    }
+    } catch (_) {}
 
     final cached = await _getCachedLatestQuake();
     if (cached != null) return cached;
@@ -68,9 +60,7 @@ class BmkgAlertService {
     );
   }
 
-  /// Fetch the latest 15 felt earthquakes from BMKG.
   Future<List<BmkgQuake>> fetchRecentQuakes() async {
-    // 1. Try web backend proxy first
     try {
       final backendUri = Uri.parse(
         '${AppConfig.webBackendUrl}/api/bmkg?type=felt',
@@ -87,11 +77,8 @@ class BmkgAlertService {
               .toList();
         }
       }
-    } catch (_) {
-      // Fallback to direct BMKG endpoint
-    }
+    } catch (_) {}
 
-    // 2. Direct BMKG endpoint
     try {
       final res = await http
           .get(Uri.parse(_feltQuakesUrl))
@@ -107,9 +94,7 @@ class BmkgAlertService {
               .toList();
         }
       }
-    } catch (_) {
-      // Return fallback
-    }
+    } catch (_) {}
 
     final cached = await _getCachedLatestQuake();
     return cached == null ? [] : [cached];

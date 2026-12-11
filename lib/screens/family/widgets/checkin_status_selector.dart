@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 
-/// 3-button status selector for safety check-ins.
 class CheckinStatusSelector extends StatelessWidget {
   const CheckinStatusSelector({
     super.key,

@@ -1,5 +1,4 @@
--- Data structures for alerts, evacuation, trusted contacts, SOS, and audit.
--- Ingestion and sensitive SOS mutations should be performed by trusted server-side functions.
+
 
 create table if not exists public.disaster_events (
   id uuid primary key default gen_random_uuid(),
@@ -89,7 +88,6 @@ create trigger trusted_contacts_set_updated_at
 before update on public.trusted_contacts
 for each row execute function public.set_updated_at();
 
--- Exact coordinates are sensitive. Client access is limited to the user's own latest location.
 create table if not exists public.user_last_locations (
   user_id uuid primary key references auth.users(id) on delete cascade,
   location geography(POINT, 4326) not null,
@@ -159,9 +157,6 @@ create trigger responder_claims_set_updated_at
 before update on public.responder_claims
 for each row execute function public.set_updated_at();
 
-
--- Helper avoids recursive RLS when SOS visibility depends on an active responder claim.
--- Keep the private schema out of exposed Data API schemas in Supabase settings.
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
 grant usage on schema private to authenticated;
@@ -203,6 +198,3 @@ create index if not exists audit_logs_actor_idx
   on public.audit_logs(actor_id, occurred_at desc);
 create index if not exists audit_logs_target_idx
   on public.audit_logs(target_type, target_id, occurred_at desc);
-
--- Audit writes should be performed by trusted server-side code.
--- If tamper-evident chained hashes are required, implement canonical serialization and verify-chain jobs.

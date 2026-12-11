@@ -12,7 +12,6 @@ import 'widgets/chat_bubble.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/suggested_prompts.dart';
 
-/// Screen for conversational disaster assistance and offline survival advice.
 class AssistantScreen extends ConsumerStatefulWidget {
   const AssistantScreen({super.key});
 

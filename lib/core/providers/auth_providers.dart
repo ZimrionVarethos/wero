@@ -8,24 +8,21 @@ import '../../services/auth_service.dart';
 import '../../services/fcm_notification_service.dart';
 import 'supabase_providers.dart';
 
-/// Provider exposing the [AuthService] instance.
 final authServiceProvider = Provider<AuthService>((ref) {
   final client = ref.watch(supabaseClientProvider);
   return AuthService(client);
 });
 
-/// Provider fetching active regencies and cities for region selection.
 final regionsListProvider = FutureProvider<List<Region>>((ref) async {
   final service = ref.watch(authServiceProvider);
   return service.fetchRegions();
 });
 
-/// Async notifier managing the currently signed-in user's profile.
 class UserProfileNotifier extends AsyncNotifier<UserProfile?> {
   @override
   Future<UserProfile?> build() async {
     final service = ref.watch(authServiceProvider);
-    // React to auth state changes.
+
     ref.watch(authStateChangesProvider);
     final profile = await service.fetchProfile();
     if (profile?.regionName != null) {
@@ -36,7 +33,6 @@ class UserProfileNotifier extends AsyncNotifier<UserProfile?> {
     return profile;
   }
 
-  /// Update display name and/or region.
   Future<void> updateProfile({String? displayName, String? regionId}) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
@@ -54,13 +50,11 @@ class UserProfileNotifier extends AsyncNotifier<UserProfile?> {
     });
   }
 
-  /// Manually refresh profile.
   Future<void> refresh() async {
     ref.invalidateSelf();
   }
 }
 
-/// Provider for user profile state.
 final userProfileProvider =
     AsyncNotifierProvider<UserProfileNotifier, UserProfile?>(
       UserProfileNotifier.new,

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Wero | Kesiapsiagaan Bencana di Genggaman",
   description:
-    "Wero membantu warga menerima peringatan bencana sesuai lokasi, membuka peta evakuasi offline, meminta bantuan SOS, dan mempelajari panduan kebencanaan.",
+    "Baca laporan gunung api MAGMA Indonesia/PVMBG, simpan laporan dan metadata posko, serta koordinasikan bantuan SOS. Wero bukan kanal peringatan resmi PVMBG.",
   icons: {
     icon: [{ url: "/logo.png", type: "image/png" }],
     shortcut: "/logo.png",

@@ -8,7 +8,6 @@ import '../../../theme/app_text_styles.dart';
 import 'chat_action_pills.dart';
 import 'chat_markdown.dart';
 
-/// Chat bubble widget displaying either user query or assistant response.
 class ChatBubble extends StatelessWidget {
   const ChatBubble({super.key, required this.message});
 
@@ -78,13 +77,10 @@ class ChatBubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // 1. Header dengan warna biru sesuai palet (AppColors.primaryNavy)
             _buildAssistantHeader(),
 
-            // 2. Garis pembeda / pembatas warna oren sesuai palet logo (AppColors.accentOrange)
             Container(height: 2.5, color: AppColors.accentOrange),
 
-            // 3. Isi kotak chat (background putih)
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.md,
@@ -104,7 +100,6 @@ class ChatBubble extends StatelessWidget {
               ),
             ),
 
-            // 4. Ornamen gunung di bagian bawah kotak chat (seperti login page)
             _buildMountainOrnament(),
           ],
         ),

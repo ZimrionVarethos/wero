@@ -1,4 +1,3 @@
-/// SOS event domain model corresponding to public.sos_events.
 final class SosEvent {
   const SosEvent({
     required this.id,
@@ -19,9 +18,8 @@ final class SosEvent {
 
   final String id;
   final String victimId;
-  final String mode; // 'PUBLIC' | 'PRIVATE'
-  final String
-  status; // 'ACTIVE' | 'CLAIMED' | 'RESOLVED' | 'CANCELLED' | 'EXPIRED'
+  final String mode;
+  final String status;
   final int stage;
   final bool isStale;
   final DateTime? lastConfirmedAt;

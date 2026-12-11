@@ -56,7 +56,7 @@ export default function HeroScene() {
 
   return (
     <figure className="relative h-[620px] sm:h-[680px] lg:h-[720px] overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(120%_90%_at_70%_20%,#1d3a5f_0%,#12263F_55%,#0b1a2c_100%)]">
-      {/* Switcher: Simulasi 3D vs Live Demo HP */}
+      {                                           }
       <div className="absolute left-3 top-3 sm:left-4 sm:top-4 z-20 flex gap-1 rounded-xl bg-[#0b1a2c]/90 p-1 backdrop-blur border border-white/15 shadow-lg">
         <button
           type="button"
@@ -85,16 +85,16 @@ export default function HeroScene() {
       </div>
 
       {viewMode === "DEMO" ? (
-        /* Phone Mockup Screen */
+
         <div className="absolute inset-0 flex items-center justify-center pt-14 pb-4">
           <PhoneMockup demoUrl="/app/index.html" />
         </div>
       ) : (
-        /* 3D Disaster Simulation */
+
         <>
           <DisasterScene scenario={scenario} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
 
-          {/* Pemilih skenario */}
+          {                      }
           <div
             role="radiogroup"
             aria-label="Pilih skenario ilustrasi bencana"
@@ -120,7 +120,7 @@ export default function HeroScene() {
             })}
           </div>
 
-          {/* Legenda */}
+          {             }
           <div className="absolute right-3 top-3 sm:right-4 sm:top-4 z-10 hidden sm:flex flex-col gap-2 rounded-xl bg-[#0b1a2c]/80 p-3 text-xs text-white/85 backdrop-blur border border-white/10">
             <span className="flex items-center gap-2">
               <span className="grid size-5 place-items-center rounded-full bg-[#2E7D32]">

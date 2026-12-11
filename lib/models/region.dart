@@ -1,4 +1,3 @@
-/// Indonesian administrative region model.
 final class Region {
   const Region({
     required this.id,

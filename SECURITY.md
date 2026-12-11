@@ -1,16 +1,30 @@
-# Keamanan Wero
-- Kredensial database/MAGMA dan Firebase Admin hanya di environment server; tidak ada fallback password bawaan.
-- Token MAGMA, cooldown login, cache, dan budget bersama berada di schema private yang tidak dapat dibaca anon/authenticated.
-- Status MAGMA divalidasi 1?4 dan tidak dihitung ulang dari magnitudo gempa.
-- Sumber publikasi, tanggal sumber, waktu sinkronisasi, dan label cache dipisahkan.
-- Cron memerlukan bearer CRON_SECRET. Login panitia dibatasi satu percobaan otomatis per jam.
-- Peran admin diberikan lewat user_roles atau bootstrap ADMIN_EMAILS yang ditetapkan eksplisit. Tidak ada email admin bawaan.
-- Endpoint aksi relawan memverifikasi sesi; identitas tidak dipercaya dari body.
-- Daftar SOS publik memerlukan login dan koordinat valid serta hanya mengeluarkan lokasi perkiraan. Kasus privat tidak masuk daftar publik.
-- Penawaran tugas mengunci kasus dalam transaksi. Relawan hanya boleh mengubah penugasannya sendiri melalui urutan status yang sah.
-- Unggahan dibatasi JPEG/PNG/WebP, 5 MB, authenticated, dan bucket privat. Pemeriksaan MIME/ukuran di bucket harus diterapkan melalui migrasi.
-- Error API umum tidak mengeluarkan detail koneksi database.
-- TLS database memverifikasi CA/hostname; CA Supabase publik berada di web/certs.
-- Laporan audit npm tersedia di docs/security/npm-audit.json setelah pemeriksaan akhir. Tidak ada pemindaian/fuzzing terhadap layanan panitia.
+﻿# Keamanan Wero
 
-Dokumen ini menjelaskan kontrol pada kode. Kelulusan build tidak menggantikan uji RLS dan penugasan pada database uji atau uji notifikasi perangkat nyata. Kredensial lama yang pernah terekspos perlu dirotasi oleh pemilik layanan.
+## Kontrol pada kode
+
+- Kredensial database, MAGMA, Gemini, dan Firebase Admin hanya berada di environment server. Aset publik diperiksa terhadap nilai secret lokal tanpa mencetaknya.
+- Token MAGMA, marker percobaan login, budget, dan cache berada di schema `private`. Login yang belum terkonfirmasi tidak diulang selama satu jam. Lease menghindari refresh bersamaan; koneksi database tidak ditahan saat HTTP berjalan.
+- Sesi admin diverifikasi melalui Supabase. Bootstrap `ADMIN_EMAILS` membutuhkan email terverifikasi. Wilayah wewenang petugas berada di `admin_jurisdictions` dan tidak dapat diganti dengan mengedit profil.
+- Petugas wilayah tidak dapat menghapus siaran nasional/lintas wilayah atau menjalankan siaran BMKG nasional. Moderasi petugas wilayah dibatasi ke kiriman lokal wilayahnya.
+- RLS membatasi SOS privat, inbox, penetapan wilayah, dan perubahan posko. Aksi relawan memakai identitas dari sesi, bukan body, serta mengunci kasus dan kapasitas relawan dalam transaksi.
+- Relawan yang baru ditawari tugas tidak dapat menyelesaikan SOS. Penyelesaian oleh relawan membutuhkan status `ARRIVED`; pemilik tetap bisa menyelesaikan kasusnya sendiri.
+- Daftar SOS publik membutuhkan login, koordinat valid, radius terbatas, dan hanya menampilkan lokasi perkiraan. API privat menggunakan respons tanpa cache.
+- Alarm mobile memeriksa data server, umur publikasi, dan wilayah. Push tanpa ID tidak membunyikan alarm; pembaruan MAGMA bukan pemicu sirene.
+- Cache keluarga/komunitas dipisahkan per akun. Kontak/check-in tidak dianggap terkirim ketika server gagal; data keluarga contoh tidak digunakan sebagai fallback.
+- Payload mutasi JSON dibatasi 20 KB termasuk request tanpa `Content-Length`. Gemini opsional membutuhkan login dan budget PostgreSQL bersama: 6/menit, 100/hari per akun, dan 1.000/hari total. Batas ini memakai jendela sejak permintaan pertama.
+- Panggilan eksternal mempunyai timeout. Error API dan log server menggunakan pesan/kategori aman tanpa respons provider, connection string, token, atau lokasi privat.
+- TLS PostgreSQL memverifikasi CA/hostname. Parameter SSL di URL tidak dapat melemahkan konfigurasi TLS. Penonaktifan TLS hanya tersedia untuk localhost nonproduksi.
+- Bucket gambar privat membatasi JPEG/PNG/WebP dan ukuran 5 MB. MIME dan ekstensi bukan pengganti pemindaian isi file.
+- Header respons menambahkan `nosniff`, kebijakan referrer, batas framing satu origin, serta kebijakan tanpa cache untuk API privat. Preview URL dibatasi ke origin sendiri atau localhost.
+
+## Bukti pemeriksaan
+
+Hasil tersimpan di `docs/security/`: audit dependensi npm, validasi build/tes, pemeriksaan aset publik, dan validasi migrasi. Migrasi ketiga diuji dengan akun/kasus simulasi dalam savepoint yang di-rollback sebelum commit. Tidak ada fixture pengujian yang dipertahankan.
+
+Pemeriksaan lokal dan advisory dependensi tidak membuktikan bahwa aplikasi bebas seluruh kerentanan. Uji penugasan lintas perangkat, penggunaan produksi, batas layanan cloud, konfigurasi Supabase, dan notifikasi perangkat terkunci tetap diperlukan.
+
+## Kredensial lama dan pelaporan
+
+Password akun demo pernah ditulis di kode lama dan telah dihapus dari source serta build terbaru. Pemilik akun harus mengganti password dan mencabut sesi lama. Hapus akun demo atau gunakan akun uji dengan peran minimum. Connection string database yang pernah di-hardcode juga perlu dirotasi jika masih aktif; menghapus source atau Git lokal tidak mencabut kredensial yang telah tersalin.
+
+Jangan melaporkan secret melalui issue publik. Laporkan kerentanan kepada pengelola secara privat dengan rute, langkah reproduksi, dan data simulasi yang tidak memuat identitas/lokasi warga.

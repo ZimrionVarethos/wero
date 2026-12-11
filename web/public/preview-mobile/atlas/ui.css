@@ -1,4 +1,3 @@
-/* Atlas saku Merapi. Paper for reading, dark ink for actions, orange for emphasis. */
 :root {
   --ink:#12263f; --paper:#F4F2EE; --sheet:#FFFFFF; --leaf:#DCE5EF;
   --sky:#DCE5EF; --apricot:#FFE0CC; --edge:#D9D5CD; --line:#D9D5CD;
@@ -94,7 +93,6 @@ body .phone,.phone:has(main),.phone main,.phone.is-account main{background:var(-
 .tera-dialog-head p{color:#294563}
 .tera-intro,.tera-reply{background:#E7EDF4}
 .tera-form{background:var(--sheet)}
-/* One floating navigation across the five tabs. Full names remain accessible. */
 .phone nav{display:flex;align-items:center;justify-content:space-between;gap:2px;background:var(--sheet);border:1.5px solid var(--ink);padding:6px;border-radius:40px;box-shadow:0 3px 0 var(--ink);left:13px;right:13px;bottom:max(13px,env(safe-area-inset-bottom))}
 .phone nav a,.phone nav .explore-tab{flex:1 1 0;flex-direction:row;align-items:center;align-self:center;justify-content:center;min-width:44px;min-height:46px;padding:0;gap:0;color:var(--ink);border-radius:32px;transition:flex .32s var(--turn),background-color .24s var(--turn),color .24s var(--turn),transform .16s var(--turn)}
 .phone nav a[aria-current],.phone nav .explore-tab[aria-current]{flex:1.9 1 0;padding:0 10px;gap:5px;background:var(--ink);color:var(--sheet)}
@@ -188,7 +186,6 @@ body .phone,.phone:has(main),.phone main,.phone.is-account main{background:var(-
 }
 @media(max-width:360px){.phone nav{left:8px;right:8px}.phone nav a[aria-current]{padding-inline:7px}.field-map .map-canvas .chip{padding-inline:5px}.resident-home.home-dashboard,.resident-community,.resident-profile,.resident-map,.profile-settings{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Brand actions and map categories share Wero's navy and orange family. */
 .btn,.posko-action,.connection-actions button,.lost-actions a{background:#E8590C;color:#12263F;border-color:#12263F}
 .btn.light,.account-page .auth-google{background:#FFFFFF;color:#12263F}
 .tera-topics button{background:#FFE0CC;color:#12263F}
@@ -203,8 +200,6 @@ body .phone,.phone:has(main),.phone main,.phone.is-account main{background:var(-
 .resident-editor button{min-height:44px;border:0;border-radius:20px;padding:0 14px;background:var(--leaf);color:var(--ink);font:inherit;cursor:pointer}
 .resident-photo{width:100%;max-height:300px;object-fit:contain}
 .home-dashboard section>[hidden]{display:none!important}
-
-/* Give the dock its own space below the scrolling content. */
 .phone nav{position:relative;inset:auto;margin:4px 12px max(10px,env(safe-area-inset-bottom));border:1px solid var(--edge);box-shadow:0 2px 6px #12263f12}
 .phone:not(.is-lost):not(.is-disconnected):not(.is-account) main{padding-bottom:24px;scroll-padding-bottom:24px}
 .phone main:has(.resident-home){padding-bottom:76px}
@@ -239,8 +234,6 @@ body .phone,.phone:has(main),.phone main,.phone.is-account main{background:var(-
 .identity-sheet input{font:inherit;min-height:44px;padding:8px;border:1px solid var(--edge);border-radius:8px}
 .account-line{padding:12px 0 4px;border-top:1px solid var(--edge);margin-top:8px;display:grid;gap:4px;overflow-wrap:anywhere}
 .account-line small,.identity-heading span{color:#53616d}
-
-/* The landscape, edition and reading controls form a single bulletin. */
 .home-dashboard .atlas-cover { height:clamp(104px,28vw,132px); }
 .home-dashboard .atlas-cover .bulletin-landscape { inset:0; height:100%; object-position:center 53%; }
 .atlas-caption { padding:12px 16px 8px; background:var(--sheet); }
@@ -259,8 +252,6 @@ body .phone,.phone:has(main),.phone main,.phone.is-account main{background:var(-
 .report-actions button[aria-pressed=true] { color:var(--ink); background:var(--leaf); }
 .phone :is(.detail-band,.account-cover) { border-width:1px; }
 @media (hover:hover) { .report-actions button:hover { background:var(--leaf); } }
-
-/* A glimpse of the next cover signals that the highlights can be swiped. */
 .highlights-title { margin:0 0 10px; font-size:21px; letter-spacing:-.045em; }
 .highlights-track {
   position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:94%; gap:10px;

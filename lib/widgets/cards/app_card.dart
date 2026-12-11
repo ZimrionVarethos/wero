@@ -3,13 +3,6 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 
-/// Universal Card container for Siagaku.
-/// Enforces single design specification:
-/// - Surface White background
-/// - 1.0 dp solid Border Neutral
-/// - 12.0 dp corner radius
-/// - 16.0 dp standard internal padding
-/// - Subtle elevation/shadow cue
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,

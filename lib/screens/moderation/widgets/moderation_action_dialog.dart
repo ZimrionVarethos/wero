@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal dialog for confirming a moderation decision (Approve vs Takedown).
 class ModerationActionDialog extends StatefulWidget {
   const ModerationActionDialog({
     super.key,

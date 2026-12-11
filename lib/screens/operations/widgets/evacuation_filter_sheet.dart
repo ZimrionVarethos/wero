@@ -5,7 +5,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'evacuation_filter_tile.dart';
 
-/// Modal bottom sheet for selecting evacuation facility filter options.
 class EvacuationFilterSheet extends StatefulWidget {
   const EvacuationFilterSheet({
     super.key,
@@ -16,7 +15,6 @@ class EvacuationFilterSheet extends StatefulWidget {
   final String? currentKind;
   final ValueChanged<String?> onApply;
 
-  /// Shows the evacuation filter bottom sheet modal.
   static Future<void> show(
     BuildContext context, {
     required String? currentKind,
@@ -93,7 +91,6 @@ class _EvacuationFilterSheetState extends State<EvacuationFilterSheet> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Drag handle
           Container(
             margin: const EdgeInsets.only(top: AppSpacing.sm),
             width: 36,
@@ -103,7 +100,7 @@ class _EvacuationFilterSheetState extends State<EvacuationFilterSheet> {
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          // Header bar
+
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.pagePadding,
@@ -150,7 +147,6 @@ class _EvacuationFilterSheetState extends State<EvacuationFilterSheet> {
           ),
           const Divider(height: 1, color: AppColors.borderNeutral),
 
-          // Options list
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.pagePadding,
@@ -167,7 +163,6 @@ class _EvacuationFilterSheetState extends State<EvacuationFilterSheet> {
             ),
           ),
 
-          // Apply button
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.pagePadding,

@@ -1,4 +1,3 @@
-/// Hazard tag model corresponding to public.hazard_tags.
 final class HazardTag {
   const HazardTag({required this.id, required this.slug, required this.name});
 

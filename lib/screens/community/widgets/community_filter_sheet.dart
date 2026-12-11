@@ -8,11 +8,9 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal bottom sheet for filtering community posts by scope and category.
 class CommunityFilterSheet extends ConsumerStatefulWidget {
   const CommunityFilterSheet({super.key});
 
-  /// Displays the filter bottom sheet.
   static Future<void> show(BuildContext context) {
     return showModalBottomSheet<void>(
       context: context,

@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/evacuation_point.dart';
 
-/// Service managing offline persistence for evacuation shelters and assembly points.
 class EvacuationCacheService {
   const EvacuationCacheService();
 
@@ -14,7 +13,6 @@ class EvacuationCacheService {
   static const String _offlineMapReadyKey = 'wero_offline_map_ready_flag';
   static const String _offlineMapDateKey = 'wero_offline_map_saved_date';
 
-  /// Check whether the user has pre-downloaded the offline map pack for their area.
   Future<bool> isOfflineMapDownloaded() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -24,7 +22,6 @@ class EvacuationCacheService {
     }
   }
 
-  /// Mark offline map as downloaded with current date and point count.
   Future<void> setOfflineMapDownloaded({
     required bool isDownloaded,
     int pointsCount = 0,
@@ -45,7 +42,6 @@ class EvacuationCacheService {
     }
   }
 
-  /// Returns the formatted date string when the offline map was downloaded.
   Future<String?> getOfflineMapDownloadedDate() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -55,7 +51,6 @@ class EvacuationCacheService {
     }
   }
 
-  /// Save last known or synced user location coordinates to local storage.
   Future<void> saveLastLocation(double lat, double lng) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -66,7 +61,6 @@ class EvacuationCacheService {
     }
   }
 
-  /// Retrieve last known or synced user coordinates if available.
   Future<({double lat, double lng})?> getLastLocation() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -81,7 +75,6 @@ class EvacuationCacheService {
     return null;
   }
 
-  /// Save loaded evacuation points to persistent local cache.
   Future<void> cachePoints(List<EvacuationPoint> points) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -92,7 +85,6 @@ class EvacuationCacheService {
     }
   }
 
-  /// Retrieve cached evacuation points when offline or when network fails.
   Future<List<EvacuationPoint>> getCachedPoints({
     String? kind,
     String? searchQuery,

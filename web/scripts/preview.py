@@ -1,4 +1,3 @@
-"""Serve the mobile preview and the same fixed weather endpoint as the web app."""
 import argparse
 import json
 import time
@@ -25,7 +24,6 @@ class Preview(SimpleHTTPRequestHandler):
         try:
             with lock:
                 if not forecast or time.monotonic() - updated > 600:
-                    # System curl uses the native trust store on the development Mac.
                     payload = subprocess.check_output(
                         ["curl", "--fail", "--silent", "--max-time", "5", FORECAST_URL],
                         timeout=6,

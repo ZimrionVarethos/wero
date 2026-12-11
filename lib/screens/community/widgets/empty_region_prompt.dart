@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Prompt widget displayed when local feed is selected but user has no region configured.
 class EmptyRegionPrompt extends StatelessWidget {
   const EmptyRegionPrompt({super.key, required this.onConfigureRegion});
 

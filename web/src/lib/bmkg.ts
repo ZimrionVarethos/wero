@@ -29,7 +29,6 @@ export async function syncBmkgToDatabase(
   const disasterType = isTsunami ? 'TSUNAMI' : 'EARTHQUAKE';
   const sourceEventId = `BMKG-${quake.DateTime || `${quake.Tanggal}-${quake.Jam}`}`;
 
-  // Check if this exact BMKG earthquake is already recorded in the database
   const existing = await pool.query<{ id: string; severity: string; source_payload: Record<string,unknown> }>(
     `select id, severity, source_payload from public.disaster_events
      where source = 'BMKG TEWS' and source_event_id = $1 limit 1`,
@@ -39,7 +38,6 @@ export async function syncBmkgToDatabase(
   const isNewEvent = existing.rows.length === 0;
   const isSeverityEscalated = !isNewEvent && existing.rows[0].severity !== severity;
 
-  // If this earthquake has already been ingested and pushed, and is NOT a manual admin broadcast or severity escalation, SKIP PUSH completely!
   if (!isNewEvent && !isSeverityEscalated && !forcePush && !actorId) {
     return {
       id: existing.rows[0].id,
@@ -91,7 +89,6 @@ export async function syncBmkgToDatabase(
 
   const eventId = rows[0]?.id;
 
-  // Dispatch FCM push to mobile users only for new event, severity escalation, or manual push
   const fcm = await sendFcmBroadcast({
     headline,
     severity,
@@ -99,7 +96,7 @@ export async function syncBmkgToDatabase(
     targetRegions: ['Seluruh Wilayah Indonesia'],
     eventId,
   }).catch((err) => {
-    console.error('[FCM] Error dispatching BMKG broadcast:', err);
+    console.error('[FCM] Error dispatching BMKG broadcast:', { type: err instanceof Error ? err.name : "UnknownError" });
     return { success: false };
   });
 
@@ -138,4 +135,3 @@ export async function syncBmkgToDatabase(
     headline,
   };
 }
-

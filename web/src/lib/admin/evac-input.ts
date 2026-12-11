@@ -21,7 +21,6 @@ function text(value: unknown, max: number): string | null {
   return t ? t.slice(0, max) : null;
 }
 
-/** Validates the evacuation point form. Indonesia spans roughly 6N to 11S and 95E to 141E. */
 export function parseEvacInput(body: Record<string, unknown>, requireAll: boolean): EvacInput {
   const name = text(body.name, 120);
   if (requireAll && (!name || name.length < 3)) throw new HttpError(400, 'Nama titik minimal 3 karakter.');

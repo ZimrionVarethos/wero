@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Informational box showing official BNPB/BMKG earthquake survival protocol.
 class QuakeSafetyProtocolBox extends StatelessWidget {
   const QuakeSafetyProtocolBox({super.key});
 

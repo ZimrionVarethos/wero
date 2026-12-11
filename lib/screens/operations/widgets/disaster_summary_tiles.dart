@@ -4,8 +4,6 @@ import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 
-/// Top summary metrics tile row showing disaster warning state,
-/// latest magnitude, and tsunami risk.
 class DisasterSummaryTiles extends StatelessWidget {
   const DisasterSummaryTiles({super.key, required this.quake});
 

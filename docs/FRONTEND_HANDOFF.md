@@ -1,0 +1,93 @@
+﻿# Handoff frontend Wero
+
+Frontend final menggunakan Flutter Atlas di `lib/`. Perubahan pada prototipe `web/public/preview-mobile` tidak otomatis masuk aplikasi. Backend berada di `web/`; gunakan kontrak yang sudah tersedia dan pertahankan batas akses server.
+
+## Area pekerjaan
+
+| Area | Titik masuk |
+| --- | --- |
+| Tema, warna, jarak, tipografi | `lib/theme/`, `lib/widgets/atlas_primary_button.dart` |
+| Navigasi | `lib/routing/app_router.dart` |
+| Pantauan dan inbox MAGMA | `lib/screens/magma/`, `lib/core/providers/magma_providers.dart`, `lib/services/magma_service.dart` |
+| SOS, peta posko, tugas relawan | `lib/screens/operations/`, `lib/core/providers/operations_providers.dart` |
+| Website publik | `web/src/app/page.tsx`, `web/src/app/pantauan/`, `web/src/components/landing/` |
+| Dashboard petugas | `web/src/app/admin/(panel)/`, `web/src/components/admin/` |
+| Fetch dashboard | `web/src/lib/admin/client.ts`, `web/src/lib/admin/use-admin-data.ts` |
+
+Pertahankan loading, kosong, gagal, salinan tersimpan, dan aksi mencoba kembali. Status penting perlu teks/ikon selain warna. Jangan menambahkan data contoh sebagai pengganti laporan resmi yang gagal dimuat.
+
+## Kontrak MAGMA
+
+| Endpoint | Akses | Hasil |
+| --- | --- | --- |
+| `GET /api/magma/volcanoes` | Publik | `MagmaEnvelope<Volcano[]>` |
+| `GET /api/magma/reports/{code}` | Publik | `MagmaEnvelope<VolcanoReport[]>` |
+| `GET /api/magma/publications?id={publicationId}` | Publik | Arsip versi laporan, selalu ditandai stale |
+| `GET /api/magma/cron` | Bearer `CRON_SECRET`, server saja | Sinkronisasi inbox, bukan endpoint refresh UI |
+
+Tipe lengkap ada di `web/src/lib/magma/types.ts`. Gunakan `code` dari katalog untuk meminta laporan. Contoh kode Merapi adalah `MER`. Biarkan urutan laporan dari backend menentukan laporan terbaru.
+
+```ts
+{
+  success: true,
+  data: [],
+  source: "MAGMA Indonesia, PVMBG",
+  disclaimer: "Wero bukan kanal peringatan resmi PVMBG.",
+  fetchedAt: "2026-12-11T00:00:00.000Z",
+  expiresAt: "2026-12-11T00:05:00.000Z",
+  stale: false,
+  cached: true
+}
+```
+
+Contoh waktu di atas merupakan ilustrasi kontrak, bukan data pemantauan. Tanggal laporan berada di `publishedAt`; `fetchedAt` hanya waktu sinkronisasi. `cached: true` berarti data berasal dari cache dan masih bisa segar; tampilkan kedaluwarsa berdasarkan `stale`/`expiresAt`. Mobile menambah label `offline` untuk salinan lokal.
+
+Gunakan `activityLevel` 1–4 dan `activityLabel` dari MAGMA. Jangan menyamakan indikator gempa Wero dengan level gunung. Rekomendasi ditampilkan sebagai teks biasa; jangan memasukkan HTML sumber ke DOM. `sourceUrl` hanya boleh dibuka jika tersedia. Tidak boleh ada Secret Key atau login MAGMA di browser/Flutter.
+
+Ketika backend mengembalikan 503, data pertama mungkin sedang disinkronkan. Hormati `Retry-After` dan tampilkan tombol coba lagi. Hindari loop fetch otomatis pada error. Mobile membatasi fetch berulang; backend menyatukan refresh lintas klien.
+
+## Inbox
+
+Baca `public.magma_notifications` melalui Supabase dalam sesi pemilik; RLS membatasi baris. Pemantauan memakai `public.volcano_subscriptions` milik pengguna. Buka `publication_id` yang disimpan pada notifikasi agar pembaca melihat versi laporan yang sama, bukan laporan terbaru yang sudah berbeda.
+
+Push MAGMA adalah pemberitahuan publikasi dan tidak memicu sirene. Inbox tidak menjamin notifikasi ketika aplikasi ditutup.
+
+## SOS dan relawan
+
+| Aksi | Kontrak |
+| --- | --- |
+| Kirim SOS | RPC `submit_sos(p_request_id,p_mode,p_latitude,p_longitude,p_accuracy_m,p_note)` melalui Supabase Auth |
+| Status milik warga | `OperationsService.fetchResidentSos()` dan provider yang sudah tersedia |
+| SOS publik sekitar | `GET /api/sos/public?lat=…&lng=…&radius=…`, Bearer Supabase; radius maksimum 20.000 meter, lokasi perkiraan |
+| Ambil/ubah tugas publik | `POST /api/sos/public`, body `{sos_id,status}`; identitas dari sesi |
+| Tugas yang ditawarkan | `GET /api/volunteer`, Bearer Supabase |
+| Tanggapi tugas | `POST /api/volunteer`, body `{sos_id,status}` |
+| Penawaran petugas | `/api/sos/{id}/assignment`, sesi cookie dashboard |
+
+Alur tawaran: `OFFERED → ACCEPTED → EN_ROUTE → ARRIVED`. `DECLINED` menolak tawaran; `RELEASED` melepas penanganan sesuai transisi server. Jangan menampilkan “relawan sudah berangkat” ketika baru ditawarkan atau diterima. Penyelesaian oleh relawan baru diizinkan setelah `ARRIVED`; pemilik dapat menyelesaikan kasusnya sendiri.
+
+Retry pengiriman mempertahankan `p_request_id`. Timeout belum berarti gagal terkirim; muat ulang status sebelum membuat permintaan baru. Tampilkan salinan terakhir sebagai belum terkonfirmasi ketika jaringan putus. Respons 409 berarti konflik/status sudah berubah; muat ulang sebelum menawarkan aksi berikutnya.
+
+Satu relawan hanya mengambil satu kasus aktif. UI tidak boleh mengirim `responder_id` sebagai pengganti autentikasi pada endpoint relawan. Jangan memasukkan koordinat warga, token, atau detail privat ke log, analytics, maupun screenshot publik.
+
+## Dashboard dan peran
+
+Dashboard memakai cookie Supabase. `adminFetch` menangani sesi berakhir; 401 meminta login, 403 menunjukkan batas akses. Peran berasal dari `user_roles`; wilayah wewenang berasal dari `admin_jurisdictions`, bukan wilayah profil yang diedit warga.
+
+Petugas wilayah mengelola SOS dan posko sesuai wilayah, menyiarkan pesan ke wilayah sendiri, serta memoderasi kiriman lokalnya. Siaran nasional/lintas wilayah dan publikasi BMKG nasional memerlukan super admin. Moderator komunitas memiliki modul moderasi sesuai peran khusus. Batas ini tetap diperiksa backend/RLS meskipun tombol disembunyikan UI.
+
+Error backend dapat mengandung `code` diagnosis seperti `DATABASE_NOT_CONFIGURED`, `DATABASE_TLS_FAILED`, atau `DATABASE_MIGRATION_REQUIRED`. Tampilkan pesan yang aman; jangan meminta pengguna memasukkan connection string pada UI.
+
+## Fitur yang perlu dibatasi dalam desain
+
+- Offline berarti laporan/panduan/metadata posko tersimpan, tanpa janji navigasi atau tile peta offline.
+- Seed bencana lama disembunyikan dan ditandai simulasi; posko contoh yang belum diverifikasi dinonaktifkan. Tambahkan data posko nyata melalui petugas, dengan sumber dan verifikasi.
+- Kontak/check-in keluarga belum memiliki skema lengkap di repo; jangan menjanjikan pengiriman berhasil. Tidak ada fallback keluarga contoh yang dianggap data nyata.
+- Halaman simulasi/prototipe harus terus memakai label Simulasi.
+- Kredensial login demo lama sudah dihapus. Gunakan akun uji terpisah dan jangan menulis password di source.
+
+## Sebelum handoff disetujui
+
+Jalankan pemeriksaan pada README. Coba satu gunung dari katalog, buka laporan, putuskan jaringan dan cek label salinan, lalu baca inbox. Uji satu SOS privat menggunakan akun warga, petugas, dan relawan terpisah; pastikan akun luar wilayah ditolak. Uji alarm pada wilayah yang sesuai dan tidak sesuai menggunakan data simulasi, tanpa mengirim siaran darurat nyata.
+
+Setelah mengedit Flutter, rebuild lewat script staging dan ganti APK. Setelah mengedit backend atau environment Vercel, redeploy proyek yang sama. Perubahan lokal tidak mengubah deployment yang sedang live.

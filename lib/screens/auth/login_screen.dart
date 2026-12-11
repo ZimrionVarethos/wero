@@ -6,7 +6,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import 'widgets/login_form_card.dart';
 
-/// Atlas account entry point for sign-in and registration.
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 

@@ -4,21 +4,21 @@ import { syncBmkgToDatabase, resolveBmkgSeverity } from '@/lib/bmkg';
 
 import { requireAdmin, errorResponse } from '@/lib/admin/session';
 
-// Server-side in-memory cache for BMKG feeds
+
 interface QuakePayload {Tanggal?:string;Jam?:string;DateTime?:string;Coordinates?:string;Magnitude?:string;Kedalaman?:string;Wilayah?:string;Potensi?:string;Dirasakan?:string;Shakemap?:string}
 interface BmkgFeed {Infogempa?:{gempa?:QuakePayload}}
 let cachedLatest: { data: BmkgFeed; timestamp: number } | null = null;
 let cachedFelt: { data: BmkgFeed; timestamp: number } | null = null;
 
-const CACHE_TTL_MS = 25000; // 25 seconds TTL
+const CACHE_TTL_MS = 25000;
 
-/**
- * Maps BMKG earthquake data to Wero 4-tier alert level:
- * - AWAS: M >= 7.0 or Tsunami potential (Ancaman sedang terjadi, segera bertindak)
- * - SIAGA: M >= 6.0 (Ancaman dekat, bersiap evakuasi)
- * - WASPADA: M >= 5.0 or felt quake (Potensi ancaman, pantau perkembangan)
- * - INFO: M < 5.0 (Informasi umum tanpa tindakan segera)
- */
+
+
+
+
+
+
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
 
       if (!json) {
         const res = await fetch('https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json', {
-          headers: { 'User-Agent': 'Wero-Operations-Server/1.0' },
+          headers: { 'User-Agent': 'Wero-Operations-Server/1.0' }, signal: AbortSignal.timeout(6000),
           next: { revalidate: 25 },
         });
 
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
         try {
           syncResult = await syncBmkgToDatabase(quake);
         } catch (e) {
-          console.warn('Auto-sync BMKG error:', e);
+          console.warn('Auto-sync BMKG error:', { type: e instanceof Error ? e.name : "UnknownError" });
         }
       }
 
@@ -72,7 +72,7 @@ export async function GET(req: NextRequest) {
 
       if (!json) {
         const res = await fetch('https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json', {
-          headers: { 'User-Agent': 'Wero-Operations-Server/1.0' },
+          headers: { 'User-Agent': 'Wero-Operations-Server/1.0' }, signal: AbortSignal.timeout(6000),
           next: { revalidate: 35 },
         });
 
@@ -94,7 +94,7 @@ export async function GET(req: NextRequest) {
       { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } },
     );
   } catch (err: unknown) {
-    console.error('BMKG proxy error:', err);
+    console.error('BMKG proxy error:', { type: err instanceof Error ? err.name : "UnknownError" });
     if (cachedLatest?.data) {
       const quake = cachedLatest.data?.Infogempa?.gempa;
       return NextResponse.json({
@@ -116,13 +116,13 @@ export async function GET(req: NextRequest) {
 
 export async function POST() {
   try {
-    const session = await requireAdmin();
+    const session = await requireAdmin(['SUPER_ADMIN']);
 
-    // Official-source broadcasts always fetch the source; caller data cannot impersonate BMKG.
+
     let quake;
     if (!quake) {
       const res = await fetch('https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json', {
-        headers: { 'User-Agent': 'Wero-Operations-Server/1.0' },
+        headers: { 'User-Agent': 'Wero-Operations-Server/1.0' }, signal: AbortSignal.timeout(6000),
       });
       if (!res.ok) throw new Error('Gagal mengambil data terkini dari server BMKG.');
       const json = await res.json();

@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-11T12:01:36.795Z",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "ecosystem": "Pub",
+  "packagesChecked": 157,
+  "sdkPackagesExcluded": true,
+  "findings": [],
+  "incomplete": false,
+  "passed": true
+}

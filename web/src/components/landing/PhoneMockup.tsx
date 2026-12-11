@@ -26,7 +26,10 @@ export default function PhoneMockup({
   const applyCustomUrl = (e: React.FormEvent) => {
     e.preventDefault();
     if (customInput.trim()) {
-      setActiveUrl(customInput.trim());
+      const url = new URL(customInput.trim(), window.location.origin);
+      if (!['http:', 'https:'].includes(url.protocol)) return;
+      if (url.origin !== window.location.origin && !['localhost','127.0.0.1'].includes(url.hostname)) return;
+      setActiveUrl(url.href);
       setIsLoading(true);
       setIframeKey((prev) => prev + 1);
       setShowConfig(false);
@@ -35,7 +38,7 @@ export default function PhoneMockup({
 
   return (
     <div className={`flex flex-col items-center ${className}`}>
-      {/* Header bar controls */}
+      {                         }
       <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-accent border border-accent/30">
           <Sparkles className="size-3.5" aria-hidden />
@@ -71,7 +74,7 @@ export default function PhoneMockup({
         </a>
       </div>
 
-      {/* URL Config Popup */}
+      {                      }
       {showConfig && (
         <form
           onSubmit={applyCustomUrl}
@@ -105,23 +108,23 @@ export default function PhoneMockup({
         </form>
       )}
 
-      {/* Realistic Smartphone Chassis Frame (Compact & Sleek) */}
+      {                                                          }
       <div className="relative mx-auto w-[240px] sm:w-[260px] md:w-[280px] aspect-[9/18.5] rounded-[44px] bg-[#12141a] p-[8px] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.18)] ring-1 ring-white/10">
-        {/* Exterior button accents (Volume & Power notches) */}
+        {                                                      }
         <div className="absolute -left-[10px] top-20 h-7 w-[2.5px] rounded-l-md bg-[#2d3139]" />
         <div className="absolute -left-[10px] top-30 h-7 w-[2.5px] rounded-l-md bg-[#2d3139]" />
         <div className="absolute -right-[10px] top-24 h-10 w-[2.5px] rounded-r-md bg-[#2d3139]" />
 
-        {/* Inner Phone Screen */}
+        {                        }
         <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-white shadow-inner">
-          {/* Dynamic Island / Top Speaker & Camera Notch */}
+          {                                                 }
           <div className="pointer-events-none absolute left-1/2 top-2 z-30 flex h-4.5 -translate-x-1/2 items-center justify-between gap-2 rounded-full bg-black px-2.5 shadow-md">
             <div className="size-1.5 rounded-full bg-[#182335] ring-1 ring-white/10" />
             <div className="h-0.5 w-4 rounded-full bg-[#1e2029]" />
             <div className="size-1 rounded-full bg-[#0d47a1]/80" />
           </div>
 
-          {/* Loading indicator */}
+          {                       }
           {isLoading && (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#f4f2ee] text-navy">
               <div className="size-8 animate-spin rounded-full border-3 border-accent border-t-transparent" />
@@ -129,7 +132,7 @@ export default function PhoneMockup({
             </div>
           )}
 
-          {/* Live Flutter App Iframe */}
+          {                             }
           <iframe
             key={iframeKey}
             src={activeUrl}
@@ -139,7 +142,7 @@ export default function PhoneMockup({
             allow="geolocation; camera; microphone"
           />
 
-          {/* Bottom Home Indicator Bar */}
+          {                               }
           <div className="pointer-events-none absolute bottom-1.5 left-1/2 z-30 h-1 w-24 -translate-x-1/2 rounded-full bg-black/40 backdrop-blur-sm" />
         </div>
       </div>

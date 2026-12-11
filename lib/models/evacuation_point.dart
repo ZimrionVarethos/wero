@@ -1,4 +1,3 @@
-/// Evacuation point facility model corresponding to public.evacuation_points.
 final class EvacuationPoint {
   const EvacuationPoint({
     required this.id,
@@ -13,8 +12,7 @@ final class EvacuationPoint {
   });
 
   final String id;
-  final String
-  kind; // 'ASSEMBLY' | 'SHELTER' | 'HEALTH' | 'ROUTE' | 'WATER' | 'OTHER'
+  final String kind;
   final String name;
   final String? description;
   final String? address;

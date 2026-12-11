@@ -4,11 +4,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Horizontally scrollable month label row for the Statistics screen.
-///
-/// [selectedMonth] is the currently active month label string.
-/// [months] is the ordered list of month names.
-/// [onMonthSelected] updates selection in the parent widget.
 class MonthSelector extends StatelessWidget {
   const MonthSelector({
     super.key,

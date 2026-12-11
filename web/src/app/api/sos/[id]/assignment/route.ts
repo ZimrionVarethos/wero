@@ -1,3 +1,4 @@
+import { boundedJson } from '@/lib/http';
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { errorResponse, HttpError, isUuid, regionScope, requireAdmin } from '@/lib/admin/session';
@@ -24,7 +25,7 @@ export async function POST(request: Request,{params}:Params) {
   let client;
   try {
     const session=await requireAdmin(); const scope=regionScope(session); const {id}=await params;
-    const body=await request.json();
+    const body=await boundedJson(request);
     if (!isUuid(id)||!isUuid(body.responder_id)) throw new HttpError(400,'ID tidak valid.');
     client=await pool.connect(); await client.query('BEGIN');
     const match=await client.query(`${SOS_SCOPE_CTE} select s.id,s.victim_id,p.region_id from public.sos_events s ${SOS_SCOPE_JOIN}

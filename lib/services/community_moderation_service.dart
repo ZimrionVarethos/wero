@@ -4,13 +4,11 @@ import '../core/errors/app_exceptions.dart';
 import '../models/community_report.dart';
 import '../models/moderation_action.dart';
 
-/// Service managing community reports, moderation actions, and trust verification.
 class CommunityModerationService {
   const CommunityModerationService(this._client);
 
   final SupabaseClient? _client;
 
-  /// Check whether the specified user has moderator or admin privileges.
   Future<bool> checkIsModerator(String? userId) async {
     final client = _client;
     if (client == null || userId == null || userId.isEmpty) return false;
@@ -32,7 +30,6 @@ class CommunityModerationService {
     }
   }
 
-  /// Fetch list of community reports pending moderation review.
   Future<List<CommunityReport>> fetchPendingReports() async {
     final client = _client;
     if (client == null) return _samplePendingReports;
@@ -58,7 +55,6 @@ class CommunityModerationService {
     }
   }
 
-  /// Fetch audit log of recent community moderation actions.
   Future<List<ModerationAction>> fetchModerationHistory() async {
     final client = _client;
     if (client == null) return _sampleActions;
@@ -83,7 +79,6 @@ class CommunityModerationService {
     }
   }
 
-  /// Restore reported post back to PUBLISHED and dismiss the report.
   Future<void> approveAndRestorePost({
     required String postId,
     required String reportId,
@@ -98,13 +93,11 @@ class CommunityModerationService {
     try {
       final now = DateTime.now().toIso8601String();
 
-      // 1. Restore post
       await client
           .from('community_posts')
           .update({'status': 'PUBLISHED'})
           .eq('id', postId);
 
-      // 2. Dismiss report
       await client
           .from('community_reports')
           .update({
@@ -115,7 +108,6 @@ class CommunityModerationService {
           })
           .eq('id', reportId);
 
-      // 3. Log moderation action
       await client.from('community_moderation_actions').insert({
         'post_id': postId,
         'moderator_id': user.id,
@@ -124,11 +116,10 @@ class CommunityModerationService {
         'created_at': now,
       });
     } catch (e) {
-      throw ServerException('Gagal memulihkan postingan: $e', e);
+      throw ServerException('Gagal memulihkan postingan.', e);
     }
   }
 
-  /// Takedown reported post to REMOVED and mark report as reviewed.
   Future<void> takedownPost({
     required String postId,
     required String reportId,
@@ -143,13 +134,11 @@ class CommunityModerationService {
     try {
       final now = DateTime.now().toIso8601String();
 
-      // 1. Remove post
       await client
           .from('community_posts')
           .update({'status': 'REMOVED'})
           .eq('id', postId);
 
-      // 2. Resolve report
       await client
           .from('community_reports')
           .update({
@@ -160,7 +149,6 @@ class CommunityModerationService {
           })
           .eq('id', reportId);
 
-      // 3. Log moderation action
       await client.from('community_moderation_actions').insert({
         'post_id': postId,
         'moderator_id': user.id,
@@ -169,11 +157,10 @@ class CommunityModerationService {
         'created_at': now,
       });
     } catch (e) {
-      throw ServerException('Gagal menghapus postingan: $e', e);
+      throw ServerException('Gagal menghapus postingan.', e);
     }
   }
 
-  // Fallback offline sample data
   static final _samplePendingReports = [
     CommunityReport(
       id: 'b1a2b3c4-0001-4000-8000-000000000001',

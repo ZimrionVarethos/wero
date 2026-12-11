@@ -4,25 +4,26 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/providers/supabase_providers.dart';
 
-final magmaInboxProvider = StreamProvider<List<Map<String, dynamic>>>((
-  ref,
-) async* {
-  final client = ref.watch(supabaseClientProvider);
-  final user = ref.watch(currentUserProvider);
-  if (client == null || user == null) {
-    yield [];
-    return;
-  }
-  while (true) {
-    yield await client
-        .from('magma_notifications')
-        .select()
-        .eq('user_id', user.id)
-        .order('created_at', ascending: false)
-        .limit(30);
-    await Future<void>.delayed(const Duration(seconds: 20));
-  }
-});
+final magmaInboxProvider =
+    StreamProvider.autoDispose<List<Map<String, dynamic>>>((ref) async* {
+      final client = ref.watch(supabaseClientProvider);
+      final user = ref.watch(currentUserProvider);
+      var disposed = false;
+      ref.onDispose(() => disposed = true);
+      if (client == null || user == null) {
+        yield [];
+        return;
+      }
+      while (!disposed) {
+        yield await client
+            .from('magma_notifications')
+            .select()
+            .eq('user_id', user.id)
+            .order('created_at', ascending: false)
+            .limit(30);
+        await Future<void>.delayed(const Duration(seconds: 20));
+      }
+    });
 
 class MagmaNotificationsScreen extends ConsumerWidget {
   const MagmaNotificationsScreen({super.key});

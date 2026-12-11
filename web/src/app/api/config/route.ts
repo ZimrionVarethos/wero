@@ -12,7 +12,8 @@ export async function OPTIONS() {
 }
 
 export async function GET() {
-  const mapboxToken = process.env.MAP_PROVIDER === 'mapbox' ? process.env.NEXT_PUBLIC_MAPBOX_TOKEN || process.env.MAPBOX_TOKEN || '' : '';
+  const configuredToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
+  const mapboxToken = process.env.MAP_PROVIDER === 'mapbox' && configuredToken.startsWith('pk.') ? configuredToken : '';
   return NextResponse.json(
     {
       success: true,

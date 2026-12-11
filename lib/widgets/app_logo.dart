@@ -3,11 +3,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 
-/// Reusable application brand logo widget displaying `logodantulisan.png`.
-/// Features:
-/// - Fixed height constraint with aspect ratio preservation
-/// - Semantic accessibility label
-/// - Graceful fallback during tests or offline asset loading
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.height = 28.0});
 

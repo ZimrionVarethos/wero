@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Informational card summarizing the offline map radius, shelter count, and stored status.
 class OfflineDownloadSummaryCard extends StatelessWidget {
   const OfflineDownloadSummaryCard({
     super.key,

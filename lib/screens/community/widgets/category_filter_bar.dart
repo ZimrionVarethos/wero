@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Horizontal scrollable bar for filtering community posts by category.
 class CategoryFilterBar extends StatelessWidget {
   const CategoryFilterBar({
     super.key,

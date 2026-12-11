@@ -5,7 +5,6 @@ import 'package:latlong2/latlong.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 
-/// Floating zoom in, zoom out, and re-center controls for map view.
 class MapZoomControls extends StatelessWidget {
   const MapZoomControls({
     super.key,

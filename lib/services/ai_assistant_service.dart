@@ -10,16 +10,13 @@ import '../data/emergency_guides_data.dart';
 import '../models/chat_message.dart';
 import '../models/emergency_guide.dart';
 
-/// Service powering the AI Disaster Assistant with Gemini API & offline fallback.
 class AiAssistantService {
   AiAssistantService([this._client, http.Client? httpClient])
     : _httpClient = httpClient ?? http.Client();
 
-  // ignore: unused_field
   final SupabaseClient? _client;
   final http.Client _httpClient;
 
-  /// Generates a response using Gemini API with offline survival fallback.
   Future<ChatMessage> generateResponse(
     String userQuery, {
     List<ChatMessage> previousMessages = const [],
@@ -36,9 +33,7 @@ class AiAssistantService {
           previousMessages: previousMessages,
         );
         if (geminiMsg != null) return geminiMsg;
-      } catch (_) {
-        // Fall back gracefully to offline disaster engine
-      }
+      } catch (_) {}
     }
 
     return _generateOfflineFallback(query, messageId);
@@ -65,8 +60,17 @@ class AiAssistantService {
     });
 
     final res = await _httpClient
-        .post(url, headers: {'Content-Type': 'application/json'}, body: body)
-        .timeout(const Duration(seconds: 12));
+        .post(
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            if (_client?.auth.currentSession != null)
+              'Authorization':
+                  'Bearer ${_client!.auth.currentSession!.accessToken}',
+          },
+          body: body,
+        )
+        .timeout(const Duration(seconds: 18));
 
     if (res.statusCode == 200) {
       final json = jsonDecode(res.body) as Map<String, dynamic>;

@@ -4,8 +4,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Reusable offline mode banner.
-/// Honest about offline capability: notifies the user that cached data is being displayed.
 class OfflineBannerView extends StatelessWidget {
   const OfflineBannerView({
     super.key,

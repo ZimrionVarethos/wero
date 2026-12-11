@@ -4,7 +4,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Semantic disaster alert level as specified in SKILL.md.
 enum DisasterStatusLevel {
   awas('AWAS', Icons.warning_rounded, AppColors.awas, AppColors.awasBg),
   siaga(
@@ -58,10 +57,6 @@ enum DisasterStatusLevel {
   }
 }
 
-/// Status Badge adhering to SKILL.md rules:
-/// - Immutable status colors
-/// - Always pairs text label + icon + color (never color alone!)
-/// - Corner radius 8.0 dp
 class StatusBadge extends StatelessWidget {
   const StatusBadge({
     super.key,

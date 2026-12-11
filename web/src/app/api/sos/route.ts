@@ -5,8 +5,8 @@ import { SOS_INSIDE_REGION, SOS_SCOPE_CTE, SOS_SCOPE_JOIN, SOS_SCOPE_WHERE } fro
 
 const STATUSES = new Set(['ACTIVE', 'CLAIMED', 'RESOLVED', 'CANCELLED', 'EXPIRED']);
 
-// The list only exposes the approximate location. Exact coordinates are released by
-// GET /api/sos/[id], which records the access in the audit log first.
+
+
 export async function GET(req: NextRequest) {
   try {
     const session = await requireAdmin();

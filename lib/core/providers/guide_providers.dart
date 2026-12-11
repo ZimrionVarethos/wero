@@ -3,12 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/emergency_guide.dart';
 import '../../services/offline_guide_service.dart';
 
-/// Provider exposing the [OfflineGuideService] instance.
 final offlineGuideServiceProvider = Provider<OfflineGuideService>((ref) {
   return const OfflineGuideService();
 });
 
-/// Query filter parameter object for emergency guides.
 final class GuideQuery {
   const GuideQuery({this.category, this.searchQuery});
   final GuideCategory? category;
@@ -26,7 +24,6 @@ final class GuideQuery {
   int get hashCode => category.hashCode ^ searchQuery.hashCode;
 }
 
-/// Provider fetching filtered survival guides.
 final emergencyGuidesProvider =
     Provider.family<List<EmergencyGuide>, GuideQuery>((ref, query) {
       final service = ref.watch(offlineGuideServiceProvider);
@@ -36,7 +33,6 @@ final emergencyGuidesProvider =
       );
     });
 
-/// Notifier managing checked items in the Disaster Go-Bag checklist.
 class GoBagNotifier extends AsyncNotifier<Set<String>> {
   @override
   Future<Set<String>> build() async {
@@ -65,6 +61,5 @@ class GoBagNotifier extends AsyncNotifier<Set<String>> {
   }
 }
 
-/// Provider for Disaster Go-Bag checklist state.
 final goBagChecklistProvider =
     AsyncNotifierProvider<GoBagNotifier, Set<String>>(GoBagNotifier.new);

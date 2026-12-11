@@ -15,7 +15,6 @@ import 'widgets/family_checkin_card.dart';
 import 'widgets/family_hotlines_tab.dart';
 import '../../utils/phone_launcher.dart';
 
-/// Screen managing emergency contacts, family safety check-ins, and national hotlines.
 class FamilyScreen extends ConsumerStatefulWidget {
   const FamilyScreen({super.key});
 

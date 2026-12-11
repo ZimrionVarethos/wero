@@ -1,4 +1,3 @@
-/// Model for images attached to a community post.
 final class CommunityPostImage {
   const CommunityPostImage({
     required this.id,

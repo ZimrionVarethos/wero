@@ -11,7 +11,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../../../widgets/atlas_primary_button.dart';
 
-/// Form card for authentication (Sign In & Sign Up) with demo login support.
 class LoginFormCard extends ConsumerStatefulWidget {
   const LoginFormCard({super.key});
 
@@ -36,12 +35,6 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
     _passwordController.dispose();
     _nameController.dispose();
     super.dispose();
-  }
-
-  void _fillDemoAccount() {
-    _emailController.text = 'siagaku.admin@gmail.com';
-    _passwordController.text = 'PasswordSiagaku123!';
-    _submit();
   }
 
   Future<void> _submit() async {
@@ -144,20 +137,24 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
           TextFormField(
             controller: _passwordController,
             obscureText: _hidePassword,
-            decoration: _inputDecoration(
-              label: 'Kata Sandi',
-              icon: Icons.lock_outline_rounded,
-            ).copyWith(
-              suffixIcon: IconButton(
-                tooltip: _hidePassword ? 'Tampilkan sandi' : 'Sembunyikan sandi',
-                icon: Icon(
-                  _hidePassword
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+            decoration:
+                _inputDecoration(
+                  label: 'Kata Sandi',
+                  icon: Icons.lock_outline_rounded,
+                ).copyWith(
+                  suffixIcon: IconButton(
+                    tooltip: _hidePassword
+                        ? 'Tampilkan sandi'
+                        : 'Sembunyikan sandi',
+                    icon: Icon(
+                      _hidePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                    ),
+                    onPressed: () =>
+                        setState(() => _hidePassword = !_hidePassword),
+                  ),
                 ),
-                onPressed: () => setState(() => _hidePassword = !_hidePassword),
-              ),
-            ),
             validator: (v) => v == null || v.length < 6
                 ? 'Kata sandi minimal 6 karakter'
                 : null,
@@ -175,36 +172,17 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
             label: _isSignUp ? 'Daftar' : 'Masuk',
             onPressed: _isLoading ? null : _submit,
           ),
-          if (!_isSignUp) ...[
-            const SizedBox(height: AppSpacing.sm),
-            OutlinedButton.icon(
-              onPressed: _isLoading ? null : _fillDemoAccount,
-              icon: const Icon(
-                Icons.bolt_rounded,
-                size: 18,
-                color: AppColors.accentOrange,
-              ),
-              label: const Text('Masuk Cepat (Akun Demo)'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.primaryNavy,
-                side: const BorderSide(color: AppColors.borderNeutral),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.button),
-                ),
-              ),
-            ),
-          ],
           const SizedBox(height: AppSpacing.base),
           TextButton(
-              onPressed: _isLoading
-                  ? null
-                  : () {
-                      setState(() {
-                        _isSignUp = !_isSignUp;
-                        _hidePassword = true;
-                        _errorMessage = null;
-                      });
-                    },
+            onPressed: _isLoading
+                ? null
+                : () {
+                    setState(() {
+                      _isSignUp = !_isSignUp;
+                      _hidePassword = true;
+                      _errorMessage = null;
+                    });
+                  },
             child: Text(
               _isSignUp
                   ? 'Sudah punya akun? Masuk'

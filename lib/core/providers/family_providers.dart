@@ -5,13 +5,12 @@ import '../../models/family_checkin.dart';
 import '../../services/family_service.dart';
 import 'supabase_providers.dart';
 
-/// Provider exposing [FamilyService] backed by the Supabase client.
 final familyServiceProvider = Provider<FamilyService>((ref) {
+  ref.watch(currentUserProvider);
   final client = ref.watch(supabaseClientProvider);
   return FamilyService(client);
 });
 
-/// Provider for user's emergency contacts list.
 final emergencyContactsProvider =
     FutureProvider.autoDispose<List<EmergencyContact>>((ref) async {
       final service = ref.watch(familyServiceProvider);
@@ -20,7 +19,6 @@ final emergencyContactsProvider =
       return service.fetchContacts(userId);
     });
 
-/// Provider for community / family recent safety check-ins.
 final familyCheckinsProvider = FutureProvider.autoDispose<List<FamilyCheckin>>((
   ref,
 ) async {

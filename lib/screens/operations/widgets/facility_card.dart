@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Reusable card displaying summary of an evacuation facility.
 class FacilityCard extends StatelessWidget {
   const FacilityCard({super.key, required this.point, required this.onTap});
 

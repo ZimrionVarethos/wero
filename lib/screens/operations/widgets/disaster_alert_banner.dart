@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Alert banner showing the most critical ongoing disaster warning.
 class DisasterAlertBanner extends StatelessWidget {
   const DisasterAlertBanner({super.key, required this.event});
 

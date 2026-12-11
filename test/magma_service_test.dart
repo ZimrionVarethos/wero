@@ -27,9 +27,7 @@ void main() {
     );
     final first = await online.volcanoes();
     final offline = MagmaService(
-      client: MockClient(
-        (_) async => throw http.ClientException('offline'),
-      ),
+      client: MockClient((_) async => throw http.ClientException('offline')),
     );
     final cached = await offline.volcanoes();
     expect(first.fetchedAt, original);

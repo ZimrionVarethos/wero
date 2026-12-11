@@ -9,7 +9,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Bottom sheet displaying public SOS details and action to volunteer assistance.
 class VolunteerSosDetailSheet extends ConsumerStatefulWidget {
   const VolunteerSosDetailSheet({
     super.key,

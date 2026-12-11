@@ -117,7 +117,10 @@ class _SosConfirmationDialogState extends ConsumerState<SosConfirmationDialog> {
               padding: const EdgeInsets.only(top: 12),
               child: Semantics(
                 liveRegion: true,
-                child: Text(message, style: const TextStyle(color: AppColors.awas)),
+                child: Text(
+                  message,
+                  style: const TextStyle(color: AppColors.awas),
+                ),
               ),
             ),
         ],

@@ -3,12 +3,8 @@ import 'package:flutter/material.dart';
 import '../models/statistic.dart';
 import '../theme/app_colors.dart';
 
-/// Placeholder statistics data used by StatisticsScreen.
-/// Replace with API data when a backend is connected.
 const List<String> monthLabels = ['April', 'May', 'June', 'July', 'August'];
 
-/// Weekly chart bars — values are relative heights (0.0–1.0).
-/// Colors rotate through chartGreen, chartRed, and chartBlue per design.md.
 final List<ChartBar> weeklyChartBars = [
   const ChartBar(day: 'Mon', value: 0.55, color: AppColors.chartGreen),
   const ChartBar(day: 'Tue', value: 0.80, color: AppColors.chartRed),
@@ -19,7 +15,6 @@ final List<ChartBar> weeklyChartBars = [
   const ChartBar(day: 'Sun', value: 0.70, color: AppColors.chartGreen),
 ];
 
-/// Summary statistic tiles shown below the chart.
 final List<StatisticItem> statisticItems = [
   StatisticItem(
     label: 'Training',

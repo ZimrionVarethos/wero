@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-11T12:03:21.964Z",
+  "mode": "read-only-query-planning",
+  "results": [
+    {
+      "endpoint": "stats",
+      "status": 200,
+      "queriesPlanned": 4
+    },
+    {
+      "endpoint": "sos",
+      "status": 200,
+      "queriesPlanned": 1
+    },
+    {
+      "endpoint": "shelters",
+      "status": 200,
+      "queriesPlanned": 1
+    },
+    {
+      "endpoint": "broadcast",
+      "status": 200,
+      "queriesPlanned": 1
+    },
+    {
+      "endpoint": "moderation",
+      "status": 200,
+      "queriesPlanned": 2
+    },
+    {
+      "endpoint": "audit",
+      "status": 200,
+      "queriesPlanned": 1
+    }
+  ],
+  "privateRecordsFetched": 0,
+  "authenticationMockedForSqlValidation": true
+}

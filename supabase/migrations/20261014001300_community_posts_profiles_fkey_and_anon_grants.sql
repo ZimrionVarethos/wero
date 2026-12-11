@@ -1,6 +1,4 @@
--- 20261014001300_community_posts_profiles_fkey_and_anon_grants.sql
--- 1. Add foreign key from community_posts.author_id to profiles(id)
--- 2. Grant SELECT to anon on public community tables and add public read policies
+
 
 DO $$
 BEGIN
@@ -38,7 +36,7 @@ BEGIN
     CREATE POLICY community_post_images_read_anon ON public.community_post_images
       FOR SELECT TO anon
       USING (EXISTS (
-        SELECT 1 FROM public.community_posts p 
+        SELECT 1 FROM public.community_posts p
         WHERE p.id = community_post_images.post_id AND p.status = 'PUBLISHED'
       ));
   END IF;
@@ -49,7 +47,7 @@ BEGIN
     CREATE POLICY community_post_hazards_read_anon ON public.community_post_hazards
       FOR SELECT TO anon
       USING (EXISTS (
-        SELECT 1 FROM public.community_posts p 
+        SELECT 1 FROM public.community_posts p
         WHERE p.id = community_post_hazards.post_id AND p.status = 'PUBLISHED'
       ));
   END IF;

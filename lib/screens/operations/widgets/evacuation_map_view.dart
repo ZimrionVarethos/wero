@@ -17,7 +17,6 @@ import 'map_location_button.dart';
 import 'map_zoom_controls.dart';
 import 'offline_map_button.dart';
 
-/// Interactive high-resolution map view supporting Mapbox tiles, GPS sync, and route polylines.
 class EvacuationMapView extends StatefulWidget {
   const EvacuationMapView({
     super.key,

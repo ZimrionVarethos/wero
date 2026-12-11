@@ -1,4 +1,4 @@
--- Shared identity, roles, and administrative regions.
+
 do $$ begin
   create type public.region_level as enum
     ('COUNTRY', 'PROVINCE', 'REGENCY', 'CITY', 'DISTRICT', 'VILLAGE');
@@ -39,16 +39,12 @@ create table if not exists public.profiles (
 
 create index if not exists profiles_region_idx on public.profiles(region_id);
 
-
--- Private per-user settings are not exposed through the public profile row.
 create table if not exists public.user_preferences (
   user_id uuid primary key references auth.users(id) on delete cascade,
   helping_enabled boolean not null default false,
   updated_at timestamptz not null default now()
 );
 
--- Roles are not stored in the editable profile row.
--- Push tokens are private to the account and may be registered by multiple devices.
 create table if not exists public.user_devices (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -154,6 +150,3 @@ drop trigger if exists regions_set_updated_at on public.regions;
 create trigger regions_set_updated_at
 before update on public.regions
 for each row execute function public.set_updated_at();
-
--- Assign moderator/admin roles only through a trusted server or controlled SQL migration.
--- Do not create a client-facing role assignment function.

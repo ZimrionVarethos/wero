@@ -1,3 +1,4 @@
+import { boundedJson } from '@/lib/http';
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { writeAudit } from '@/lib/admin/audit';
@@ -8,16 +9,17 @@ import { errorResponse, HttpError, isUuid, regionScope, requireAdmin } from '@/l
 type Params = { params: Promise<{ id: string }> };
 
 export async function PUT(req: NextRequest, { params }: Params) {
-  const client = await pool.connect();
+  let client;
   try {
     const session = await requireAdmin();
     const scope = regionScope(session);
     const { id } = await params;
     if (!isUuid(id)) throw new HttpError(400, 'ID titik tidak valid.');
-    const input = parseEvacInput(await req.json().catch(() => ({})), true);
+    const input = parseEvacInput(await boundedJson(req), true);
 
+    client = await pool.connect();
     await client.query('BEGIN');
-    // A government admin editing an unassigned point takes it into their region.
+
     const { rows } = await client.query(
       `update public.evacuation_points e
        set name = $3, kind = $4, description = $5, address = $6, capacity = $7,
@@ -44,21 +46,22 @@ export async function PUT(req: NextRequest, { params }: Params) {
     await client.query('COMMIT');
     return NextResponse.json({ success: true, data: rows[0] });
   } catch (error) {
-    await client.query('ROLLBACK').catch(() => undefined);
+    if (client) await client.query('ROLLBACK').catch(() => undefined);
     return errorResponse(error, 'Gagal memperbarui titik evakuasi');
   } finally {
-    client.release();
+    client?.release();
   }
 }
 
 export async function DELETE(_req: NextRequest, { params }: Params) {
-  const client = await pool.connect();
+  let client;
   try {
     const session = await requireAdmin();
     const scope = regionScope(session);
     const { id } = await params;
     if (!isUuid(id)) throw new HttpError(400, 'ID titik tidak valid.');
 
+    client = await pool.connect();
     await client.query('BEGIN');
     const { rows } = await client.query(
       `delete from public.evacuation_points e
@@ -81,9 +84,9 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     await client.query('COMMIT');
     return NextResponse.json({ success: true });
   } catch (error) {
-    await client.query('ROLLBACK').catch(() => undefined);
+    if (client) await client.query('ROLLBACK').catch(() => undefined);
     return errorResponse(error, 'Gagal menghapus titik evakuasi');
   } finally {
-    client.release();
+    client?.release();
   }
 }

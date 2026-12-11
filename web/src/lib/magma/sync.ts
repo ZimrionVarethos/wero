@@ -7,7 +7,7 @@ import { sendMagmaPush } from '@/lib/fcm';
 export async function syncMagma() {
   const catalog = await volcanoes();
   if (catalog.stale) return { synced: 0, stale: true, notified: 0 };
-  // Rotate through subscribed volcanoes; at most ten upstream report fetches per run.
+
   const subscribed = await pool.query<{ volcano_code: string }>(`select s.volcano_code from public.volcano_subscriptions s
     left join private.magma_state c on c.key = 'reports:' || s.volcano_code
     group by s.volcano_code, c.updated_at order by c.updated_at nulls first limit 10`);
@@ -35,7 +35,7 @@ export async function syncMagma() {
       await client.query('COMMIT');
     } catch (error) { await client.query('ROLLBACK'); throw error; }
     finally { client.release(); }
-    // At most one push attempt per version; the persistent inbox remains the source of delivery state.
+
     if (pending) await sendMagmaPush(code, `${report.id}:${version}`, report.title).catch(() => false);
     synced++;
   }

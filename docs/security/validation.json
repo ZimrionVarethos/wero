@@ -1,10 +1,11 @@
 {
-  "checkedAt": "2026-12-11T10:32:21.135Z",
-  "webUnitTests": 9,
-  "flutterUnitTests": 4,
+  "checkedAt": "2026-12-11T12:06:44.312Z",
+  "webUnitTests": 19,
+  "flutterUnitTests": 10,
   "webLint": "passed",
-  "webTypecheck": "passed",
+  "webTypecheck": "passed-via-production-build",
   "flutterAnalyze": "passed-no-issues",
+  "nextProductionBuild": "passed-Next-16.5.1-Node-24.24.0",
   "flutterWebBuild": "passed-isolated-staging",
   "androidApkBuild": "passed-demo-debug-signing",
   "npmAudit": {
@@ -15,9 +16,46 @@
     "critical": 0,
     "total": 0
   },
-  "database": "Existing connection checked with certificate verification. New migrations not applied to live database; staging RLS and concurrency checks remain required.",
-  "deployment": "Not deployed or pushed.",
-  "video": "Recording not created; scenario documented in DEMO_CHECKLIST.md.",
-  "nextProductionBuild": "passed-Next-16.5.1-Node-24.24.0",
-  "publicArtifactSecretScan": "passed"
+  "pubAdvisories": {
+    "packages": 157,
+    "findings": 0,
+    "sdkPackagesExcluded": true
+  },
+  "publicArtifactSecretScan": {
+    "passed": true,
+    "filesScanned": 128,
+    "apkEntriesScanned": 83,
+    "legacyDemoPasswordChecked": true,
+    "negativeControl": "Old APK was detected; rebuilt APK passed"
+  },
+  "sourceSecretScan": {
+    "checkedAt": "2026-12-11T12:04:05.202Z",
+    "sourceFilesScanned": 299,
+    "configuredServerSecretMatches": [],
+    "passed": true,
+    "valuesPrinted": false
+  },
+  "database": {
+    "migration": [
+      "20261211000300_authorization_boundaries.sql"
+    ],
+    "checksPassed": 11,
+    "applicationFixturesPersisted": 0,
+    "dashboardSelectPlans": 10
+  },
+  "apk": {
+    "path": "web/public/wero.apk",
+    "bytes": 71975253,
+    "sha256": "5baa62b6a2c759502a66ca285d3ffa24ff665a1885ed3fc85c61e06e02ac74be"
+  },
+  "comments": "Explanatory comments removed from owned source; necessary tooling directives and generated third-party/license notices preserved",
+  "gitDiffCheck": "passed",
+  "deployment": "Migration 20261211000300 applied to the configured database; this agent has not committed, pushed, or deployed backend/frontend changes",
+  "remaining": [
+    "Rotate the previously hardcoded demo account password and invalidate old sessions; rotate any still-active database password previously exposed in old source",
+    "Real-device notification, locked-screen delivery, and end-to-end multi-device assignment tests remain manual",
+    "Family contacts/check-in tables are absent from repository migrations; no simulated success or sample family fallback is used",
+    "APK uses demo debug signing; iOS build not run on this Windows host"
+  ],
+  "scope": "Code review, unit tests, read-only query planning, rollback RLS fixtures, package advisories and configured-secret artifact scan; not a guarantee of absence of all vulnerabilities"
 }

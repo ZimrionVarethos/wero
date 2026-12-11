@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-11T11:51:53.685Z",
+  "mode": "dry-run-rolled-back",
+  "migrations": [
+    "20261211000300_authorization_boundaries.sql"
+  ],
+  "checks": [
+    "sos_requires_authentication",
+    "sos_rejects_invalid_coordinates",
+    "sos_rejects_overlong_notes",
+    "token_cache_is_private",
+    "rate_limit_storage_is_private",
+    "jurisdiction_cannot_be_self_assigned",
+    "unrelated_user_cannot_read_private_notifications_or_sos",
+    "sos_owner_retains_access",
+    "profile_region_changes_do_not_grant_sos_access",
+    "unaccepted_offer_cannot_resolve_sos",
+    "arrived_responder_can_resolve_sos"
+  ],
+  "applicationRecordsCreated": 0,
+  "credentialsPrinted": false
+}

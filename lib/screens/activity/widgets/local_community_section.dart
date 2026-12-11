@@ -10,7 +10,6 @@ import '../../../theme/app_text_styles.dart';
 import '../../../widgets/app_feedback.dart';
 import '../../community/widgets/post_card.dart';
 
-/// Section showing the 3 latest local community posts and a View All button.
 class LocalCommunitySection extends StatelessWidget {
   const LocalCommunitySection({
     super.key,

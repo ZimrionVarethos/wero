@@ -1,6 +1,6 @@
 # Panduan kerja di Wero
 
-Panduan ini berlaku untuk seluruh repo. Tujuannya agar perubahan bisa dipahami, ditinjau, dan diteruskan oleh developer, desainer, serta tim produk. Baca [README](README.md) untuk menjalankan proyek dan [PRD MVP](PRD_Wero_MAGMA_API_Hack_2026.md) untuk cakupan produk dan kriteria selesai.
+Panduan ini berlaku untuk seluruh repo. Tujuannya agar perubahan bisa dipahami, ditinjau, dan diteruskan oleh developer, desainer, serta tim produk. Baca [README](README.md) untuk menjalankan proyek dan [cakupan produk](PRODUCT.md) untuk perilaku serta kriteria selesai. Kontrak UI dan API ada di [handoff frontend](docs/FRONTEND_HANDOFF.md).
 
 ## Peta kode
 

@@ -8,7 +8,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'offline_download_summary_card.dart';
 
-/// Modal dialog allowing citizens to pre-download regional offline maps and evacuation shelters.
 class OfflineMapDownloadDialog extends StatefulWidget {
   const OfflineMapDownloadDialog({
     super.key,

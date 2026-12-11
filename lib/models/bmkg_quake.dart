@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Domain model representing a verified earthquake event from BMKG open data.
 class BmkgQuake {
   const BmkgQuake({
     required this.tanggal,
@@ -35,25 +34,33 @@ class BmkgQuake {
   final String? shakemapUrl;
 
   factory BmkgQuake.fromJson(Map<String, dynamic> json) {
-    final coords = (json['Coordinates'] as String? ?? '0,0').split(',');
-    final lat = double.tryParse(coords.first.trim()) ?? 0.0;
-    final lng = coords.length > 1
-        ? double.tryParse(coords[1].trim()) ?? 0.0
-        : 0.0;
-
-    final magStr = json['Magnitude']?.toString() ?? '0.0';
-    final mag = double.tryParse(magStr) ?? 0.0;
-
-    DateTime dt;
-    if (json['DateTime'] != null) {
-      dt = DateTime.tryParse(json['DateTime'] as String) ?? DateTime.now();
-    } else {
-      dt = DateTime.now();
+    final coords = (json['Coordinates'] as String? ?? '').split(',');
+    final lat = double.tryParse(coords.first.trim());
+    final lng = coords.length == 2 ? double.tryParse(coords[1].trim()) : null;
+    final mag = double.tryParse(json['Magnitude']?.toString() ?? '');
+    final dt = DateTime.tryParse(json['DateTime']?.toString() ?? '');
+    if (lat == null ||
+        !lat.isFinite ||
+        lat.abs() > 90 ||
+        lng == null ||
+        !lng.isFinite ||
+        lng.abs() > 180 ||
+        mag == null ||
+        !mag.isFinite ||
+        mag < 0 ||
+        mag > 10 ||
+        dt == null) {
+      throw const FormatException(
+        'Data gempa BMKG tidak lengkap atau tidak valid.',
+      );
     }
 
     final shakeFile = json['Shakemap'] as String?;
-    final fullShakeUrl = (shakeFile != null && shakeFile.isNotEmpty)
-        ? 'https://data.bmkg.go.id/DataMKG/TEWS/$shakeFile'
+    final shakeName = shakeFile?.split('/').last;
+    final fullShakeUrl =
+        shakeName != null &&
+            RegExp(r'^[A-Za-z0-9_-]+\.jpg$').hasMatch(shakeName)
+        ? 'https://data.bmkg.go.id/DataMKG/TEWS/$shakeName'
         : null;
 
     return BmkgQuake(
@@ -61,13 +68,14 @@ class BmkgQuake {
       tanggal: (json['Tanggal'] as String?) ?? '',
       jam: (json['Jam'] as String?) ?? '',
       dateTime: dt,
-      coordinates: (json['Coordinates'] as String?) ?? '0,0',
+      coordinates: json['Coordinates'] as String,
       latitude: lat,
       longitude: lng,
       magnitude: mag,
       kedalaman: (json['Kedalaman'] as String?) ?? '-',
       wilayah: (json['Wilayah'] as String?) ?? 'Wilayah Indonesia',
-      potensi: (json['Potensi'] as String?) ?? 'Tidak berpotensi tsunami',
+      potensi:
+          (json['Potensi'] as String?) ?? 'Informasi potensi belum tersedia',
       dirasakan: json['Dirasakan'] as String?,
       shakemapUrl: fullShakeUrl,
     );

@@ -4,7 +4,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Shared visual treatment for loading, empty, offline, and failed data states.
 enum AppFeedbackKind { loading, empty, error, offline }
 
 class AppFeedbackCard extends StatelessWidget {
@@ -33,8 +32,8 @@ class AppFeedbackCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final illustrationSize = compact ? 54.0 : 68.0;
     final background = switch (kind) {
-      AppFeedbackKind.loading || AppFeedbackKind.offline =>
-        const Color(0xFFDCE5EF),
+      AppFeedbackKind.loading ||
+      AppFeedbackKind.offline => const Color(0xFFDCE5EF),
       AppFeedbackKind.empty => AppColors.surfaceWhite,
       AppFeedbackKind.error => const Color(0xFFFFF7F1),
     };
@@ -134,8 +133,8 @@ class _TeraStateMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final asset = switch (kind) {
-      AppFeedbackKind.loading || AppFeedbackKind.empty =>
-        'assets/images/atlas/tera-sapa.webp',
+      AppFeedbackKind.loading ||
+      AppFeedbackKind.empty => 'assets/images/atlas/tera-sapa.webp',
       AppFeedbackKind.error => 'assets/images/atlas/tera.webp',
       AppFeedbackKind.offline => 'assets/images/atlas/tera-pandu.webp',
     };

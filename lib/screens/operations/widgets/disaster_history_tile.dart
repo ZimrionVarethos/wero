@@ -5,8 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Professional history tile displaying an earthquake event from BMKG feed,
-/// styled consistently with Wero's design system.
 class DisasterHistoryTile extends StatelessWidget {
   const DisasterHistoryTile({
     super.key,
@@ -42,7 +40,6 @@ class DisasterHistoryTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Leading magnitude / icon box matching stats summary style
                 Container(
                   width: _tileSize,
                   height: _tileSize,
@@ -64,7 +61,7 @@ class DisasterHistoryTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
-                // Location & parameters
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

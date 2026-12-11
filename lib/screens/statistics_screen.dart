@@ -13,8 +13,6 @@ import 'operations/widgets/disaster_history_tile.dart';
 import 'operations/widgets/disaster_summary_tiles.dart';
 import 'operations/widgets/executive_alert_card.dart';
 
-/// Screen presenting the disaster early warning alerts & earthquake history.
-/// Replaces the legacy template stats with verified BMKG disaster telemetry.
 class StatisticsScreen extends ConsumerStatefulWidget {
   const StatisticsScreen({super.key});
 
@@ -63,14 +61,12 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
             _buildHeader(),
             const SizedBox(height: AppSpacing.base),
 
-            // Top Status & Metric Summary Row
             latestQuakeAsync.maybeWhen(
               data: (quake) => DisasterSummaryTiles(quake: quake),
               orElse: () => const SizedBox.shrink(),
             ),
             const SizedBox(height: AppSpacing.base),
 
-            // Active Warning Section
             latestQuakeAsync.maybeWhen(
               data: (quake) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +83,6 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
               orElse: () => const SizedBox.shrink(),
             ),
 
-            // Filter Tabs Row
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -104,7 +99,6 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
             ),
             const SizedBox(height: AppSpacing.sm),
 
-            // Recent Earthquake History Feed
             recentQuakesAsync.when(
               data: (quakes) {
                 final filtered = quakes.where((q) {

@@ -1,4 +1,3 @@
-/// Activity model representing a single fitness activity.
 final class Activity {
   const Activity({
     required this.name,
@@ -10,10 +9,8 @@ final class Activity {
   final String name;
   final String imageUrl;
 
-  /// Calorie estimate in Kcal/hr — placeholder data only, not medical guidance.
   final int calories;
   final ActivityCategory category;
 }
 
-/// Activity category used for tab filtering.
 enum ActivityCategory { popular, moderate, intensive }

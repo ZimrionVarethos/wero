@@ -3,7 +3,6 @@ import type { EvacKind, SosStatus } from './types';
 const pad = (n: number) => String(n).padStart(2, '0');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-/** "14.30", because UI copy avoids colons (siagaku_design_skills/SKILL.md). */
 export function formatTime(iso: string | Date): string {
   const d = new Date(iso);
   return `${pad(d.getHours())}.${pad(d.getMinutes())}`;
@@ -14,7 +13,6 @@ export function formatDateTime(iso: string | Date): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${formatTime(d)}`;
 }
 
-/** "5 menit lalu", for case lists where recency matters more than the exact time. */
 export function formatAgo(iso: string | Date, now = Date.now()): string {
   const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
   if (mins < 1) return 'baru saja';

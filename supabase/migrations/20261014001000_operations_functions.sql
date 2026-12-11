@@ -1,4 +1,4 @@
--- Migration 10: Operations RPCs, SOS workflows, and Seed Data for Alerts & Evacuation
+
 
 create or replace function public.trigger_sos_event(
   p_mode text,
@@ -29,7 +29,6 @@ begin
     raise exception 'Invalid SOS mode. Must be PUBLIC or PRIVATE' using errcode = '22023';
   end if;
 
-  -- Enforce at most one active SOS per victim
   select count(*)::integer into v_active_count
   from public.sos_events
   where victim_id = v_user_id and status in ('ACTIVE', 'CLAIMED');
@@ -50,7 +49,6 @@ begin
 
   v_sos_id := v_created_row.id;
 
-  -- In PRIVATE mode, notify accepted trusted contacts
   if p_mode = 'PRIVATE' then
     insert into public.sos_recipients (sos_id, user_id, stage, delivery_status)
     select v_sos_id, tc.contact_user_id, 1, 'QUEUED'
@@ -59,7 +57,6 @@ begin
     on conflict (sos_id, user_id) do nothing;
   end if;
 
-  -- Record audit log
   insert into public.audit_logs (actor_id, action, target_type, target_id, metadata)
   values (
     v_user_id,
@@ -164,7 +161,6 @@ grant execute on function public.cancel_own_sos_event(uuid, text) to authenticat
 revoke all on function public.resolve_own_sos_event(uuid, text) from public, anon;
 grant execute on function public.resolve_own_sos_event(uuid, text) to authenticated;
 
--- Seed Disaster Events (BMKG alerts)
 insert into public.disaster_events(
   source, source_event_id, disaster_type, severity, magnitude, depth_km, headline, occurred_at, source_url
 ) values
@@ -176,7 +172,6 @@ on conflict (source, source_event_id) do update set
   headline = excluded.headline,
   updated_at = now();
 
--- Seed Evacuation Points
 insert into public.evacuation_points(kind, name, description, address, capacity, geom)
 values
   ('SHELTER', 'GOR KONI Baleendah', 'Posko Pengungsian Utama dan Dapur Umum', 'Jl. Adipati Agung No. 12, Baleendah', 500, public.ST_SetSRID(public.ST_MakePoint(107.6288, -6.9942), 4326)::public.geography),

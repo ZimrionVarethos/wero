@@ -4,7 +4,6 @@ import '../core/errors/app_exceptions.dart';
 import '../models/region.dart';
 import '../models/user_profile.dart';
 
-/// Authentication and Profile management service interacting with Supabase.
 class AuthService {
   const AuthService(this._client);
 
@@ -14,7 +13,6 @@ class AuthService {
 
   User? get currentUser => _client?.auth.currentUser;
 
-  /// Register a new user with email, password, and display name.
   Future<AuthResponse?> signUp({
     required String email,
     required String password,
@@ -34,11 +32,10 @@ class AuthService {
     } on AuthException catch (e) {
       throw ValidationException(e.message, cause: e);
     } catch (e) {
-      throw ServerException('Gagal melakukan pendaftaran: $e', e);
+      throw ServerException('Gagal melakukan pendaftaran.', e);
     }
   }
 
-  /// Sign in existing user with email and password.
   Future<AuthResponse?> signIn({
     required String email,
     required String password,
@@ -56,22 +53,20 @@ class AuthService {
     } on AuthException catch (e) {
       throw ValidationException(e.message, cause: e);
     } catch (e) {
-      throw ServerException('Gagal masuk: $e', e);
+      throw ServerException('Gagal masuk.', e);
     }
   }
 
-  /// Sign out current user.
   Future<void> signOut() async {
     final client = _client;
     if (client == null) return;
     try {
       await client.auth.signOut();
     } catch (e) {
-      throw ServerException('Gagal keluar dari sesi: $e', e);
+      throw ServerException('Gagal keluar dari sesi.', e);
     }
   }
 
-  /// Fetch profile of the signed-in user, joining region name.
   Future<UserProfile?> fetchProfile() async {
     final client = _client;
     final user = currentUser;
@@ -89,11 +84,10 @@ class AuthService {
       if (data == null) return null;
       return UserProfile.fromJson(data);
     } catch (e) {
-      throw ServerException('Gagal memuat profil pengguna: $e', e);
+      throw ServerException('Gagal memuat profil pengguna.', e);
     }
   }
 
-  /// Update display name and/or default region of the signed-in user.
   Future<UserProfile> updateProfile({
     String? displayName,
     String? regionId,
@@ -122,11 +116,10 @@ class AuthService {
       }
       return refreshed;
     } catch (e) {
-      throw ServerException('Gagal memperbarui profil: $e', e);
+      throw ServerException('Gagal memperbarui profil.', e);
     }
   }
 
-  /// Fetch active regencies and cities for profile region selection.
   Future<List<Region>> fetchRegions() async {
     final client = _client;
     if (client == null) return const [];
@@ -140,7 +133,7 @@ class AuthService {
 
       return (data as List).map((item) => Region.fromJson(item)).toList();
     } catch (e) {
-      throw ServerException('Gagal mengambil daftar wilayah: $e', e);
+      throw ServerException('Gagal mengambil daftar wilayah.', e);
     }
   }
 }

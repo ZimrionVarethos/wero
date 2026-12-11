@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Reusable horizontal image picker row for community posts.
 class ImagePickerRow extends StatelessWidget {
   const ImagePickerRow({
     super.key,

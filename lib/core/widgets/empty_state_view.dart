@@ -4,12 +4,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Standard Empty State view for Siagaku.
-/// Features:
-/// - 64 dp outline icon
-/// - Informative Indonesian title
-/// - Explanatory subtitle
-/// - Optional primary action CTA button
 class EmptyStateView extends StatelessWidget {
   const EmptyStateView({
     super.key,

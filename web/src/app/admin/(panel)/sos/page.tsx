@@ -51,7 +51,7 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // The parent keys this panel by case id, so state starts fresh for every case.
+
   useEffect(() => {
     adminFetch<SosDetail>(`/api/sos/${id}`)
       .then((d) => {
@@ -201,8 +201,8 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
 
 export default function SosPage() {
   const [filter, setFilter] = useState<Filter>('OPEN');
-  // Deep link from the overview page, for example /admin/sos?kasus=<id>. The shell only renders
-  // this page in the browser, so reading the URL during the first render is safe.
+
+
   const [selected, setSelected] = useState<string | null>(() =>
     typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('kasus'),
   );
@@ -242,7 +242,7 @@ export default function SosPage() {
       approximate: true,
       muted: r.status !== 'ACTIVE' && r.status !== 'CLAIMED',
     }));
-    // The opened case also gets a pin at its exact location.
+
     if (exact) list.push({ id: `${exact.id}#tepat`, lng: Number(exact.lng), lat: Number(exact.lat), color: '#12263F' });
     return list;
   }, [rows, exact]);

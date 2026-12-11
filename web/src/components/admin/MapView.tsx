@@ -48,7 +48,6 @@ const buildMapStyle = (): maplibregl.StyleSpecification => {
     };
   }
 
-  // OpenStreetMap fallback when no Mapbox token is present
   return {
     version: 8,
     sources: {
@@ -76,7 +75,7 @@ export interface MapPoint {
   lng: number;
   lat: number;
   color: string;
-  /** Draws a translucent area around the point to show the location is approximate. */
+
   approximate?: boolean;
   muted?: boolean;
 }
@@ -112,7 +111,7 @@ export default function MapView({
   points: MapPoint[];
   selectedId?: string | null;
   onSelect?: (id: string) => void;
-  /** Marker for a location being picked in a form. */
+
   pick?: { lng: number; lat: number } | null;
   onPick?: (lngLat: { lng: number; lat: number }) => void;
   label: string;
@@ -133,7 +132,7 @@ export default function MapView({
     (map.getSource('pick') as GeoJSONSource | undefined)?.setData(
       pk ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [pk.lng, pk.lat] }, properties: {} }] } : EMPTY,
     );
-    // Frame the data the first time it arrives, then leave the view to the operator.
+
     if (!fittedRef.current && pts.length > 0) {
       fittedRef.current = true;
       const bounds = new maplibregl.LngLatBounds();
@@ -159,7 +158,7 @@ export default function MapView({
     map.on('load', () => {
       map.addSource('points', { type: 'geojson', data: EMPTY });
       map.addSource('pick', { type: 'geojson', data: EMPTY });
-      // Approximate area, roughly a few hundred metres across at city zoom levels.
+
       map.addLayer({
         id: 'points-area',
         type: 'circle',
@@ -215,11 +214,10 @@ export default function MapView({
       mapRef.current = null;
       readyRef.current = false;
     };
-    // The map is created once. Data flows through the effect below.
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Update map layer visibility on toggle
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !readyRef.current || !MAPBOX_TOKEN) return;
@@ -231,7 +229,6 @@ export default function MapView({
     }
   }, [mapMode]);
 
-  // Map event handlers read the newest props through this ref.
   useEffect(() => {
     latest.current = { points, selectedId, pick, onSelect, onPick };
   });

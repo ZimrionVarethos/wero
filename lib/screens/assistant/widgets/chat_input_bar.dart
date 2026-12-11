@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Text input and send bar for the AI assistant chat screen.
 class ChatInputBar extends StatelessWidget {
   const ChatInputBar({
     super.key,

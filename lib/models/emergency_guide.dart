@@ -1,15 +1,12 @@
-/// Severity or disaster type for offline emergency guide.
 enum GuideCategory { earthquake, flood, fire, tsunami, landslide, firstAid }
 
-/// Action steps grouped by phase (Before, During, After).
 final class GuidePhase {
   const GuidePhase({required this.phaseName, required this.instructions});
 
-  final String phaseName; // 'Sebelum' | 'Saat Terjadi' | 'Setelah'
+  final String phaseName;
   final List<String> instructions;
 }
 
-/// Emergency survival guide domain model, fully available offline.
 final class EmergencyGuide {
   const EmergencyGuide({
     required this.id,

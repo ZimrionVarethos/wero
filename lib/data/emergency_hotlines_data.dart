@@ -1,4 +1,3 @@
-/// Static repository of verified national emergency hotline services in Indonesia.
 class EmergencyHotline {
   const EmergencyHotline({
     required this.number,

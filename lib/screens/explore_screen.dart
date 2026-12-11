@@ -13,7 +13,6 @@ import '../widgets/app_bottom_navigation.dart';
 import '../widgets/app_header.dart';
 import '../widgets/app_feedback.dart';
 
-/// Shows official disaster updates in Wero, with a route to the source report.
 class ExploreScreen extends ConsumerWidget {
   const ExploreScreen({super.key});
 

@@ -1,4 +1,3 @@
-/// Community post category model corresponding to public.community_categories.
 final class CommunityCategory {
   const CommunityCategory({
     required this.id,

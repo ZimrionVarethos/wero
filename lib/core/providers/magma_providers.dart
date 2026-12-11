@@ -33,9 +33,7 @@ class SelectedVolcanoNotifier extends AsyncNotifier<String?> {
               'volcano_code': code,
               'updated_at': DateTime.now().toUtc().toIso8601String(),
             });
-      } catch (_) {
-        /* Reading cached information remains available if subscription sync fails. */
-      }
+      } catch (_) {}
     }
     return code;
   }

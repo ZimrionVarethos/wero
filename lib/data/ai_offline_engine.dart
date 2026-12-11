@@ -1,11 +1,9 @@
 import '../models/chat_message.dart';
 import 'ai_disaster_responses.dart';
 
-/// Heuristic offline engine routing disaster queries to official BNPB/BMKG responses.
 class AiOfflineEngine {
   const AiOfflineEngine._();
 
-  /// Matches user query against offline disaster protocol responses.
   static ChatMessage match(String query, String messageId) {
     if (_matches(query, ['gempa', 'guncang', 'lindung', 'meja', 'runtuh'])) {
       return AiDisasterResponses.earthquake(messageId);

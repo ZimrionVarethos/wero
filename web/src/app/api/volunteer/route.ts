@@ -1,3 +1,5 @@
+import { boundedJson } from '@/lib/http';
+import { userPreflight } from '@/lib/http';
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { requireUser } from '@/lib/user-session';
@@ -20,10 +22,10 @@ export async function GET(request:Request){
 export async function POST(request:Request){
   let client;
   try{
-    const user=await requireUser(request);const body=await request.json();
+    const user=await requireUser(request);const body=await boundedJson(request);
     if(!isUuid(body.sos_id)||typeof body.status!=='string')throw new HttpError(400,'Permintaan tidak valid.');
     client=await pool.connect();await client.query('BEGIN');
-    // Case locks are always acquired first, matching coordinator assignment.
+
     const active=await client.query("select id from public.sos_events where id=$1 and status in ('ACTIVE','CLAIMED') for update",[body.sos_id]);
     if(!active.rows[0])throw new HttpError(409,'Kasus sudah tidak aktif.');
     const current=await client.query('select status from public.responder_claims where sos_id=$1 and responder_id=$2 for update',[body.sos_id,user.id]);
@@ -38,3 +40,5 @@ export async function POST(request:Request){
   }catch(error){if(client)await client.query('ROLLBACK').catch(()=>undefined);return errorResponse(error,'Status tugas belum diperbarui.');}
   finally{client?.release();}
 }
+
+export const OPTIONS = userPreflight;

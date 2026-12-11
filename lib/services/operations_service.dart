@@ -12,13 +12,11 @@ import '../models/disaster_event.dart';
 import '../models/evacuation_point.dart';
 import '../models/sos_event.dart';
 
-/// Service managing emergency SOS, disaster alerts, and evacuation points.
 class OperationsService {
   const OperationsService(this._client);
 
   final SupabaseClient? _client;
 
-  /// Trigger emergency SOS with location, mode, and optional note.
   Future<SosEvent> triggerSos({
     required String mode,
     required double latitude,
@@ -103,7 +101,6 @@ class OperationsService {
     }
   }
 
-  /// Cancel own active SOS.
   Future<bool> cancelSos(String sosId, [String? reason]) async {
     final client = _client;
     if (client == null) return false;
@@ -114,11 +111,10 @@ class OperationsService {
       );
       return res == true;
     } catch (e) {
-      throw ServerException('Gagal membatalkan SOS: $e', e);
+      throw ServerException('Gagal membatalkan SOS.', e);
     }
   }
 
-  /// Mark SOS as resolved when safe.
   Future<bool> resolveSos(String sosId, [String? note]) async {
     final client = _client;
     if (client == null) return false;
@@ -129,11 +125,10 @@ class OperationsService {
       );
       return res == true;
     } catch (e) {
-      throw ServerException('Gagal menyelesaikan status SOS: $e', e);
+      throw ServerException('Gagal menyelesaikan status SOS.', e);
     }
   }
 
-  /// Read the resident's latest SOS, including updates visible to its owner.
   Future<SosEvent?> fetchResidentSos({bool activeOnly = false}) async {
     final client = _client;
     final user = client?.auth.currentUser;
@@ -175,7 +170,6 @@ class OperationsService {
     }
   }
 
-  /// Fetch published disaster event warnings (BMKG / BNPB).
   Future<List<DisasterEvent>> fetchDisasterEvents({
     String? severity,
     int limit = 10,
@@ -204,7 +198,6 @@ class OperationsService {
     }
   }
 
-  /// Fetch active evacuation facilities with search and category filtering.
   Future<List<EvacuationPoint>> fetchEvacuationPoints({
     String? kind,
     String? searchQuery,
@@ -238,7 +231,6 @@ class OperationsService {
     }
   }
 
-  /// Create new evacuation point (Admin Web).
   Future<bool> createEvacuationPoint({
     required String name,
     required String kind,
@@ -262,11 +254,10 @@ class OperationsService {
       });
       return true;
     } catch (e) {
-      throw ServerException('Gagal menambah posko: $e', e);
+      throw ServerException('Gagal menambah posko.', e);
     }
   }
 
-  /// Update existing evacuation point (Admin Web).
   Future<bool> updateEvacuationPoint({
     required String id,
     required String name,
@@ -293,11 +284,10 @@ class OperationsService {
           .eq('id', id);
       return true;
     } catch (e) {
-      throw ServerException('Gagal memperbarui posko: $e', e);
+      throw ServerException('Gagal memperbarui posko.', e);
     }
   }
 
-  /// Delete evacuation point (Admin Web).
   Future<bool> deleteEvacuationPoint(String id) async {
     final client = _client;
     if (client == null) return false;
@@ -305,7 +295,7 @@ class OperationsService {
       await client.from('evacuation_points').delete().eq('id', id);
       return true;
     } catch (e) {
-      throw ServerException('Gagal menghapus posko: $e', e);
+      throw ServerException('Gagal menghapus posko.', e);
     }
   }
 }

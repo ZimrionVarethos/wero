@@ -13,7 +13,6 @@ import '../../widgets/app_header.dart';
 import 'widgets/go_bag_dialog.dart';
 import 'widgets/guide_card.dart';
 
-/// Screen listing offline disaster survival and first aid guides with Go-Bag tracker.
 class EmergencyGuidesScreen extends ConsumerStatefulWidget {
   const EmergencyGuidesScreen({super.key});
 

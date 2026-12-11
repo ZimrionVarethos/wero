@@ -8,7 +8,6 @@ import '../models/hazard_tag.dart';
 import 'community_cache_service.dart';
 import 'community_storage_service.dart';
 
-/// Community service managing posts, reporting, and offline cache.
 class CommunityService {
   CommunityService(this._client, [CommunityCacheService? cache])
     : _cache = cache ?? const CommunityCacheService(),
@@ -18,7 +17,6 @@ class CommunityService {
   final CommunityCacheService _cache;
   final CommunityStorageService _storage;
 
-  /// Fetch active community categories.
   Future<List<CommunityCategory>> fetchCategories() async {
     final client = _client;
     if (client == null) return const [];
@@ -30,11 +28,10 @@ class CommunityService {
           .order('sort_order', ascending: true);
       return (res as List).map((c) => CommunityCategory.fromJson(c)).toList();
     } catch (e) {
-      throw ServerException('Gagal memuat kategori komunitas: $e', e);
+      throw ServerException('Gagal memuat kategori komunitas.', e);
     }
   }
 
-  /// Fetch active hazard tags.
   Future<List<HazardTag>> fetchHazardTags() async {
     final client = _client;
     if (client == null) return const [];
@@ -46,11 +43,10 @@ class CommunityService {
           .order('name', ascending: true);
       return (res as List).map((t) => HazardTag.fromJson(t)).toList();
     } catch (e) {
-      throw ServerException('Gagal memuat tag bahaya: $e', e);
+      throw ServerException('Gagal memuat tag bahaya.', e);
     }
   }
 
-  /// Fetch published community posts for the specified scope.
   Future<List<CommunityPost>> fetchPosts({
     required String scope,
     String? regionId,
@@ -113,11 +109,10 @@ class CommunityService {
         regionId: regionId,
       );
       if (cached.isNotEmpty) return cached;
-      throw ServerException('Gagal memuat feed komunitas: $e', e);
+      throw ServerException('Gagal memuat feed komunitas.', e);
     }
   }
 
-  /// Create and publish a community post, optionally with images and hazard tags.
   Future<String> createPost({
     required String body,
     String? title,
@@ -178,11 +173,10 @@ class CommunityService {
 
       return postId;
     } catch (e) {
-      throw ServerException('Gagal menerbitkan postingan: $e', e);
+      throw ServerException('Gagal menerbitkan postingan.', e);
     }
   }
 
-  /// Soft delete own community post via database RPC.
   Future<bool> softDeletePost(String postId) async {
     final client = _client;
     if (client == null) return false;
@@ -193,11 +187,10 @@ class CommunityService {
       );
       return res == true;
     } catch (e) {
-      throw ServerException('Gagal menghapus postingan: $e', e);
+      throw ServerException('Gagal menghapus postingan.', e);
     }
   }
 
-  /// Report a post for violations. Threshold of 5 distinct accounts hides it.
   Future<void> reportPost({
     required String postId,
     required String reasonCode,
@@ -225,7 +218,7 @@ class CommunityService {
       }
       throw ServerException(e.message, e);
     } catch (e) {
-      throw ServerException('Gagal mengirimkan laporan: $e', e);
+      throw ServerException('Gagal mengirimkan laporan.', e);
     }
   }
 }

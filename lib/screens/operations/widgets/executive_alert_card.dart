@@ -6,8 +6,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'bmkg_alert_detail_sheet.dart';
 
-/// Professional, elevated early warning card designed to match Wero's
-/// clean statistics dashboard aesthetic.
 class ExecutiveAlertCard extends StatelessWidget {
   const ExecutiveAlertCard({super.key, required this.quake});
 
@@ -51,7 +49,6 @@ class ExecutiveAlertCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top status bar
                 Row(
                   children: [
                     Container(
@@ -108,7 +105,7 @@ class ExecutiveAlertCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                // Region Title
+
                 Text(
                   quake.wilayah,
                   style: AppTextStyles.label.copyWith(
@@ -118,7 +115,7 @@ class ExecutiveAlertCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                // Details Pill Strip
+
                 Row(
                   children: [
                     Icon(

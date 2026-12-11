@@ -7,7 +7,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Dismissible notification card supporting swipe-to-delete ("geser perbalok") and tap for detail.
 class NotificationLogItem extends StatelessWidget {
   const NotificationLogItem({
     super.key,

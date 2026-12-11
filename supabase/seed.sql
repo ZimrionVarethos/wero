@@ -1,4 +1,4 @@
--- Seed administrative regions (Regencies & Cities) for user profile default region selection
+
 INSERT INTO public.regions (code, name, level, is_active)
 VALUES
   ('3171', 'Kota Jakarta Pusat', 'CITY', true),

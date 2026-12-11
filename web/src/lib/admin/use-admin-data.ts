@@ -10,10 +10,6 @@ interface State<T> {
   updatedAt: Date | null;
 }
 
-/**
- * Loads an admin API resource, optionally polling it. Changing `url` (for example a filter)
- * shows the loading state again instead of stale rows from the previous filter.
- */
 export function useAdminData<T>(url: string, refreshMs?: number) {
   const [state, setState] = useState<State<T>>({ url, data: null, error: null, updatedAt: null });
   const [tick, setTick] = useState(0);
@@ -21,8 +17,12 @@ export function useAdminData<T>(url: string, refreshMs?: number) {
 
   useEffect(() => {
     let cancelled = false;
-    const run = () =>
-      adminFetch<T>(url).then(
+    let running = false;
+    const controller = new AbortController();
+    const run = () => {
+      if (running || cancelled) return;
+      running = true;
+      return adminFetch<T>(url, { signal: controller.signal }).then(
         (data) => {
           if (cancelled) return;
           setState({ url, data, error: null, updatedAt: new Date() });
@@ -33,11 +33,13 @@ export function useAdminData<T>(url: string, refreshMs?: number) {
           setState((s) => ({ url, data: s.url === url ? s.data : null, error: errorMessage(e), updatedAt: s.updatedAt }));
           setRefreshing(false);
         },
-      );
+      ).finally(() => { running = false; });
+    };
     void run();
-    const timer = refreshMs ? setInterval(() => void run(), refreshMs) : undefined;
+    const timer = refreshMs ? setInterval(() => void run(), Math.max(3000, refreshMs)) : undefined;
     return () => {
       cancelled = true;
+      controller.abort();
       if (timer) clearInterval(timer);
     };
   }, [url, tick, refreshMs]);
@@ -47,7 +49,6 @@ export function useAdminData<T>(url: string, refreshMs?: number) {
     setTick((n) => n + 1);
   }, []);
 
-  /** Local update after a mutation, until the next fetch confirms it. */
   const mutate = useCallback((fn: (data: T) => T) => {
     setState((s) => (s.data === null ? s : { ...s, data: fn(s.data) }));
   }, []);

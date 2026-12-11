@@ -12,7 +12,6 @@ import 'app_logo.dart';
 import 'notification_log_sheet.dart';
 import 'sos_manage_sheet.dart';
 
-/// Reusable top app bar supporting dynamic emergency SOS alert indicators.
 class AppHeader extends ConsumerStatefulWidget implements PreferredSizeWidget {
   const AppHeader({
     super.key,
@@ -180,21 +179,21 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                       ),
                       onPressed: () => SosManageSheet.show(context, activeSos),
                     ),
-                  // 1. History
+
                   IconButton(
                     icon: const Icon(Icons.history_rounded, size: 22),
                     color: AppColors.primaryNavy,
                     tooltip: 'Riwayat & Peringatan',
                     onPressed: () => _navigateTo(context, AppRoutes.statistics),
                   ),
-                  // 2. Maps
+
                   IconButton(
                     icon: const Icon(Icons.map_outlined, size: 22),
                     color: AppColors.primaryNavy,
                     tooltip: 'Peta & Titik Evakuasi',
                     onPressed: () => _navigateTo(context, AppRoutes.evacuation),
                   ),
-                  // 3. Notif
+
                   Consumer(
                     builder: (context, ref, _) {
                       final activeAlert = ref.watch(

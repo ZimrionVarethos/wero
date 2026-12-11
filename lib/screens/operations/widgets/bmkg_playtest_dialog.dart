@@ -10,7 +10,6 @@ import '../../../../theme/app_spacing.dart';
 import '../../../../theme/app_text_styles.dart';
 import 'playtest_scenario_card.dart';
 
-/// Modal dialog for playtesting BMKG disaster alerts with real audio siren and vibration.
 class BmkgPlaytestDialog extends ConsumerStatefulWidget {
   const BmkgPlaytestDialog({super.key});
 
@@ -29,7 +28,7 @@ class BmkgPlaytestDialog extends ConsumerStatefulWidget {
 
 class _BmkgPlaytestDialogState extends ConsumerState<BmkgPlaytestDialog> {
   bool _isPlaying = false;
-  int _selectedScenario = 0; // 0: Tsunami AWAS (M7.4), 1: Gempa Darat (M6.2)
+  int _selectedScenario = 0;
 
   final _scenarios = [
     {

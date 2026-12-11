@@ -19,7 +19,6 @@ enum EvacuationMapStyle {
   final IconData icon;
 }
 
-/// Floating action button that opens a popup menu to toggle map visual style.
 class MapLayerButton extends StatelessWidget {
   const MapLayerButton({
     super.key,

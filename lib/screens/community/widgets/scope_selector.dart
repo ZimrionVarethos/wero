@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Scope selector toggle between 'LOCAL' and 'NATIONAL'.
 class ScopeSelector extends StatelessWidget {
   const ScopeSelector({
     super.key,

@@ -1,9 +1,8 @@
--- Add generated latitude and longitude columns from PostGIS geom for direct client consumption
-alter table public.evacuation_points 
+
+alter table public.evacuation_points
 add column if not exists latitude double precision generated always as (st_y(geom::geometry)) stored,
 add column if not exists longitude double precision generated always as (st_x(geom::geometry)) stored;
 
--- Allow public read access to active evacuation points and published disaster events
 drop policy if exists evacuation_points_read_active on public.evacuation_points;
 create policy evacuation_points_read_active on public.evacuation_points
 for select to anon, authenticated using (is_active);

@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Renders formatted assistant response text with full Markdown support.
 class ChatMarkdown extends StatelessWidget {
   const ChatMarkdown({super.key, required this.data});
 

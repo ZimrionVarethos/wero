@@ -1,7 +1,5 @@
-/// Role of the message sender in the disaster assistant chat.
 enum ChatRole { user, assistant, system }
 
-/// Action chip/button attached to assistant responses.
 class ChatAction {
   const ChatAction({
     required this.label,
@@ -34,7 +32,6 @@ class ChatAction {
   );
 }
 
-/// Message model for the AI disaster assistant conversation.
 class ChatMessage {
   const ChatMessage({
     required this.id,

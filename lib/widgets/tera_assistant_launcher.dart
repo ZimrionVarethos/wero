@@ -34,7 +34,8 @@ class _TeraAssistantLauncherState extends State<TeraAssistantLauncher> {
     if (event.kind != PointerDeviceKind.mouse) return;
     final box = _head.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.attached || !box.hasSize) return;
-    final delta = box.globalToLocal(event.position) - box.size.center(Offset.zero);
+    final delta =
+        box.globalToLocal(event.position) - box.size.center(Offset.zero);
     final distance = delta.distance;
     final next = event is PointerRemovedEvent || distance > 150
         ? Offset.zero

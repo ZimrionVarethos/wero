@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Floating banner showing active volunteer route and distance to SOS victim.
 class ActiveVolunteerBanner extends StatelessWidget {
   const ActiveVolunteerBanner({
     super.key,

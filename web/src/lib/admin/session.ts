@@ -2,6 +2,7 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { createClient } from '@/lib/supabase/server';
+import { databaseFailure } from '@/lib/database-errors';
 
 export type AdminRole = 'SUPER_ADMIN' | 'GOVERNMENT_ADMIN' | 'COMMUNITY_MODERATOR';
 
@@ -15,9 +16,8 @@ export interface AdminSession {
   regionName: string | null;
 }
 
-/** Roles that may open the operations panel (SOS, evacuation, broadcast, audit). */
 export const PANEL_ROLES: AdminRole[] = ['SUPER_ADMIN', 'GOVERNMENT_ADMIN'];
-/** Community moderation is also open to dedicated moderators. */
+
 export const MODERATION_ROLES: AdminRole[] = ['SUPER_ADMIN', 'GOVERNMENT_ADMIN', 'COMMUNITY_MODERATOR'];
 
 const ADMIN_ROLES = new Set<string>(MODERATION_ROLES);
@@ -28,8 +28,6 @@ export class HttpError extends Error {
   }
 }
 
-// Bootstrap allowlist for accounts that have not been granted a role in user_roles yet.
-// Emails listed here are treated as SUPER_ADMIN. Leave empty in production once roles are seeded.
 function allowlistedEmails(): Set<string> {
   const configured = [
     ...(process.env.ADMIN_EMAILS ?? '').split(','),
@@ -62,10 +60,11 @@ export async function getAdminSession(): Promise<AdminSession> {
     }>(
       `select
          coalesce((select array_agg(ur.role::text) from public.user_roles ur where ur.user_id = $1), '{}') as roles,
-         p.display_name, p.region_id, r.name as region_name
+         p.display_name, j.region_id, r.name as region_name
        from (select $1::uuid as id) u
        left join public.profiles p on p.id = u.id
-       left join public.regions r on r.id = p.region_id`,
+       left join public.admin_jurisdictions j on j.user_id = u.id
+       left join public.regions r on r.id = j.region_id`,
       [user.id],
     );
     const row = rows[0];
@@ -74,26 +73,27 @@ export async function getAdminSession(): Promise<AdminSession> {
     regionId = row?.region_id ?? null;
     regionName = row?.region_name ?? null;
   } catch (dbErr) {
-    console.warn('Postgres query failed in getAdminSession, attempting Supabase client fallback:', dbErr);
+    console.warn('Postgres query failed in getAdminSession; attempting Supabase client fallback.', { code: databaseFailure(dbErr)?.code ?? 'DATABASE_QUERY_FAILED' });
     try {
-      const [{ data: userRoles }, { data: profile }] = await Promise.all([
+      const [{ data: userRoles }, { data: profile }, { data: jurisdiction }] = await Promise.all([
         supabase.from('user_roles').select('role').eq('user_id', user.id),
-        supabase.from('profiles').select('display_name, region_id, regions(name)').eq('id', user.id).maybeSingle(),
+        supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
+        supabase.from('admin_jurisdictions').select('region_id, regions(name)').eq('user_id', user.id).maybeSingle(),
       ]);
 
       roles = (userRoles || [])
         .map((r: { role: string }) => r.role)
         .filter((r): r is AdminRole => ADMIN_ROLES.has(r));
       displayName = profile?.display_name ?? null;
-      regionId = profile?.region_id ?? null;
-      const rObj = profile?.regions as unknown as { name?: string } | { name?: string }[] | undefined;
+      regionId = jurisdiction?.region_id ?? null;
+      const rObj = jurisdiction?.regions as unknown as { name?: string } | { name?: string }[] | undefined;
       regionName = Array.isArray(rObj) ? (rObj[0]?.name ?? null) : (rObj?.name ?? null);
     } catch (fallbackErr) {
-      console.error('Supabase fallback in getAdminSession also failed:', fallbackErr);
+      console.error('Supabase fallback in getAdminSession also failed.', { type: fallbackErr instanceof Error ? fallbackErr.name : 'UnknownError' });
     }
   }
 
-  if (user.email && allowlistedEmails().has(user.email.toLowerCase()) && !roles.includes('SUPER_ADMIN')) {
+  if (user.email_confirmed_at && user.email && allowlistedEmails().has(user.email.toLowerCase()) && !roles.includes('SUPER_ADMIN')) {
     roles.push('SUPER_ADMIN');
   }
 
@@ -108,7 +108,6 @@ export async function getAdminSession(): Promise<AdminSession> {
   };
 }
 
-/** Resolves the caller and rejects anyone without one of the allowed roles. */
 export async function requireAdmin(allowed: AdminRole[] = PANEL_ROLES): Promise<AdminSession> {
   const session = await getAdminSession();
   if (!session.roles.some((r) => allowed.includes(r))) {
@@ -117,10 +116,6 @@ export async function requireAdmin(allowed: AdminRole[] = PANEL_ROLES): Promise<
   return session;
 }
 
-/**
- * Region filter for queries. SUPER_ADMIN sees every region (null).
- * A GOVERNMENT_ADMIN must be assigned to a region, otherwise there is nothing they may see.
- */
 export function regionScope(session: AdminSession): string | null {
   if (session.isSuper) return null;
   if (!session.regionId) {
@@ -129,10 +124,14 @@ export function regionScope(session: AdminSession): string | null {
   return session.regionId;
 }
 
-/** Maps thrown errors to JSON without leaking database details to the browser. */
 export function errorResponse(error: unknown, fallback: string) {
   if (error instanceof HttpError) {
     return NextResponse.json({ success: false, error: error.message }, { status: error.status });
+  }
+  const database = databaseFailure(error);
+  if (database) {
+    console.error(fallback, { code: database.code });
+    return NextResponse.json({ success: false, error: database.message, code: database.code }, { status: database.status });
   }
   console.error(fallback, error instanceof Error ? error.name : 'UnknownError');
   return NextResponse.json({ success: false, error: fallback }, { status: 500 });

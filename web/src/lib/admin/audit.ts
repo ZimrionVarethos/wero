@@ -33,10 +33,8 @@ interface HashedRow {
   metadata: unknown;
 }
 
-// Arbitrary constant so every writer serialises on the same advisory lock.
 const AUDIT_LOCK_KEY = 72620001;
 
-/** JSON with sorted keys, so the hash survives jsonb reordering keys on storage. */
 function canonical(value: unknown): string {
   if (value === null || value === undefined) return 'null';
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
@@ -55,24 +53,27 @@ function rowHash(prevHash: string | null, row: HashedRow): string {
   return createHash('sha256').update(`${prevHash ?? ''}|${canonical(row)}`).digest('hex');
 }
 
-/**
- * Appends an audit row linked to the previous signed row by a SHA-256 chain.
- * Pass a client that is already inside a transaction to commit the audit row
- * atomically with the change it describes.
- */
 export async function writeAudit(entry: AuditEntry, client?: PoolClient): Promise<void> {
   const own = !client;
   const c = client ?? (await pool.connect());
   try {
     if (own) await c.query('BEGIN');
     await c.query('select pg_advisory_xact_lock($1)', [AUDIT_LOCK_KEY]);
+    if (entry.action === 'SOS_VIEWED') {
+      const recent = await c.query(`select 1 from public.audit_logs where actor_id=$1 and target_id=$2
+        and action='SOS_VIEWED' and occurred_at>now()-interval '60 seconds' limit 1`, [entry.actorId,entry.targetId]);
+      if (recent.rowCount) {
+        if (own) await c.query('COMMIT');
+        return;
+      }
+    }
     const prev = await c.query<{ row_hash: string }>(
       'select row_hash from public.audit_logs where row_hash is not null order by id desc limit 1',
     );
     const prevHash = prev.rows[0]?.row_hash ?? null;
     const row: HashedRow = {
       occurred_at: new Date().toISOString(),
-      // Postgres returns uuids in lower case, so hash them that way too.
+
       actor_id: entry.actorId.toLowerCase(),
       action: entry.action,
       target_type: entry.targetType,
@@ -101,10 +102,6 @@ export interface ChainResult {
   brokenAtId: number | null;
 }
 
-/**
- * Recomputes every signed row. Rows written by database functions (for example
- * TRIGGER_SOS from the mobile app) carry no hash and are counted as unsigned.
- */
 export async function verifyAuditChain(): Promise<ChainResult> {
   const [signed, unsigned] = await Promise.all([
     pool.query<{

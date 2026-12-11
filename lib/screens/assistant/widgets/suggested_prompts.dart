@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Horizontal list of quick suggested prompts for emergency disaster questions.
 class SuggestedPrompts extends StatelessWidget {
   const SuggestedPrompts({
     super.key,

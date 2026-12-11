@@ -1,11 +1,9 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
-/// Cross-platform device location service using standard Geolocation API.
 class LocationService {
   const LocationService();
 
-  /// Retrieve device's current GPS / browser coordinates.
   Future<LatLng> determinePosition() async {
     final position = await determineGpsPosition();
     return LatLng(position.latitude, position.longitude);
@@ -39,8 +37,6 @@ class LocationService {
     );
   }
 
-  /// Safely attempts to fetch current device position without throwing exceptions.
-  /// Returns null if GPS is disabled, permission denied, or request times out.
   Future<LatLng?> tryGetCurrentPosition({
     Duration timeout = const Duration(seconds: 4),
   }) async {

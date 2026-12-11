@@ -8,7 +8,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'bmkg_alert_detail_sheet.dart';
 
-/// Live early warning banner showing verified real-time earthquake data from BMKG.
 class BmkgLiveWarningCard extends StatelessWidget {
   const BmkgLiveWarningCard({super.key, required this.quake});
 

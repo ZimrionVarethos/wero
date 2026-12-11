@@ -13,13 +13,13 @@ import 'bmkg_providers.dart';
 import 'operations_providers.dart';
 import 'supabase_providers.dart';
 
-/// Notifier managing active live emergency broadcasts received from Web Admin Portal and FCM.
 class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   final _dismissService = const NotificationDismissService();
   final Set<String> _dismissedIds = {};
   final Set<String> _handledAlertIds = {};
   RealtimeChannel? _realtimeChannel;
   Timer? _pollingTimer;
+  bool _checking = false;
   StreamSubscription<RemoteMessage>? _fcmSubscription;
 
   @override
@@ -57,24 +57,8 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   Future<void> _onFcmMessageReceived(RemoteMessage msg) async {
     final data = msg.data;
     if (data['kind'] == 'magma') return;
-    final eventId = data['event_id'] as String?;
-    final sev = (data['severity'] as String? ?? 'AWAS').toUpperCase();
-
-    if (eventId != null && eventId.isNotEmpty) {
-      if (_dismissedIds.contains(eventId)) return;
-      final alreadyAlerted = _handledAlertIds.contains(eventId);
-      _handledAlertIds.add(eventId);
-      unawaited(_dismissService.markAlertHandled(eventId));
-
-      if (!alreadyAlerted &&
-          (sev == 'AWAS' || sev == 'SIAGA' || sev == 'CRITICAL')) {
-        ref.read(alarmSoundServiceProvider).startEmergencyAlarm();
-      }
-    } else {
-      ref.read(alarmSoundServiceProvider).startEmergencyAlarm();
-    }
-
-    // Invalidate disaster events so the log sheet updates in realtime without waiting
+    final eventId = data['event_id'];
+    if (eventId is! String || eventId.isEmpty) return;
     ref.invalidate(disasterEventsProvider);
     await _checkRecentBroadcasts();
   }
@@ -97,9 +81,7 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
           },
         )
         ..subscribe();
-    } catch (_) {
-      // Realtime subscription fallback handled by polling
-    }
+    } catch (_) {}
   }
 
   void _startPeriodicPolling() {
@@ -107,47 +89,60 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
     _pollingTimer = Timer.periodic(const Duration(seconds: 10), (_) {
       _checkRecentBroadcasts();
     });
-    // Check once at startup
+
     _checkRecentBroadcasts();
   }
 
   Future<void> _checkRecentBroadcasts() async {
     final client = ref.read(supabaseClientProvider);
-    if (client == null) return;
-
+    if (client == null || _checking) return;
+    _checking = true;
     try {
       final res = await client
           .from('disaster_events')
           .select()
           .eq('is_published', true)
+          .gte(
+            'occurred_at',
+            DateTime.now()
+                .subtract(const Duration(minutes: 15))
+                .toUtc()
+                .toIso8601String(),
+          )
           .order('occurred_at', ascending: false)
-          .limit(1);
+          .limit(30);
 
-      if (res.isNotEmpty) {
-        final latest = DisasterEvent.fromJson(res.first);
+      for (final record in res) {
+        final latest = DisasterEvent.fromJson(record);
         if (_dismissedIds.contains(latest.id)) {
           if (state?.id == latest.id) {
             state = null;
           }
-          return;
+          continue;
         }
 
-        // Only trigger if occurred within last 15 minutes
         if (latest.occurredAt != null) {
           final diff = DateTime.now().difference(latest.occurredAt!).inMinutes;
-          if (diff <= 15) {
+          if (diff >= 0 && diff <= 15) {
             await _onNewBroadcastReceived(latest);
+            if (state?.id == latest.id) break;
           }
         }
       }
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      _checking = false;
+    }
   }
 
   Future<void> _onNewBroadcastReceived(DisasterEvent event) async {
+    final published = event.occurredAt;
+    if (published == null) return;
+    final age = DateTime.now().difference(published);
+    if (age.isNegative || age > const Duration(minutes: 15)) return;
     if (_dismissedIds.contains(event.id)) return;
     if (state?.id == event.id) return;
 
-    // Filter by regional target
     UserProfile? profile = ref.read(userProfileProvider).asData?.value;
     if (profile == null) {
       try {
@@ -158,9 +153,12 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
     if (!event.isTargetedFor(profile)) {
       return;
     }
+    if (state?.occurredAt != null && state!.occurredAt!.isAfter(published)) {
+      return;
+    }
 
     state = event;
-    // Invalidate disaster events so the notification log sheet displays the event in realtime
+
     ref.invalidate(disasterEventsProvider);
 
     final alreadyAlerted = _handledAlertIds.contains(event.id);
@@ -174,7 +172,6 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
     }
   }
 
-  /// Dismiss the active alert and stop the audio siren.
   void dismiss() {
     if (state != null) {
       final id = state!.id;
@@ -185,7 +182,6 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
     ref.read(alarmSoundServiceProvider).stopEmergencyAlarm();
   }
 
-  /// Dismiss a specific event ID (e.g. from swipe to delete in log sheet).
   void dismissById(String id) {
     _dismissedIds.add(id);
     unawaited(_dismissService.dismiss(id));
@@ -196,7 +192,6 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   }
 }
 
-/// Provider exposing the current active disaster broadcast from Web Admin.
 final activeBroadcastAlertProvider =
     NotifierProvider<ActiveBroadcastNotifier, DisasterEvent?>(
       ActiveBroadcastNotifier.new,

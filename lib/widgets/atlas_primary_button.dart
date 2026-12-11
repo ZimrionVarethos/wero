@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Primary action used across Atlas onboarding screens.
 class AtlasPrimaryButton extends StatelessWidget {
   const AtlasPrimaryButton({
     super.key,

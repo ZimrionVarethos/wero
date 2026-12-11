@@ -4,8 +4,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Reusable Error State widget adhering to 5-state universal UI requirements.
-/// Provides a calm warning icon, clean Indonesian copy, and a prominent retry button.
 class ErrorStateView extends StatelessWidget {
   const ErrorStateView({
     super.key,
@@ -71,5 +69,4 @@ class ErrorStateView extends StatelessWidget {
   }
 }
 
-/// Backward compatibility alias for existing screens.
 typedef AppErrorView = ErrorStateView;

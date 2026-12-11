@@ -4,8 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
-/// Centralized ThemeData for the Siagaku app.
-/// All screens inherit from this theme; do not override colors inline.
 final class AppTheme {
   AppTheme._();
 

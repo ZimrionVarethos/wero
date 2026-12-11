@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 
-/// Singleton service managing emergency alert audio sirens and haptic vibrations.
 class AlarmSoundService {
   factory AlarmSoundService() => _instance;
 
@@ -25,18 +24,15 @@ class AlarmSoundService {
   static const String emergencySirenUrl =
       'https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3';
 
-  /// Starts the emergency alarm sound and rhythmic vibration.
   Future<void> startEmergencyAlarm({String? audioUrl}) async {
     if (_isPlaying) return;
     _isPlaying = true;
     final session = ++_playSessionId;
 
-    // Trigger powerful Android hardware vibrator
     try {
       unawaited(_vibrationChannel.invokeMethod('vibrateEmergency'));
     } catch (_) {}
 
-    // Start rhythmic haptic vibration fallback
     _triggerHaptic();
     _hapticTimer?.cancel();
     _hapticTimer = Timer.periodic(const Duration(milliseconds: 600), (_) {
@@ -47,7 +43,7 @@ class AlarmSoundService {
 
     try {
       await _player.setReleaseMode(ReleaseMode.loop);
-      // Abort if user already requested stop while preparing
+
       if (!_isPlaying || _playSessionId != session) {
         await _player.setReleaseMode(ReleaseMode.release);
         await _player.pause();
@@ -57,15 +53,12 @@ class AlarmSoundService {
 
       await _player.play(UrlSource(audioUrl ?? emergencySirenUrl), volume: 1.0);
 
-      // Verify user hasn't cancelled while the network audio was streaming/buffering
       if (!_isPlaying || _playSessionId != session) {
         await _player.setReleaseMode(ReleaseMode.release);
         await _player.pause();
         await _player.stop();
       }
-    } catch (_) {
-      // Audio playback errors should not prevent visual alert or vibration
-    }
+    } catch (_) {}
   }
 
   void _triggerHaptic() {
@@ -74,10 +67,9 @@ class AlarmSoundService {
     } catch (_) {}
   }
 
-  /// Stops the emergency alarm sound and stops vibration immediately.
   Future<void> stopEmergencyAlarm() async {
     _isPlaying = false;
-    _playSessionId++; // Invalidate any in-flight startEmergencyAlarm invocation
+    _playSessionId++;
     _hapticTimer?.cancel();
     _hapticTimer = null;
     try {
@@ -90,7 +82,6 @@ class AlarmSoundService {
     } catch (_) {}
   }
 
-  /// Dispose player resources.
   Future<void> dispose() async {
     await stopEmergencyAlarm();
     await _player.dispose();

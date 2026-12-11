@@ -12,7 +12,6 @@ import 'widgets/moderation_action_dialog.dart';
 import 'widgets/moderation_history_tile.dart';
 import 'widgets/reported_post_card.dart';
 
-/// Screen presenting community moderation queue and audit history.
 class ModerationScreen extends ConsumerStatefulWidget {
   const ModerationScreen({super.key});
 

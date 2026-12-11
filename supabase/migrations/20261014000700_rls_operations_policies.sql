@@ -1,5 +1,5 @@
--- Users can read SOS cases they created, claimed responders can see their claim relation,
--- and government admins can see cases inside their assigned region + configured buffer.
+
+
 create policy sos_events_read_authorized on public.sos_events
 for select to authenticated
 using (
@@ -47,13 +47,10 @@ using (
   )
 );
 
--- Remove broad default grants before granting only the capabilities intended below.
--- RLS alone is not sufficient if a role still has table/column privileges.
 revoke all on all tables in schema public from anon, authenticated;
 revoke all on all sequences in schema public from anon, authenticated;
 revoke execute on all functions in schema public from public, anon, authenticated;
 
--- Also keep future objects private by default for the migration owner.
 alter default privileges in schema public revoke all on tables from anon, authenticated;
 alter default privileges in schema public revoke all on sequences from anon, authenticated;
 alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
@@ -63,7 +60,6 @@ grant execute on function public.has_role(public.app_role) to authenticated;
 grant execute on function public.soft_delete_own_community_post(uuid) to authenticated;
 grant execute on function public.review_community_post(uuid, text, text) to authenticated;
 
--- Explicit grants. RLS and SQL privileges are both required.
 grant select on public.regions, public.community_categories, public.hazard_tags,
   public.community_settings, public.community_posts, public.community_post_images,
   public.community_post_hazards, public.disaster_events, public.evacuation_points,
@@ -101,10 +97,3 @@ grant insert, update, delete on public.evacuation_points to authenticated;
 
 grant insert, update, delete on public.trusted_contacts to authenticated;
 grant insert, update on public.user_last_locations to authenticated;
-
--- Only the owner can see and change private responder preferences.
-
-
--- Intentionally no direct authenticated INSERT/UPDATE/DELETE grant on disaster_events,
--- sos_events, sos_recipients, responder_claims, or audit_logs.
--- Implement those mutations in an authenticated Edge Function / trusted server workflow.

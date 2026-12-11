@@ -6,21 +6,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/config/app_config.dart';
 import '../models/public_sos_event.dart';
 
-/// Service managing volunteer assistance and nearby public emergency beacons.
 class VolunteerService {
   const VolunteerService({this.client, this.httpClient});
 
   final SupabaseClient? client;
   final http.Client? httpClient;
 
-  http.Client get _http => httpClient ?? http.Client();
-
-  /// Fetch active public SOS alerts within given coordinate radius.
   Future<List<PublicSosEvent>> fetchNearbyPublicSos({
     double? lat,
     double? lng,
     double radiusM = 10000,
   }) async {
+    final network = httpClient ?? http.Client();
     try {
       final base = AppConfig.webBackendUrl.replaceAll(RegExp(r'/+$'), '');
       final uri = Uri.parse('$base/api/sos/public').replace(
@@ -31,7 +28,7 @@ class VolunteerService {
         },
       );
 
-      final resp = await _http
+      final resp = await network
           .get(
             uri,
             headers: {
@@ -47,22 +44,25 @@ class VolunteerService {
             .map((e) => PublicSosEvent.fromJson(e as Map<String, dynamic>))
             .toList();
       }
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      if (httpClient == null) network.close();
+    }
 
     return const [];
   }
 
-  /// Claim or update volunteer assistance status for an active SOS.
   Future<bool> claimSos({
     required String sosId,
     required String responderId,
     String? responderName,
     String status = 'EN_ROUTE',
   }) async {
+    final network = httpClient ?? http.Client();
     try {
       final base = AppConfig.webBackendUrl.replaceAll(RegExp(r'/+$'), '');
       final uri = Uri.parse('$base/api/sos/public');
-      final resp = await _http
+      final resp = await network
           .post(
             uri,
             headers: {
@@ -82,7 +82,10 @@ class VolunteerService {
       if (resp.statusCode >= 200 && resp.statusCode < 300) {
         return true;
       }
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      if (httpClient == null) network.close();
+    }
 
     return false;
   }

@@ -1,7 +1,6 @@
 import 'community_post_image.dart';
 import 'hazard_tag.dart';
 
-/// Community post domain model for Siagaku.
 final class CommunityPost {
   const CommunityPost({
     required this.id,
@@ -31,11 +30,10 @@ final class CommunityPost {
   final String body;
   final String categoryId;
   final String? categoryName;
-  final String scope; // 'LOCAL' | 'NATIONAL'
+  final String scope;
   final String? regionId;
   final String? regionName;
-  final String
-  status; // 'PUBLISHED' | 'HIDDEN_PENDING_REVIEW' | 'REMOVED' | 'DELETED'
+  final String status;
   final DateTime createdAt;
   final DateTime? publishedAt;
   final List<CommunityPostImage> images;

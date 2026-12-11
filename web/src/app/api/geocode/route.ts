@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { createClient } from '@/lib/supabase/client';
+import { errorResponse } from '@/lib/admin/session';
+import { enforceRateLimit } from '@/lib/request-limits';
 
 const REGION_COORDINATES: Record<string, { lat: number; lng: number }> = {
   'Kota Bogor': { lat: -6.5971, lng: 106.8060 },
@@ -49,10 +51,10 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const lat = parseFloat(latStr);
-    const lng = parseFloat(lngStr);
+    const lat = Number(latStr);
+    const lng = Number(lngStr);
 
-    if (isNaN(lat) || isNaN(lng)) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
       return NextResponse.json(
         { success: false, error: 'Format koordinat lat/lng tidak valid' },
         { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } }
@@ -60,15 +62,16 @@ export async function GET(req: NextRequest) {
     }
 
     const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || process.env.MAPBOX_TOKEN || '';
+    await enforceRateLimit('all', 'geocode-upstream', 1, 1);
 
     let detectedPlaceName = '';
     let detectedCity = '';
 
-    // 1. Try Mapbox Reverse Geocoding if token is present
+
     if (process.env.MAP_PROVIDER === 'mapbox' && mapboxToken) {
       const geocodeUrl = `https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?types=place,district,locality,region&language=id&access_token=${mapboxToken}`;
       try {
-        const geoRes = await fetch(geocodeUrl, { next: { revalidate: 60 } });
+        const geoRes = await fetch(geocodeUrl, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000), redirect: 'error' });
         if (geoRes.ok) {
           const geoJson = await geoRes.json();
           const features = geoJson.features || [];
@@ -81,17 +84,18 @@ export async function GET(req: NextRequest) {
           }
         }
       } catch (e) {
-        console.warn('Mapbox reverse geocode fallback:', e);
+        console.warn('Mapbox reverse geocode fallback:', { type: e instanceof Error ? e.name : "UnknownError" });
       }
     }
 
-    // 2. Fallback to OpenStreetMap Nominatim if Mapbox didn't detect city
+
     if (!detectedCity) {
       try {
         const osmUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`;
         const osmRes = await fetch(osmUrl, {
           headers: { 'User-Agent': 'WeroEmergencyOps/1.0' },
           next: { revalidate: 60 },
+          signal: AbortSignal.timeout(5000), redirect: 'error',
         });
         if (osmRes.ok) {
           const osmJson = await osmRes.json();
@@ -107,11 +111,11 @@ export async function GET(req: NextRequest) {
           detectedPlaceName = osmJson.display_name || '';
         }
       } catch (e) {
-        console.warn('OSM Nominatim reverse geocode fallback:', e);
+        console.warn('OSM Nominatim reverse geocode fallback:', { type: e instanceof Error ? e.name : "UnknownError" });
       }
     }
 
-    // 3. Load available regions (from Postgres pool or Supabase REST)
+
     let allRegions: {id:string;name:string;code:string;level:string}[] = [];
     try {
       const regionsRes = await pool.query(
@@ -129,11 +133,11 @@ export async function GET(req: NextRequest) {
           allRegions = data;
         }
       } catch (err) {
-        console.warn('Failed to load regions via Supabase REST:', err);
+        console.warn('Failed to load regions via Supabase REST:', { type: err instanceof Error ? err.name : "UnknownError" });
       }
     }
 
-    // 4. Match detected city to closest region
+
     let matchedRegion = null;
     if (detectedCity && allRegions.length > 0) {
       const cleanCity = detectedCity.toLowerCase().replace(/^(kota|kabupaten|kab\.?)\s+/i, '').trim();
@@ -150,7 +154,7 @@ export async function GET(req: NextRequest) {
       if (candidates.length === 1) {
         matchedRegion = candidates[0];
       } else if (candidates.length > 1) {
-        // Pick the candidate closest to user's coordinate
+
         let minD = Infinity;
         for (const cand of candidates) {
           const coords = REGION_COORDINATES[cand.name];
@@ -163,7 +167,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 5. Intelligent coordinate proximity fallback (closest distance)
+
     if (!matchedRegion && allRegions.length > 0) {
       let minDistance = Infinity;
       let closestRegionName = '';
@@ -176,11 +180,8 @@ export async function GET(req: NextRequest) {
         }
       }
 
-      if (closestRegionName) {
+      if (closestRegionName && minDistance < 0.04) {
         matchedRegion = allRegions.find((r) => r.name === closestRegionName);
-      }
-      if (!matchedRegion) {
-        matchedRegion = allRegions[0];
       }
     }
 
@@ -196,16 +197,14 @@ export async function GET(req: NextRequest) {
       {
         headers: {
           'Access-Control-Allow-Origin': '*',
-          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+          'Cache-Control': 'private, no-store',
         },
       }
     );
   } catch (error: unknown) {
-    console.error('Reverse geocode error:', error);
-    return NextResponse.json(
-      { success: false, error: (error instanceof Error ? error.message : '') || 'Gagal memproses geocoding lokasi' },
-      { status: 500, headers: { 'Access-Control-Allow-Origin': '*' } }
-    );
+    const response = errorResponse(error, 'Gagal memproses geocoding lokasi');
+    response.headers.set('Access-Control-Allow-Origin', '*');
+    return response;
   }
 }
 

@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Thumbnail widget for community post preview cards.
 class PostThumbnail extends StatelessWidget {
   const PostThumbnail({
     super.key,

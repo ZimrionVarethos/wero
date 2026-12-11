@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modern quick access action cards for Kerabat Siaga (left) and Panduan Darurat (right).
 class QuickAccessBar extends StatelessWidget {
   const QuickAccessBar({super.key});
 
@@ -14,7 +13,6 @@ class QuickAccessBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // Card Kerabat Siaga (Kiri) - Aksen Oranye Hangat
         Expanded(
           child: _QuickBannerCard(
             icon: Icons.family_restroom_rounded,
@@ -26,7 +24,7 @@ class QuickAccessBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        // Card Panduan Darurat (Kanan) - Aksen Biru Navy
+
         Expanded(
           child: _QuickBannerCard(
             icon: Icons.menu_book_rounded,

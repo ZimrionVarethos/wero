@@ -1,4 +1,4 @@
-// Fictional event, positions and routes for the resident preview. No device GPS is used.
+
 const drillContexts = {
   lereng: {
     label:'Lereng', hazard:'Kerentanan gerakan tanah',

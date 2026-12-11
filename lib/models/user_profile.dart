@@ -1,4 +1,3 @@
-/// User profile model corresponding to public.profiles.
 final class UserProfile {
   const UserProfile({
     required this.id,

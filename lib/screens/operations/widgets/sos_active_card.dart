@@ -7,7 +7,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card showing status and actions for an ongoing emergency SOS event.
 class SosActiveCard extends ConsumerWidget {
   const SosActiveCard({super.key, required this.event});
 

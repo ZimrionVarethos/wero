@@ -7,7 +7,6 @@ import '../core/config/app_config.dart';
 import '../models/region.dart';
 import 'location_service.dart';
 
-/// Result of a reverse-geocoded live location detection.
 final class RegionDetectionResult {
   const RegionDetectionResult({
     required this.regionId,
@@ -22,7 +21,6 @@ final class RegionDetectionResult {
   final LatLng coordinates;
 }
 
-/// Service to detect the user's current city/kabupaten via live GPS and Web API.
 class RegionDetectorService {
   RegionDetectorService({
     LocationService? locationService,
@@ -33,13 +31,11 @@ class RegionDetectorService {
   final LocationService _locationService;
   final http.Client _httpClient;
 
-  /// Fetch live GPS and match to the registered regions via web geocode API.
   Future<RegionDetectionResult> detectLiveRegion({
     required List<Region> availableRegions,
   }) async {
     final pos = await _locationService.determinePosition();
 
-    // 1. Call Web Geocode endpoint
     try {
       final uri = Uri.parse(
         '${AppConfig.webBackendUrl}/api/geocode?lat=${pos.latitude}&lng=${pos.longitude}',
@@ -56,7 +52,6 @@ class RegionDetectorService {
           final fullAddress =
               data['fullAddress'] as String? ?? 'Koordinat terdeteksi';
 
-          // Match with local available regions list
           Region? matched;
           if (returnedRegionId != null) {
             matched = availableRegions
@@ -87,11 +82,8 @@ class RegionDetectorService {
           }
         }
       }
-    } catch (_) {
-      // Fall through to fallback
-    }
+    } catch (_) {}
 
-    // 2. Local Fallback based on approximate coordinates if web backend unreachable
     final fallbackRegion = _matchByCoordinates(pos, availableRegions);
     return RegionDetectionResult(
       regionId: fallbackRegion.id,
@@ -135,7 +127,6 @@ class RegionDetectorService {
       );
     }
 
-    // Find closest Indonesian city anchor
     double minDistance = double.infinity;
     String closestCity = '';
 

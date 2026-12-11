@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal bottom sheet displaying detailed information for an evacuation point.
 class FacilityDetailSheet extends StatelessWidget {
   const FacilityDetailSheet({
     super.key,

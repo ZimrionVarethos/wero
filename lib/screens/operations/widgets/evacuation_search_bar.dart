@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Top search bar widget for filtering evacuation shelters and assembly points.
 class EvacuationSearchBar extends StatelessWidget {
   const EvacuationSearchBar({
     super.key,

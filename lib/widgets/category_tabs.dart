@@ -5,11 +5,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Horizontally scrollable category tab row for the Activity screen.
-///
-/// Renders [Popular], [Moderate], [Intensive] tabs with an underline
-/// indicator on the selected tab. [selectedCategory] drives the selected
-/// state; [onCategorySelected] updates it in the parent.
 class CategoryTabs extends StatelessWidget {
   const CategoryTabs({
     super.key,

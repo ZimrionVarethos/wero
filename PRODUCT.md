@@ -1,5 +1,7 @@
 # Wero — Peringatan Cepat dan Respons Darurat
 
+Status implementasi dan batas fitur terbaru ada di [README](README.md) serta [handoff frontend](docs/FRONTEND_HANDOFF.md). Dokumen ini tetap memuat rancangan produk dan kebutuhan lanjutan yang belum seluruhnya diterapkan.
+
 **Draf diskusi tim.** Usulan versi pertama ini diambil dari `pengembangan-ide.md`. Pilihan yang perlu disepakati ditandai **Untuk diskusi**. Rancangan teknis ada di [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Masalah dan pengguna

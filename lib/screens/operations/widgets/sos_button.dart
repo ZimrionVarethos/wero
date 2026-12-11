@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../widgets/sos_manage_sheet.dart';
 import 'sos_dialog.dart';
 
-/// Shared entry point and latest resident status on Beranda and Peta.
 class SosButton extends ConsumerWidget {
   const SosButton({super.key});
 
@@ -19,10 +18,7 @@ class SosButton extends ConsumerWidget {
     if (sent == true && context.mounted) await _showStatus(context, ref);
   }
 
-  static Future<void> _showStatus(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  static Future<void> _showStatus(BuildContext context, WidgetRef ref) async {
     final startNew = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => Consumer(

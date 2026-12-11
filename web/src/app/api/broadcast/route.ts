@@ -1,3 +1,4 @@
+import { boundedJson } from '@/lib/http';
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { sendFcmBroadcast } from '@/lib/fcm';
@@ -7,7 +8,7 @@ import { errorResponse, HttpError, isUuid, regionScope, requireAdmin } from '@/l
 const SEVERITIES = new Set(['AWAS', 'SIAGA', 'WASPADA', 'INFO']);
 const HAZARDS = new Set(['EARTHQUAKE', 'TSUNAMI', 'FLOOD', 'LANDSLIDE', 'VOLCANO', 'EXTREME_WEATHER', 'FIRE', 'OTHER']);
 
-// History of manual broadcasts. Government admins only see broadcasts for their region.
+
 export async function GET() {
   try {
     const session = await requireAdmin();
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
   try {
     const session = await requireAdmin();
     const scope = regionScope(session);
-    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    const body = (await boundedJson(req)) as Record<string, unknown>;
 
     const severity = String(body.severity ?? '');
     const hazard = String(body.disaster_type ?? '');
@@ -51,7 +52,7 @@ export async function POST(req: NextRequest) {
     if (headline.length < 5 || headline.length > 120) throw new HttpError(400, 'Judul wajib 5 sampai 120 karakter.');
     if (message.length > 500) throw new HttpError(400, 'Isi pesan maksimal 500 karakter.');
 
-    // Government admins can only broadcast to their own region, whatever the client sends.
+
     let targetType: 'ALL' | 'SPECIFIC';
     let targetIds: string[];
     if (scope) {
@@ -112,7 +113,7 @@ export async function POST(req: NextRequest) {
       targetRegions: regions.map((r) => r.name),
       eventId,
     }).catch((err: unknown) => {
-      console.error('[FCM] Error dispatching push:', err);
+      console.error('[FCM] Error dispatching push:', { type: err instanceof Error ? err.name : "UnknownError" });
       return { success: false };
     });
     const delivered = Boolean((fcm as { success?: boolean }).success);
@@ -149,7 +150,9 @@ export async function DELETE(req: NextRequest) {
         `delete from public.disaster_events
          where id = $1::uuid
            and (source_event_id like 'MANUAL-%' or source_event_id like 'BMKG-%')
-           and ($2::uuid is null or region_id = $2::uuid or source_payload->'target_region_ids' ? $2::text or source_payload->>'target_type' = 'ALL')
+           and ($2::uuid is null or (source_event_id like 'MANUAL-%'
+             and region_id = $2::uuid and source_payload->>'target_type' = 'SPECIFIC'
+             and source_payload->'target_region_ids' = jsonb_build_array($2::text)))
          returning id, headline`,
         [id, scope],
       );
@@ -170,7 +173,9 @@ export async function DELETE(req: NextRequest) {
       const res = await pool.query<{ id: string }>(
         `delete from public.disaster_events
          where (source_event_id like 'MANUAL-%' or source_event_id like 'BMKG-%')
-           and ($1::uuid is null or region_id = $1::uuid or source_payload->'target_region_ids' ? $1::text or source_payload->>'target_type' = 'ALL')
+           and ($1::uuid is null or (source_event_id like 'MANUAL-%'
+             and region_id = $1::uuid and source_payload->>'target_type' = 'SPECIFIC'
+             and source_payload->'target_region_ids' = jsonb_build_array($1::text)))
          returning id`,
         [scope],
       );
@@ -191,4 +196,3 @@ export async function DELETE(req: NextRequest) {
     return errorResponse(error, 'Gagal menghapus log siaran');
   }
 }
-

@@ -11,7 +11,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'checkin_status_selector.dart';
 
-/// Modal bottom sheet allowing users to perform a 1-tap safety check-in.
 class CheckinActionSheet extends ConsumerStatefulWidget {
   const CheckinActionSheet({super.key});
 

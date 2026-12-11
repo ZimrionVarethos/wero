@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:wero/models/user_profile.dart';
 
-/// Disaster event alert model corresponding to public.disaster_events.
 final class DisasterEvent {
   const DisasterEvent({
     required this.id,
@@ -25,14 +24,14 @@ final class DisasterEvent {
   final String source;
   final String sourceEventId;
   final String disasterType;
-  final String severity; // 'AWAS' | 'SIAGA' | 'WASPADA' | 'INFO' | 'UNKNOWN'
+  final String severity;
   final double? magnitude;
   final double? depthKm;
   final String headline;
   final DateTime? occurredAt;
   final String? sourceUrl;
   final String? regionId;
-  final String targetType; // 'ALL' or 'SPECIFIC'
+  final String targetType;
   final List<String> targetRegionIds;
   final List<String> targetRegions;
 
@@ -42,61 +41,37 @@ final class DisasterEvent {
   bool get isInfo => severity == 'INFO';
 
   bool isTargetedFor(UserProfile? profile) {
-    // 1. National broadcasts target every citizen.
     if (targetType == 'ALL') {
       return true;
     }
 
-    // 2. If marked SPECIFIC but no regions configured, fallback to true.
+    if (targetType != 'SPECIFIC') return false;
     final hasTargets =
         targetRegionIds.isNotEmpty ||
         targetRegions.isNotEmpty ||
         (regionId != null && regionId!.isNotEmpty);
     if (!hasTargets) {
-      return true;
+      return false;
     }
 
-    // 3. For specific regional broadcasts, if user has no profile or no region,
-    // do not trigger siren/vibration for another region.
     if (profile == null) {
       return false;
     }
 
-    // 4. Match by region ID
     if (profile.regionId != null && profile.regionId!.isNotEmpty) {
-      if (regionId != null && profile.regionId == regionId) {
-        return true;
-      }
-      if (targetRegionIds.contains(profile.regionId)) {
-        return true;
+      if (targetRegionIds.isNotEmpty || regionId != null) {
+        return profile.regionId == regionId ||
+            targetRegionIds.contains(profile.regionId);
       }
     }
+    if (targetRegionIds.isNotEmpty || regionId != null) return false;
 
-    // 5. Match by region name (with city/regency normalization)
     if (profile.regionName != null && profile.regionName!.trim().isNotEmpty) {
       final userReg = profile.regionName!.trim().toLowerCase();
-      final userRegClean = userReg
-          .replaceAll('kota', '')
-          .replaceAll('kabupaten', '')
-          .replaceAll('kab.', '')
-          .trim();
 
       for (final tr in targetRegions) {
         final t = tr.trim().toLowerCase();
-        final tClean = t
-            .replaceAll('kota', '')
-            .replaceAll('kabupaten', '')
-            .replaceAll('kab.', '')
-            .trim();
-
-        if (t == userReg ||
-            userReg.contains(t) ||
-            t.contains(userReg) ||
-            (userRegClean.isNotEmpty &&
-                tClean.isNotEmpty &&
-                (userRegClean == tClean ||
-                    userReg.contains(tClean) ||
-                    t.contains(userRegClean)))) {
+        if (t.isNotEmpty && t == userReg) {
           return true;
         }
       }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_spacing.dart';
 
-/// Form inputs for adding or editing an evacuation facility.
 class AdminFacilityFormFields extends StatelessWidget {
   const AdminFacilityFormFields({
     super.key,

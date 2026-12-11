@@ -6,7 +6,6 @@ import '../../../theme/app_text_styles.dart';
 
 import 'region_picker_dialog.dart';
 
-/// Modal dialogs for editing profile fields (Region, Display Name).
 abstract final class ProfileEditDialogs {
   static Future<String?> pickRegion(
     BuildContext context, {

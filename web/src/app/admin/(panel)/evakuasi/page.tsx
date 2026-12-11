@@ -12,7 +12,7 @@ import type { EvacKind, EvacPoint } from '@/lib/admin/types';
 
 const FORM_KINDS: EvacKind[] = ['ASSEMBLY', 'SHELTER', 'HEALTH', 'WATER', 'OTHER'];
 
-// Assembly points use the AMAN green, consistent with the mobile map. Other kinds use navy.
+
 const KIND_COLOR: Record<EvacKind, string> = {
   ASSEMBLY: '#2E7D32',
   SHELTER: '#12263F',

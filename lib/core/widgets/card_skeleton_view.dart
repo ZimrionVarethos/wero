@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 
-/// Card Skeleton shimmer loader for list items.
-/// Provides a calm loading state that mirrors real card dimensions.
 class CardSkeletonView extends StatelessWidget {
   const CardSkeletonView({
     super.key,

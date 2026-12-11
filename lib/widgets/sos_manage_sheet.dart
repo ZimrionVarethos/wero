@@ -7,7 +7,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Modal bottom sheet for managing an active emergency SOS.
 class SosManageSheet extends ConsumerStatefulWidget {
   const SosManageSheet({super.key, required this.event});
 

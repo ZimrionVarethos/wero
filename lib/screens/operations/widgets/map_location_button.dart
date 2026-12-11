@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Floating interactive button that queries device GPS to synchronize current location.
 class MapLocationButton extends StatefulWidget {
   const MapLocationButton({super.key, required this.onLocationSynced});
 
@@ -94,7 +93,6 @@ class _MapLocationButtonState extends State<MapLocationButton>
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Circular GPS Icon with gradient & pulse
               Container(
                 width: 32,
                 height: 32,
@@ -127,7 +125,7 @@ class _MapLocationButtonState extends State<MapLocationButton>
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              // Label & Status text
+
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,

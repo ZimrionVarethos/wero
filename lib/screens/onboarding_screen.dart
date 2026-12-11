@@ -7,7 +7,6 @@ import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/atlas_primary_button.dart';
 
-/// Welcome screen shown before sign-in.
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 

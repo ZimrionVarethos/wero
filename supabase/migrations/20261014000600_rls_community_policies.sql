@@ -1,5 +1,4 @@
--- RLS and least-privilege grants.
--- This migration deliberately keeps privileged SOS writes out of the mobile client.
+
 
 alter table public.regions enable row level security;
 alter table public.profiles enable row level security;
@@ -23,7 +22,6 @@ alter table public.sos_recipients enable row level security;
 alter table public.responder_claims enable row level security;
 alter table public.audit_logs enable row level security;
 
--- Regions are readable by authenticated users; changing them is restricted to super admins.
 create policy regions_read_active on public.regions
 for select to authenticated using (is_active = true or (select public.has_role('SUPER_ADMIN')));
 create policy regions_super_admin_write on public.regions
@@ -31,7 +29,6 @@ for all to authenticated
 using ((select public.has_role('SUPER_ADMIN')))
 with check ((select public.has_role('SUPER_ADMIN')));
 
--- A minimum profile is visible to signed-in community users; no phone/email is stored here.
 create policy profiles_read_authenticated on public.profiles
 for select to authenticated using (true);
 create policy profiles_update_self on public.profiles
@@ -81,8 +78,6 @@ for all to authenticated
 using ((select public.has_role('SUPER_ADMIN')))
 with check ((select public.has_role('SUPER_ADMIN')));
 
--- A national post is visible to authenticated users. A local post is visible to profiles
--- whose region matches the post's region. Authors and moderators can inspect their own/reviewed items.
 create policy community_posts_read_visible on public.community_posts
 for select to authenticated
 using (

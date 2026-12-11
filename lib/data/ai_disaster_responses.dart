@@ -2,7 +2,6 @@ import '../data/emergency_guides_data.dart';
 import '../models/chat_message.dart';
 import '../models/emergency_guide.dart';
 
-/// Predefined responses and action templates for the disaster assistant.
 class AiDisasterResponses {
   const AiDisasterResponses._();
 

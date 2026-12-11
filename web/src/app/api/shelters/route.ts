@@ -1,3 +1,4 @@
+import { boundedJson } from '@/lib/http';
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { writeAudit } from '@/lib/admin/audit';
@@ -44,15 +45,16 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const client = await pool.connect();
+  let client;
   try {
     const session = await requireAdmin();
     const scope = regionScope(session);
-    const input = parseEvacInput(await req.json().catch(() => ({})), true);
+    const input = parseEvacInput(await boundedJson(req), true);
 
-    // Government admins always create inside their own region. Super admins may pick one.
+
     const regionId = scope ?? (isUuid(input.regionId) ? input.regionId : null);
 
+    client = await pool.connect();
     await client.query('BEGIN');
     const { rows } = await client.query(
       `insert into public.evacuation_points
@@ -74,9 +76,9 @@ export async function POST(req: NextRequest) {
     await client.query('COMMIT');
     return NextResponse.json({ success: true, data: rows[0] });
   } catch (error) {
-    await client.query('ROLLBACK').catch(() => undefined);
+    if (client) await client.query('ROLLBACK').catch(() => undefined);
     return errorResponse(error, 'Gagal menyimpan titik evakuasi');
   } finally {
-    client.release();
+    client?.release();
   }
 }

@@ -6,10 +6,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'post_thumbnail.dart';
 
-/// Community post card matching the Home ActivityCard visual style.
-///
-/// Features photo thumbnail, bold post title, thin separator line,
-/// and metadata row (category, relative time, and region location).
 class PostCard extends StatelessWidget {
   const PostCard({super.key, required this.post, required this.onTap});
 
@@ -89,7 +85,6 @@ class PostCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 1. Judul dengan tulisan bold
           Text(
             _displayTitle,
             style: AppTextStyles.label.copyWith(
@@ -102,14 +97,14 @@ class PostCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: AppSpacing.sm),
-          // 2. Pemisah garis tipis antara judul dan metadata
+
           const Divider(
             height: 1,
             thickness: 0.8,
             color: AppColors.borderNeutral,
           ),
           const SizedBox(height: AppSpacing.sm),
-          // 3. Metadata: Kategori, Waktu, Lokasi
+
           _buildMetadataRow(),
         ],
       ),
@@ -119,7 +114,6 @@ class PostCard extends StatelessWidget {
   Widget _buildMetadataRow() {
     return Row(
       children: [
-        // Kiri: kategori + waktu, mengambil semua sisa ruang
         Expanded(
           child: Row(
             children: [
@@ -159,7 +153,7 @@ class PostCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.xs),
-        // Kanan: lokasi / badge tersimpan, lebar dibatasi
+
         if (post.isCached)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

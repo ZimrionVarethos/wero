@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Representation of an evacuation filter option item.
 class EvacuationFilterOption {
   const EvacuationFilterOption({
     required this.kind,
@@ -19,7 +18,6 @@ class EvacuationFilterOption {
   final IconData icon;
 }
 
-/// A selectable tile widget representing an evacuation filter option.
 class EvacuationFilterTile extends StatelessWidget {
   const EvacuationFilterTile({
     super.key,

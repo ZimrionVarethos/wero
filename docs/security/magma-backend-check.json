@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-11T11:17:02.063Z",
+  "checks": [
+    {
+      "endpoint": "volcanoes",
+      "status": 200,
+      "count": 69,
+      "cached": true,
+      "stale": false
+    },
+    {
+      "endpoint": "volcanoes",
+      "status": 200,
+      "count": 69,
+      "cached": true,
+      "stale": false
+    },
+    {
+      "endpoint": "reports",
+      "status": 503,
+      "count": 0,
+      "error": "Data MAGMA belum dapat diperbarui."
+    }
+  ],
+  "upstreamDataRequests": 1,
+  "cachedTokenPresent": true,
+  "manualLoginRequests": 0,
+  "credentialsPrinted": false,
+  "recovery": {
+    "checkedAt": "2026-12-11T11:20:33.309Z",
+    "endpoint": "reports/MER",
+    "status": 200,
+    "reports": 15,
+    "cached": false,
+    "stale": false
+  },
+  "finalResult": "volcanoes-and-reports-200"
+}

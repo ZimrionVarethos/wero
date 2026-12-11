@@ -8,31 +8,26 @@ import '../../services/community_service.dart';
 import 'auth_providers.dart';
 import 'supabase_providers.dart';
 
-/// Provider for local community cache service.
 final communityCacheServiceProvider = Provider<CommunityCacheService>((ref) {
-  return const CommunityCacheService();
+  return CommunityCacheService(userId: ref.watch(currentUserProvider)?.id);
 });
 
-/// Provider for community service.
 final communityServiceProvider = Provider<CommunityService>((ref) {
   final client = ref.watch(supabaseClientProvider);
   final cache = ref.watch(communityCacheServiceProvider);
   return CommunityService(client, cache);
 });
 
-/// FutureProvider for community categories.
 final communityCategoriesProvider = FutureProvider<List<CommunityCategory>>((
   ref,
 ) async {
   return ref.watch(communityServiceProvider).fetchCategories();
 });
 
-/// FutureProvider for hazard tags.
 final hazardTagsProvider = FutureProvider<List<HazardTag>>((ref) async {
   return ref.watch(communityServiceProvider).fetchHazardTags();
 });
 
-/// State for the Community Feed.
 class CommunityFeedState {
   const CommunityFeedState({
     this.posts = const [],
@@ -84,7 +79,6 @@ class CommunityFeedState {
   }
 }
 
-/// Notifier managing community feed loading, filtering, search, and pagination.
 class CommunityFeedNotifier extends Notifier<CommunityFeedState> {
   @override
   CommunityFeedState build() {
@@ -93,26 +87,22 @@ class CommunityFeedNotifier extends Notifier<CommunityFeedState> {
 
   CommunityService get _service => ref.read(communityServiceProvider);
 
-  /// Load initial posts.
   Future<void> loadInitial() async {
     state = state.copyWith(isLoading: true, errorMessage: null);
     await _fetchPosts(isRefresh: false);
   }
 
-  /// Pull-to-refresh feed.
   Future<void> refresh() async {
     state = state.copyWith(isRefreshing: true, errorMessage: null);
     await _fetchPosts(isRefresh: true);
   }
 
-  /// Toggle scope between LOCAL and NATIONAL.
   void setScope(String scope) {
     if (state.scope == scope) return;
     state = state.copyWith(scope: scope);
     loadInitial();
   }
 
-  /// Filter by category (null to reset).
   void setCategory(String? categoryId) {
     if (state.selectedCategoryId == categoryId) {
       state = state.copyWith(clearCategory: true);
@@ -122,13 +112,11 @@ class CommunityFeedNotifier extends Notifier<CommunityFeedState> {
     loadInitial();
   }
 
-  /// Search posts by title/body.
   void setSearchQuery(String query) {
     state = state.copyWith(searchQuery: query);
     loadInitial();
   }
 
-  /// Remove deleted post from state.
   void removePost(String postId) {
     state = state.copyWith(
       posts: state.posts.where((p) => p.id != postId).toList(),
@@ -166,7 +154,6 @@ class CommunityFeedNotifier extends Notifier<CommunityFeedState> {
     }
   }
 
-  /// Load next page of posts.
   Future<void> loadMore() async {
     if (state.isLoading || !state.hasMore) return;
     final profile = ref.read(userProfileProvider).asData?.value;
@@ -186,19 +173,15 @@ class CommunityFeedNotifier extends Notifier<CommunityFeedState> {
         posts: [...state.posts, ...more],
         hasMore: more.length >= 20,
       );
-    } catch (_) {
-      // Pagination fail can fail silently
-    }
+    } catch (_) {}
   }
 }
 
-/// Provider exposing the community feed notifier and state.
 final communityFeedProvider =
     NotifierProvider<CommunityFeedNotifier, CommunityFeedState>(
       CommunityFeedNotifier.new,
     );
 
-/// FutureProvider fetching the latest 3 local community posts for the user's selected region.
 final recentLocalPostsProvider =
     FutureProvider.autoDispose<List<CommunityPost>>((ref) async {
       final service = ref.watch(communityServiceProvider);

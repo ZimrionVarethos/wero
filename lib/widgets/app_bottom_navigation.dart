@@ -19,7 +19,6 @@ enum AtlasTab {
   final IconData icon;
 }
 
-/// Shared Atlas destination dock.
 class AppBottomNavigation extends StatelessWidget {
   const AppBottomNavigation({super.key, this.currentTab});
 
@@ -77,7 +76,8 @@ class _AtlasDestination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final resizeDuration = reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 280);
@@ -178,9 +178,7 @@ class _AtlasDestination extends StatelessWidget {
                               tab.label,
                               maxLines: 1,
                               softWrap: false,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelSmall
+                              style: Theme.of(context).textTheme.labelSmall
                                   ?.copyWith(
                                     color: AppColors.surfaceWhite,
                                     fontWeight: FontWeight.w800,

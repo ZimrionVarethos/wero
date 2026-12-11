@@ -27,7 +27,6 @@ import '../screens/profile/profile_screen.dart';
 import '../screens/statistics_screen.dart';
 import '../screens/system/app_state_screen.dart';
 
-/// Central route paths used throughout the application.
 abstract final class AppRoutes {
   static const String onboarding = '/';
   static const String onboardingRegion = '/onboarding/region';
@@ -49,7 +48,6 @@ abstract final class AppRoutes {
   static const String connectionLost = '/connection-lost';
 }
 
-/// Notifier listening to auth changes to refresh GoRouter dynamically.
 class RouterNotifier extends ChangeNotifier {
   final Ref _ref;
 
@@ -62,7 +60,6 @@ final routerNotifierProvider = Provider<RouterNotifier>((ref) {
   return RouterNotifier(ref);
 });
 
-/// Provider exposing the configured [GoRouter] instance.
 final routerProvider = Provider<GoRouter>((ref) {
   final notifier = ref.watch(routerNotifierProvider);
 
@@ -83,7 +80,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final publicInformation =
           state.matchedLocation == '/magma' ||
           state.matchedLocation.startsWith('/magma/');
-      // Official information is readable without signing in; private actions still require a session.
+
       if (!isAuth &&
           !isLoginRoute &&
           !isOnboardingRoute &&

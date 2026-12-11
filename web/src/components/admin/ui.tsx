@@ -28,9 +28,6 @@ import {
 import { SOS_STATUS_LABEL } from '@/lib/admin/format';
 import type { Severity, SosStatus } from '@/lib/admin/types';
 
-/* ---------- Status ---------- */
-
-// Semantic status colors from the design skill. WASPADA uses dark text for contrast on yellow.
 export const SEVERITY_STYLE: Record<Severity, { className: string; Icon: LucideIcon }> = {
   AWAS: { className: 'bg-awas text-white', Icon: OctagonAlert },
   SIAGA: { className: 'bg-siaga text-white', Icon: TriangleAlert },
@@ -67,8 +64,6 @@ export function SosStatusPill({ status }: { status: SosStatus }) {
   );
 }
 
-/* ---------- Layout ---------- */
-
 export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -97,13 +92,11 @@ export function CardHeader({ title, actions, description }: { title: string; act
   );
 }
 
-/* ---------- Controls ---------- */
-
 type Variant = 'primary' | 'accent' | 'secondary' | 'danger' | 'ghost';
 
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-navy text-white hover:bg-[#1c3556]',
-  // Orange is the action accent. Use it for at most one primary action per screen.
+
   accent: 'bg-accent text-white hover:bg-[#cf4f0a]',
   secondary: 'bg-white text-navy border border-border-neutral hover:border-navy',
   danger: 'bg-white text-awas border border-awas/50 hover:bg-awas/5',
@@ -184,7 +177,6 @@ export function SelectField({ label, hint, error, children, ...rest }: SelectHTM
   );
 }
 
-/** Compact segmented filter, rendered as a radio group for screen readers. */
 export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; count?: number }[]; onChange: (v: T) => void }) {
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg border border-border-neutral bg-white p-1">
@@ -211,8 +203,6 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
     </div>
   );
 }
-
-/* ---------- Feedback ---------- */
 
 const ALERT_STYLE = {
   error: { className: 'border-awas/30 bg-awas/5 text-awas', Icon: CircleAlert, role: 'alert' },
@@ -257,12 +247,6 @@ export function SkeletonRows({ rows = 4 }: { rows?: number }) {
   );
 }
 
-/* ---------- Confirmation ---------- */
-
-/**
- * Modal confirmation for sensitive actions. When `requireReason` is set the confirm button
- * stays disabled until a reason is typed, and the reason is passed to onConfirm.
- */
 export function ConfirmDialog({
   open,
   title,

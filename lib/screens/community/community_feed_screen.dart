@@ -16,7 +16,6 @@ import 'widgets/community_filter_sheet.dart';
 import 'widgets/empty_region_prompt.dart';
 import 'widgets/post_card.dart';
 
-/// Community Feed screen supporting Local & National feeds, search, and filtering via popup.
 class CommunityFeedScreen extends ConsumerStatefulWidget {
   const CommunityFeedScreen({super.key});
 
@@ -80,7 +79,9 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
         icon: const Icon(Icons.edit_outlined, color: Colors.white, size: 20),
         label: const Text('Tulis Post', style: TextStyle(color: Colors.white)),
       ),
-      bottomNavigationBar: const AppBottomNavigation(currentTab: AtlasTab.community),
+      bottomNavigationBar: const AppBottomNavigation(
+        currentTab: AtlasTab.community,
+      ),
     );
   }
 
@@ -246,7 +247,8 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
               child: AppFeedbackCard(
                 kind: AppFeedbackKind.empty,
                 title: 'Belum ada kabar warga',
-                message: 'Jadilah yang pertama berbagi situasi di lingkunganmu.',
+                message:
+                    'Jadilah yang pertama berbagi situasi di lingkunganmu.',
                 compact: true,
               ),
             ),

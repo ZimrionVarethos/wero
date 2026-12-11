@@ -2,8 +2,6 @@ alter table public.sos_events add column if not exists client_request_id uuid;
 create unique index if not exists sos_request_dedup on public.sos_events(victim_id, client_request_id);
 alter table public.responder_claims drop constraint if exists responder_claims_status_check;
 alter table public.responder_claims add constraint responder_claims_status_check check(status in ('OFFERED','ACCEPTED','EN_ROUTE','ARRIVED','RELEASED','DECLINED'));
--- Existing public cases may already have multiple responders. One primary assignee is
--- enforced for all new coordinator offers under the case row lock in the backend.
 
 create or replace function private.has_active_sos_claim(p_sos_id uuid)
 returns boolean language sql stable security definer set search_path='' as $$
@@ -54,12 +52,10 @@ create policy sos_events_read_authorized on public.sos_events for select to auth
       or (r.boundary is null and victim.region_id=coordinator.region_id)))
 );
 
--- Keep older installed clients on the same validation and serialization path.
 create or replace function public.trigger_sos_event(p_mode text,p_latitude double precision,p_longitude double precision,p_accuracy_m real default 10,p_note text default null)
 returns jsonb language sql security definer set search_path='' as $$
   select public.submit_sos(gen_random_uuid(),p_mode,p_latitude,p_longitude,p_accuracy_m,p_note);
 $$;
 
--- Keep unvalidated map metadata out of the upload path.
 update storage.buckets set file_size_limit=5242880, allowed_mime_types=array['image/jpeg','image/png','image/webp']
   where id='community-images';

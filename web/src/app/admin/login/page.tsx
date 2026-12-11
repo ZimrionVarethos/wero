@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Only shown after the session check, so the server render never depends on it.
+
   const [expired] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('sesi') === 'berakhir');
 
   useEffect(() => {
@@ -44,9 +44,9 @@ export default function AdminLoginPage() {
 
   return (
     <div className="grid min-h-screen bg-cream lg:grid-cols-[minmax(0,5.5fr)_minmax(0,5fr)]">
-      {/* Kolom Kiri: Gambar Ornamen & Brand Panel */}
+      {                                              }
       <section className="relative hidden flex-col justify-between overflow-hidden bg-[#faf8f5] p-10 xl:p-14 lg:flex border-r border-[#12263F]/10">
-        {/* Gambar Ornamen Penuh Mengisi Kolom Kiri */}
+        {                                             }
         <div className="absolute inset-0 z-0">
           <Image
             src="/ornamen.png"
@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
           />
         </div>
 
-        {/* Brand Header */}
+        {                  }
         <div className="relative z-10 flex items-center gap-3">
           <span className="grid size-11 place-items-center rounded-xl bg-white/90 p-2 shadow-sm border border-[#12263F]/10 backdrop-blur">
             <Image src="/logo.png" alt="Wero" width={32} height={32} className="h-auto w-full" />
@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        {/* Kartu Informasi di Atas Ornamen */}
+        {                                     }
         <div className="relative z-10 max-w-md rounded-2xl border border-white/80 bg-white/85 p-6 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
           <span className="inline-block rounded-full bg-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
             Dasbor Petugas
@@ -89,19 +89,19 @@ export default function AdminLoginPage() {
           </ul>
         </div>
 
-        {/* Footer Note */}
+        {                 }
         <p className="relative z-10 text-xs font-semibold text-[#12263F]/60">
           Hanya untuk petugas dan relawan berwenang.
         </p>
       </section>
 
-      {/* Kolom Kanan: Form */}
+      {                       }
       <section className="flex flex-col justify-between px-6 py-8 sm:px-12 bg-cream min-h-screen">
         <Link href="/" className="inline-flex min-h-12 w-fit items-center gap-2 text-sm font-semibold text-muted hover:text-navy transition-colors">
           <ArrowLeft className="size-4" aria-hidden /> Kembali ke beranda
         </Link>
 
-        {/* Mobile-only Ornamen Banner */}
+        {                                }
         <div className="relative mt-4 overflow-hidden rounded-2xl border border-border-neutral lg:hidden h-24 w-full">
           <Image
             src="/ornamen.png"

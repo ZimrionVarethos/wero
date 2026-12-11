@@ -4,10 +4,6 @@ import '../models/statistic.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// A single row tile in the statistics summary section.
-///
-/// Shows a colored icon on a soft background, a label, and a value string.
-/// All display values come from the [StatisticItem] model.
 class StatisticSummaryTile extends StatelessWidget {
   const StatisticSummaryTile({super.key, required this.item});
 
@@ -22,7 +18,6 @@ class StatisticSummaryTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Row(
         children: [
-          // Icon tile
           Container(
             width: _tileSize,
             height: _tileSize,
@@ -33,7 +28,7 @@ class StatisticSummaryTile extends StatelessWidget {
             child: Icon(item.iconData, color: item.iconColor, size: _iconSize),
           ),
           const SizedBox(width: AppSpacing.base),
-          // Labels
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

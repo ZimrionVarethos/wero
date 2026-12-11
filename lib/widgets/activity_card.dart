@@ -5,11 +5,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Card widget displaying a single activity with image, name, and calorie info.
-///
-/// Uses [Image.network] with a fixed aspect ratio, BoxFit.cover, and
-/// rounded corners matching the design token [AppRadius.card].
-/// Loading and error fallbacks are included.
 class ActivityCard extends StatelessWidget {
   const ActivityCard({super.key, required this.activity});
 

@@ -1,3 +1,4 @@
+import { boundedJson } from '@/lib/http';
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { writeAudit } from '@/lib/admin/audit';
@@ -34,7 +35,7 @@ async function loadDetail(scope: string | null, id: string) {
   return { ...rows[0], responders: responders.rows };
 }
 
-// Opening a case reveals the exact location, so the audit row is written before the data is returned.
+
 export async function GET(_req: NextRequest, { params }: Params) {
   try {
     const session = await requireAdmin();
@@ -66,7 +67,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     const { id } = await params;
     if (!isUuid(id)) throw new HttpError(400, 'ID kasus tidak valid.');
 
-    const body = (await req.json().catch(() => ({}))) as { status?: string; reason?: string };
+    const body = (await boundedJson(req)) as { status?: string; reason?: string };
     const status = body.status ?? '';
     const reason = (body.reason ?? '').trim();
     if (!ADMIN_TRANSITIONS.has(status)) throw new HttpError(400, 'Status tujuan tidak dikenali.');
@@ -75,7 +76,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     }
 
     client = await pool.connect();
-    // Scope check and update in one transaction with the audit row.
+
     await client.query('BEGIN');
     const { rows } = await client.query(
       `${SOS_SCOPE_CTE}

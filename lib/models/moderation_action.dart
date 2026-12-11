@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Domain model representing an audit log entry for a community moderation decision.
 class ModerationAction {
   const ModerationAction({
     required this.id,
@@ -18,8 +17,7 @@ class ModerationAction {
   final String id;
   final String postId;
   final String moderatorId;
-  final String
-  action; // 'APPROVE_RESTORE' | 'REMOVE_TAKEDOWN' | 'DISMISS_REPORTS'
+  final String action;
   final String reason;
   final DateTime createdAt;
   final String? postTitle;

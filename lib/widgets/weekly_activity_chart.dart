@@ -5,11 +5,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Seven-bar weekly activity chart built entirely from Flutter widgets.
-///
-/// [bars] is a list of [ChartBar] with relative values (0.0–1.0).
-/// Bars have rounded tops, consistent widths, and subtle gray guide lines.
-/// Weekday labels are aligned below each bar.
 class WeeklyActivityChart extends StatelessWidget {
   const WeeklyActivityChart({
     super.key,
@@ -23,7 +18,7 @@ class WeeklyActivityChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: chartHeight + 24, // extra space for day labels
+      height: chartHeight + 24,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: bars.map((bar) {
@@ -56,7 +51,6 @@ class _SingleBar extends StatelessWidget {
           child: Stack(
             alignment: Alignment.bottomCenter,
             children: [
-              // Subtle gray guide lines
               Positioned.fill(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -70,7 +64,7 @@ class _SingleBar extends StatelessWidget {
                   ),
                 ),
               ),
-              // Actual bar
+
               FractionallySizedBox(
                 heightFactor: bar.value.clamp(0.0, 1.0),
                 child: Container(

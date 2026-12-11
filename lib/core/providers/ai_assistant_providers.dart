@@ -4,13 +4,11 @@ import '../../models/chat_message.dart';
 import '../../services/ai_assistant_service.dart';
 import 'supabase_providers.dart';
 
-/// Provider for the AI Assistant Service.
 final aiAssistantServiceProvider = Provider<AiAssistantService>((ref) {
   final client = ref.watch(supabaseClientProvider);
   return AiAssistantService(client);
 });
 
-/// State for the disaster assistant conversation.
 class AiChatState {
   const AiChatState({
     required this.messages,
@@ -35,7 +33,6 @@ class AiChatState {
   }
 }
 
-/// Notifier managing AI chat interaction, loading state, and message stream.
 class AiChatNotifier extends Notifier<AiChatState> {
   @override
   AiChatState build() {
@@ -62,7 +59,6 @@ class AiChatNotifier extends Notifier<AiChatState> {
     );
   }
 
-  /// Sends a message and generates an assistant response.
   Future<void> sendMessage(String text) async {
     final query = text.trim();
     if (query.isEmpty || state.isGenerating) return;
@@ -108,13 +104,11 @@ class AiChatNotifier extends Notifier<AiChatState> {
     }
   }
 
-  /// Clears the conversation and resets to the welcome message.
   void clearChat() {
     state = AiChatState(messages: [_initialGreetingMessage()]);
   }
 }
 
-/// Provider exposing the AI assistant chat notifier and state.
 final aiChatProvider = NotifierProvider<AiChatNotifier, AiChatState>(
   AiChatNotifier.new,
 );

@@ -9,7 +9,6 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/app_header.dart';
 import 'widgets/bmkg_alert_detail_sheet.dart';
 
-/// Screen displaying the directory of recent earthquakes across Indonesia from BMKG.
 class BmkgQuakesScreen extends ConsumerStatefulWidget {
   const BmkgQuakesScreen({super.key});
 
@@ -19,7 +18,7 @@ class BmkgQuakesScreen extends ConsumerStatefulWidget {
 
 class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
   final _searchController = TextEditingController();
-  String _selectedFilter = 'ALL'; // 'ALL' | 'M5' | 'FELT'
+  String _selectedFilter = 'ALL';
   String _searchQuery = '';
 
   @override

@@ -4,14 +4,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/community_post.dart';
 import '../models/community_post_image.dart';
 
-/// Helper service managing community image uploads and signed URL resolution.
 class CommunityStorageService {
   const CommunityStorageService(this._client);
 
   final SupabaseClient? _client;
   static const String bucketName = 'community-images';
 
-  /// Upload an image to the private storage bucket and insert post image record.
   Future<void> uploadImage({
     required String userId,
     required String postId,
@@ -49,7 +47,6 @@ class CommunityStorageService {
     });
   }
 
-  /// Resolve signed URLs for private post images.
   Future<CommunityPost> resolveSignedImages(CommunityPost post) async {
     final client = _client;
     if (client == null || post.images.isEmpty) return post;

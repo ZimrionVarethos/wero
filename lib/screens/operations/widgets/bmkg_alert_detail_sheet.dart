@@ -8,7 +8,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'quake_safety_protocol_box.dart';
 
-/// Modal bottom sheet presenting full BMKG early warning parameters, shakemap, and action guide.
 class BmkgAlertDetailSheet extends StatelessWidget {
   const BmkgAlertDetailSheet({super.key, required this.quake});
 

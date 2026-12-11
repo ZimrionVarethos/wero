@@ -4,22 +4,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/community_post.dart';
 
-/// Local offline cache service for community posts.
-/// Enforces honest offline behavior: cached items are tagged with isCached=true.
 class CommunityCacheService {
-  const CommunityCacheService();
+  const CommunityCacheService({this.userId});
+  final String? userId;
 
   static const String _prefix = 'wero_community_cache_';
   static const String _updatedPrefix = 'wero_community_updated_';
 
   String _cacheKey(String scope, String? regionId) {
     if (scope == 'LOCAL') {
-      return '$_prefix${scope}_${regionId ?? "all"}';
+      return '$_prefix${userId ?? "guest"}_${scope}_${regionId ?? "all"}';
     }
-    return '$_prefix$scope';
+    return '$_prefix${userId ?? "guest"}_$scope';
   }
 
-  /// Save up to 50 latest posts to local storage.
   Future<void> savePosts({
     required String scope,
     String? regionId,
@@ -34,12 +32,9 @@ class CommunityCacheService {
         '$_updatedPrefix$key',
         DateTime.now().toIso8601String(),
       );
-    } catch (_) {
-      // Local storage errors should not crash the app
-    }
+    } catch (_) {}
   }
 
-  /// Retrieve cached posts for the requested scope and region.
   Future<List<CommunityPost>> getCachedPosts({
     required String scope,
     String? regionId,
@@ -62,7 +57,6 @@ class CommunityCacheService {
     }
   }
 
-  /// Timestamp of the last successful cache sync.
   Future<DateTime?> getLastUpdated({
     required String scope,
     String? regionId,

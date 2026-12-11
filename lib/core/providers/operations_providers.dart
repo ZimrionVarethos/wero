@@ -9,13 +9,11 @@ import '../../services/evacuation_cache_service.dart';
 import '../../services/operations_service.dart';
 import 'supabase_providers.dart';
 
-/// Provider exposing [OperationsService].
 final operationsServiceProvider = Provider<OperationsService>((ref) {
   final client = ref.watch(supabaseClientProvider);
   return OperationsService(client);
 });
 
-/// Async notifier managing the user's active SOS status.
 class ActiveSosNotifier extends AsyncNotifier<SosEvent?> {
   Timer? _pollTimer;
 
@@ -44,14 +42,12 @@ class ActiveSosNotifier extends AsyncNotifier<SosEvent?> {
         state = AsyncValue.data(latest);
         if (!latest.isActive) timer.cancel();
       } catch (_) {
-        // Keep the last confirmed status while the server is unreachable.
       } finally {
         polling = false;
       }
     });
   }
 
-  /// Trigger emergency SOS.
   Future<SosEvent> triggerSos({
     required String mode,
     required double latitude,
@@ -79,7 +75,6 @@ class ActiveSosNotifier extends AsyncNotifier<SosEvent?> {
     }
   }
 
-  /// Cancel active SOS.
   Future<void> cancelSos([String? reason]) async {
     final current = state.asData?.value;
     if (current == null || !current.isActive) return;
@@ -89,7 +84,6 @@ class ActiveSosNotifier extends AsyncNotifier<SosEvent?> {
     }
   }
 
-  /// Resolve active SOS.
   Future<void> resolveSos([String? note]) async {
     final current = state.asData?.value;
     if (current == null || !current.isActive) return;
@@ -106,18 +100,15 @@ class ActiveSosNotifier extends AsyncNotifier<SosEvent?> {
   }
 }
 
-/// Provider for user's active SOS status.
 final activeSosProvider = AsyncNotifierProvider<ActiveSosNotifier, SosEvent?>(
   ActiveSosNotifier.new,
 );
 
-/// Provider fetching recent official disaster warnings.
 final disasterEventsProvider = FutureProvider<List<DisasterEvent>>((ref) async {
   final service = ref.watch(operationsServiceProvider);
   return service.fetchDisasterEvents(limit: 20);
 });
 
-/// State for evacuation points filter and search.
 class EvacuationQuery {
   const EvacuationQuery({this.kind, this.searchQuery = ''});
   final String? kind;
@@ -135,12 +126,10 @@ class EvacuationQuery {
   int get hashCode => Object.hash(kind, searchQuery);
 }
 
-/// Cache service provider for offline evacuation facilities.
 final evacuationCacheServiceProvider = Provider<EvacuationCacheService>((ref) {
   return const EvacuationCacheService();
 });
 
-/// Provider fetching evacuation facilities based on kind and search query.
 final evacuationPointsProvider =
     FutureProvider.family<List<EvacuationPoint>, EvacuationQuery>((
       ref,

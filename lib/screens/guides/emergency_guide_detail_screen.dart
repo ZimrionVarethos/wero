@@ -7,7 +7,6 @@ import '../../theme/app_text_styles.dart';
 import '../../utils/phone_launcher.dart';
 import '../../widgets/app_header.dart';
 
-/// Screen displaying in-depth step-by-step survival procedures for a specific hazard.
 class EmergencyGuideDetailScreen extends StatelessWidget {
   const EmergencyGuideDetailScreen({super.key, required this.guide});
 

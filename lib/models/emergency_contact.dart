@@ -1,4 +1,3 @@
-/// Model representing a trusted emergency contact or relative.
 class EmergencyContact {
   const EmergencyContact({
     required this.id,

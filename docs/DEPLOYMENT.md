@@ -10,7 +10,7 @@ Referensi:
 - https://vercel.com/docs/environment-variables/sensitive-environment-variables
 
 ## Sebelum deployment
-1. Simpan backup database dan uji dua migrasi 20261211 di database uji. Tinjau RLS, pengiriman ulang, dan penugasan bersamaan.
+1. Simpan backup database dan uji tiga migrasi 20261211 di database uji. Tinjau RLS, pengiriman ulang, dan penugasan bersamaan.
 2. Hapus/rotasi kredensial database yang pernah ditulis dalam kode lama jika masih aktif. Menghapus Git lokal tidak mencabut kredensial.
 3. Tambahkan MAGMA_APP_ID dan MAGMA_SECRET_KEY ke environment server Vercel; alias App_ID dan Secret_Key tetap didukung.
 4. Jika memiliki token sah, impor MAGMA_ACCESS_TOKEN dan MAGMA_TOKEN_EXPIRES_AT untuk menghindari login baru. Jangan mengganti kredensial panitia atau login berulang.
@@ -23,3 +23,29 @@ Referensi:
 Buka /pantauan. Pastikan sumber, status, waktu sinkronisasi, dan laporan terlihat. Uji login petugas, wilayah akses, SOS privat, penawaran/penolakan/penerimaan/keberangkatan, dan pembukaan laporan dari inbox. Uji offline dan 429 menggunakan stub lokal, bukan membebani API MAGMA.
 
 Kode autentikasi dan token tidak boleh berada di web/public, bundle Flutter, log, atau repository. Setelah akses kompetisi berakhir, tampilkan data tersimpan sebagai arsip; jangan menganggapnya hasil sinkronisasi terkini.
+
+## Jika dashboard 500 dan MAGMA 503
+
+`NEXT_PUBLIC_SUPABASE_URL` adalah alamat HTTPS untuk Auth/REST; `DATABASE_URL` adalah koneksi PostgreSQL yang diperlukan dashboard dan cache MAGMA. Keduanya harus tersedia pada environment deployment yang sama. Jangan mengisi `DATABASE_URL` dengan alamat HTTPS Supabase.
+
+Backend lama memiliki fallback koneksi PostgreSQL di source. Fallback tersebut sudah dihapus; semua deployment sekarang harus menyediakan `DATABASE_URL` sebagai Secret. Konfigurasi backend lokal dibaca dari `web/.env.local`, sedangkan file `.env.local` di root tidak otomatis dibaca oleh Next.js di direktori web.
+
+Respons baru membedakan `DATABASE_NOT_CONFIGURED`, `DATABASE_AUTH_FAILED`, `DATABASE_CA_MISSING`, `DATABASE_TLS_FAILED`, dan `DATABASE_MIGRATION_REQUIRED`. Kategori itu aman dibagikan untuk diagnosis; jangan membagikan nilai environment.
+
+Untuk lingkungan yang belum dimigrasikan, jalankan dari `web/`:
+
+```sh
+node scripts/migrate-magma.cjs
+# Default hanya validasi dalam transaksi dan rollback.
+node scripts/migrate-magma.cjs --apply
+```
+
+Script membuat snapshot definisi fungsi/policy/constraint di `.temp/migration-backups`, membuat fixture akun/kasus hanya dalam savepoint yang selalu dibatalkan, dan memvalidasi akses cache/SOS sebelum commit. Deployment yang memakai database yang sama berbagi cache token dan budget API. Uji alur lintas akun dan penugasan bersamaan tetap diperlukan secara terpisah.
+
+## Penetapan wilayah petugas
+
+Migrasi `20261211000300_authorization_boundaries.sql` memindahkan sumber wewenang petugas dari profil yang bisa diedit ke `public.admin_jurisdictions`. Penetapan awal mengambil wilayah profil petugas yang sudah memiliki peran `GOVERNMENT_ADMIN`; tinjau bahwa penetapan tersebut benar. Perubahan selanjutnya hanya melalui SQL/server tepercaya. Akun petugas tanpa penetapan wilayah mendapat 403. Perpindahan wilayah profil warga tidak mengubah wewenang dashboard.
+
+Migrasi juga menyembunyikan tiga seed bencana lama dan menonaktifkan lima titik posko contoh yang belum diverifikasi serta masih cocok dengan nilai seed asli. Data tidak dihapus. Siapkan posko terverifikasi sebelum demo.
+
+Ganti password akun demo lama dan cabut sesinya. Build terbaru menghapus login cepat bawaan, tetapi source/build yang pernah tersalin tetap perlu diperlakukan sebagai eksposur password.

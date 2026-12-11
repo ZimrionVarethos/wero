@@ -10,7 +10,6 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/app_header.dart';
 import 'widgets/report_post_dialog.dart';
 
-/// Screen displaying the full community post with images and action buttons.
 class PostDetailScreen extends ConsumerStatefulWidget {
   const PostDetailScreen({super.key, required this.post});
 

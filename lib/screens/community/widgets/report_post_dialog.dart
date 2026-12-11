@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal dialog for reporting a community post.
 class ReportPostDialog extends ConsumerStatefulWidget {
   const ReportPostDialog({super.key, required this.postId});
 

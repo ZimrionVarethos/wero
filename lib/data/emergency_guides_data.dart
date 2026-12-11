@@ -1,7 +1,5 @@
 import '../models/emergency_guide.dart';
 
-/// Bundled offline survival and disaster guides according to official BNPB & BMKG standards.
-/// Available 100% offline without requiring internet connectivity.
 const List<EmergencyGuide> defaultEmergencyGuides = [
   EmergencyGuide(
     id: 'guide-gempa',

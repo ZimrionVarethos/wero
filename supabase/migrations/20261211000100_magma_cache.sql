@@ -1,4 +1,4 @@
--- Backend-only cache. Never expose authentication state through the Data API.
+
 create schema if not exists private;
 create table if not exists private.magma_state (
   key text primary key,

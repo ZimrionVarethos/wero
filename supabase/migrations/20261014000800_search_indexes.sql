@@ -1,5 +1,4 @@
--- Additional indexes for filters and searches.
--- Some indexes are already created next to their tables; this file is safe to extend.
+
 
 create index if not exists community_posts_published_at_idx
   on public.community_posts(published_at desc, id desc)
@@ -24,6 +23,3 @@ create index if not exists evacuation_points_name_lower_idx
 
 create index if not exists disaster_events_headline_search_gin
   on public.disaster_events using gin(to_tsvector('simple', coalesce(headline, '')));
-
--- General audit search is constrained by role. Do not build broad indexes over sensitive metadata
--- until actual query patterns and retention requirements are understood.

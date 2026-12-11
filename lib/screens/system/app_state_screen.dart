@@ -9,13 +9,8 @@ import '../../widgets/atlas_primary_button.dart';
 
 enum AppSystemState { notFound, connectionLost }
 
-/// Full-page recovery screens used when a route or network connection fails.
 class AppStateScreen extends StatelessWidget {
-  const AppStateScreen({
-    super.key,
-    required this.state,
-    this.onRetry,
-  });
+  const AppStateScreen({super.key, required this.state, this.onRetry});
 
   final AppSystemState state;
   final VoidCallback? onRetry;
@@ -36,7 +31,9 @@ class AppStateScreen extends StatelessWidget {
               AppSpacing.xl,
             ),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight - 48,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

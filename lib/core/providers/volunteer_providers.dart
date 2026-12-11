@@ -4,13 +4,11 @@ import '../../models/public_sos_event.dart';
 import '../../services/volunteer_service.dart';
 import 'supabase_providers.dart';
 
-/// Provider exposing [VolunteerService].
 final volunteerServiceProvider = Provider<VolunteerService>((ref) {
   final client = ref.watch(supabaseClientProvider);
   return VolunteerService(client: client);
 });
 
-/// Query parameter for nearby public SOS search.
 class PublicSosQuery {
   const PublicSosQuery({this.latitude, this.longitude, this.radiusM = 10000});
 
@@ -31,7 +29,6 @@ class PublicSosQuery {
   int get hashCode => Object.hash(latitude, longitude, radiusM);
 }
 
-/// Provider fetching nearby public SOS requests within radius.
 final nearbyPublicSosProvider =
     FutureProvider.family<List<PublicSosEvent>, PublicSosQuery>((
       ref,
@@ -45,24 +42,21 @@ final nearbyPublicSosProvider =
       );
     });
 
-/// Active volunteer mission state.
 class ActiveVolunteerMission {
   const ActiveVolunteerMission({required this.event, this.status = 'EN_ROUTE'});
 
   final PublicSosEvent event;
-  final String status; // 'EN_ROUTE' | 'ARRIVED'
+  final String status;
 
   ActiveVolunteerMission copyWith({String? status}) {
     return ActiveVolunteerMission(event: event, status: status ?? this.status);
   }
 }
 
-/// Notifier managing volunteer response to a public SOS beacon.
 class ActiveVolunteerNotifier extends Notifier<ActiveVolunteerMission?> {
   @override
   ActiveVolunteerMission? build() => null;
 
-  /// Start volunteering and set route to victim.
   Future<bool> startMission({
     required PublicSosEvent sos,
     required String responderId,
@@ -81,7 +75,6 @@ class ActiveVolunteerNotifier extends Notifier<ActiveVolunteerMission?> {
     return ok;
   }
 
-  /// Mark arrived at victim location.
   Future<bool> markArrived(String responderId) async {
     final current = state;
     if (current == null) return false;
@@ -97,7 +90,6 @@ class ActiveVolunteerNotifier extends Notifier<ActiveVolunteerMission?> {
     return ok;
   }
 
-  /// Cancel or finish volunteer mission.
   Future<bool> finishMission(String responderId) async {
     final current = state;
     if (current == null) return true;
@@ -112,7 +104,6 @@ class ActiveVolunteerNotifier extends Notifier<ActiveVolunteerMission?> {
   }
 }
 
-/// Provider for current volunteer mission.
 final activeVolunteerMissionProvider =
     NotifierProvider<ActiveVolunteerNotifier, ActiveVolunteerMission?>(
       ActiveVolunteerNotifier.new,

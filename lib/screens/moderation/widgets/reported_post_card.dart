@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card component presenting a reported community post with moderation buttons.
 class ReportedPostCard extends StatelessWidget {
   const ReportedPostCard({
     super.key,

@@ -4,7 +4,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card selector for choosing post scope (Local vs National) and showing region info.
 class PostScopeSelector extends StatelessWidget {
   const PostScopeSelector({
     super.key,

@@ -4,9 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_colors.dart';
 
-/// Centralized launcher utility for dialing phone numbers and opening WhatsApp.
 abstract final class PhoneLauncher {
-  /// Opens the device phone dialer with the given phone number prefilled.
   static Future<void> launchPhone(
     BuildContext context,
     String phoneNumber, {
@@ -38,7 +36,6 @@ abstract final class PhoneLauncher {
     }
   }
 
-  /// Opens WhatsApp to chat with the specified phone number.
   static Future<void> launchWhatsApp(
     BuildContext context,
     String phoneNumber, {

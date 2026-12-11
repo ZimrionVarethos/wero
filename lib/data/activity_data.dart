@@ -1,8 +1,6 @@
 import '../models/activity.dart';
 import 'image_sources.dart';
 
-/// Placeholder activity list used by ActivityScreen.
-/// Replace with an API call when a backend is available.
 const List<Activity> allActivities = [
   Activity(
     name: 'Swimming',

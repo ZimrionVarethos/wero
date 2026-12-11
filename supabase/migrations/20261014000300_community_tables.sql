@@ -1,4 +1,4 @@
--- Community posts, media metadata, reports, and moderation audit.
+
 do $$ begin
   create type public.post_scope as enum ('LOCAL', 'NATIONAL');
 exception when duplicate_object then null; end $$;
@@ -67,7 +67,7 @@ create table if not exists public.community_posts (
   body text not null check (char_length(btrim(body)) between 1 and 5000),
   category_id uuid not null references public.community_categories(id),
   scope public.post_scope not null,
-  -- For LOCAL this is the visibility region; for NATIONAL it records the author's region at publish time when known.
+
   region_id uuid references public.regions(id),
   status public.post_status not null default 'PUBLISHED',
   created_at timestamptz not null default now(),

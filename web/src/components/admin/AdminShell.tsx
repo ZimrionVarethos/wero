@@ -92,7 +92,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         setState('ready');
       })
       .catch((e: unknown) => {
-        if (cancelled || (e instanceof ApiError && e.status === 401)) return; // adminFetch already redirects
+        if (cancelled || (e instanceof ApiError && e.status === 401)) return;
         setMessage(e instanceof Error ? e.message : '');
         setState(e instanceof ApiError && e.status === 403 ? 'forbidden' : 'error');
       });
@@ -113,7 +113,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
     return !item || item.roles.some((r) => me.roles.includes(r));
   }, [me, pathname]);
 
-  // Moderator-only accounts land on the moderation queue.
   useEffect(() => {
     if (me && !allowedHere && nav[0]) router.replace(nav[0].href);
   }, [me, allowedHere, nav, router]);
@@ -219,10 +218,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
           Lewati ke isi
         </a>
 
-        {/* Desktop rail */}
+        {                  }
         <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{sidebar}</aside>
 
-        {/* Mobile and tablet drawer */}
+        {                              }
         {drawer ? (
           <div className="fixed inset-0 z-50 lg:hidden">
             <button type="button" aria-label="Tutup menu" className="absolute inset-0 bg-[#0b1a2c]/55" onClick={() => setDrawer(false)} />

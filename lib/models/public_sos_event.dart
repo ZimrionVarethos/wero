@@ -1,4 +1,3 @@
-/// Model representing a nearby public SOS event for volunteer assistance.
 final class PublicSosEvent {
   const PublicSosEvent({
     required this.id,

@@ -9,7 +9,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'admin_facility_form_fields.dart';
 
-/// Modal dialog for Admins to Create, Update, or Delete evacuation shelters and points.
 class AdminFacilityDialog extends ConsumerStatefulWidget {
   const AdminFacilityDialog({
     super.key,

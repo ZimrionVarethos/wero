@@ -7,7 +7,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal dialog displaying interactive Disaster Go-Bag (Tas Siaga Bencana) checklist.
 class GoBagDialog extends ConsumerWidget {
   const GoBagDialog({super.key});
 

@@ -24,7 +24,6 @@ import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_header.dart';
 import '../../widgets/app_feedback.dart';
 
-/// Screen listing verified evacuation shelters and health facilities with search, filters, and map toggle.
 class EvacuationScreen extends ConsumerStatefulWidget {
   const EvacuationScreen({super.key});
 

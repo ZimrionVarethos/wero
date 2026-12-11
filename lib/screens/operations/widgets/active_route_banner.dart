@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Floating banner showing active evacuation destination and estimated walking distance.
 class ActiveRouteBanner extends StatelessWidget {
   const ActiveRouteBanner({
     super.key,

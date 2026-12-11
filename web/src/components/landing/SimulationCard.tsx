@@ -50,7 +50,7 @@ export default function SimulationCard({ className = "" }: { className?: string 
     >
       <DisasterScene scenario={scenario} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
 
-      {/* Skenario Selector */}
+      {                       }
       <div
         role="radiogroup"
         aria-label="Pilih skenario bencana"
@@ -78,7 +78,7 @@ export default function SimulationCard({ className = "" }: { className?: string 
         })}
       </div>
 
-      {/* Legenda Peta 3D */}
+      {                     }
       <div className="absolute right-3 top-3 sm:right-4 sm:top-4 z-10 hidden sm:flex flex-col gap-2 rounded-xl bg-[#0b1a2c]/85 p-3 text-xs text-white/85 backdrop-blur border border-white/15 shadow-lg">
         <span className="flex items-center gap-2">
           <span className="grid size-5 place-items-center rounded-full bg-[#2E7D32]">

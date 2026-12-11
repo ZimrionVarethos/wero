@@ -11,11 +11,9 @@ import '../theme/app_text_styles.dart';
 import 'notification_log_header.dart';
 import 'notification_log_item.dart';
 
-/// Modal bottom sheet displaying recent emergency broadcasts and notification history.
 class NotificationLogSheet extends ConsumerStatefulWidget {
   const NotificationLogSheet({super.key});
 
-  /// Open the notification log bottom sheet.
   static Future<void> show(BuildContext context) {
     return showModalBottomSheet<void>(
       context: context,
@@ -62,7 +60,7 @@ class _NotificationLogSheetState extends ConsumerState<NotificationLogSheet> {
   void _dismissEvent(DisasterEvent event) {
     setState(() => _dismissedIds = {..._dismissedIds, event.id});
     _dismissService.dismiss(event.id);
-    // Also silence siren if this dismissed event was the active siren
+
     ref.read(activeBroadcastAlertProvider.notifier).dismissById(event.id);
 
     ScaffoldMessenger.of(context).hideCurrentSnackBar();

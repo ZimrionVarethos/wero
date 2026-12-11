@@ -1,4 +1,4 @@
-// Regional archive cards. The API route will be added after the committee's documented API contract is available.
+
 function currentArea() {
   return getSavedMonitoringArea() || monitoringAreas[0];
 }

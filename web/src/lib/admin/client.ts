@@ -6,15 +6,12 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * JSON fetch for the admin API. Expired sessions bounce to the login page so a
- * stale tab never shows partial data.
- */
 export async function adminFetch<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(url, {
       ...init,
+      signal: init?.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
       headers: { 'Content-Type': 'application/json', ...init?.headers },
       cache: 'no-store',
     });

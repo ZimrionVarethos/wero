@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 
 export type { MapPoint } from './MapView';
 
-// MapLibre touches window on import, so the map only renders in the browser.
 export const AdminMap = dynamic(() => import('./MapView'), {
   ssr: false,
   loading: () => (
@@ -14,5 +13,4 @@ export const AdminMap = dynamic(() => import('./MapView'), {
   ),
 });
 
-/** Default view when a region has no data yet, centred on Indonesia. */
 export const INDONESIA_CENTER: [number, number] = [117.5, -2.5];

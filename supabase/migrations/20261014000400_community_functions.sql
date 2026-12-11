@@ -1,4 +1,4 @@
--- Five distinct pending reports hide the post pending review. The threshold is configurable.
+
 create or replace function public.hide_post_at_report_threshold()
 returns trigger
 language plpgsql
@@ -33,7 +33,6 @@ create trigger community_report_threshold
 after insert on public.community_reports
 for each row execute function public.hide_post_at_report_threshold();
 
--- Keep client delete as a soft-delete RPC/server action rather than granting hard DELETE on posts.
 create or replace function public.soft_delete_own_community_post(p_post_id uuid)
 returns boolean
 language plpgsql
@@ -62,7 +61,6 @@ revoke all on function public.soft_delete_own_community_post(uuid) from public, 
 grant execute on function public.soft_delete_own_community_post(uuid) to authenticated;
 revoke all on function public.hide_post_at_report_threshold() from public, anon, authenticated;
 
--- Moderation runs as one database transaction: update post, resolve pending reports, append action.
 create or replace function public.review_community_post(
   p_post_id uuid,
   p_action text,

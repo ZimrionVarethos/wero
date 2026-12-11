@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Gemini AI sparkle avatar widget with signature AI gradient.
 class GeminiAvatar extends StatelessWidget {
   const GeminiAvatar({super.key, this.size = 34, this.iconSize = 19});
 

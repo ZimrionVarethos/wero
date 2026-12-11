@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card presenting a trusted emergency contact with call and action shortcuts.
 class ContactCard extends StatelessWidget {
   const ContactCard({
     super.key,

@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Style variants of the contour wave background for different screens.
 enum ContourVariant { home, community, assistant, profile }
 
-/// A background widget that paints flowing topographic/disaster-map wave
-/// contours inspired by the brand ornament artwork.
 class ContourWaveBackground extends StatelessWidget {
   const ContourWaveBackground({
     super.key,
@@ -56,7 +53,6 @@ class _ContourWavePainter extends CustomPainter {
   }
 
   void _paintHomeWaves(Canvas canvas, double w, double h) {
-    // 1. Top cluster: Flowing curves entering from top-right down to upper-center
     _drawContourBand(
       canvas: canvas,
       start: Offset(w * 0.40, -10),
@@ -71,7 +67,6 @@ class _ContourWavePainter extends CustomPainter {
       strokeWidth: 1.6,
     );
 
-    // 2. Upper-middle cluster: Flowing below the hero curve across the screen
     _drawContourBand(
       canvas: canvas,
       start: Offset(-15, h * 0.28),
@@ -86,7 +81,6 @@ class _ContourWavePainter extends CustomPainter {
       strokeWidth: 1.5,
     );
 
-    // 3. Lower-middle cluster: Topographic ribbon weaving behind post cards
     _drawContourBand(
       canvas: canvas,
       start: Offset(w + 20, h * 0.50),
@@ -101,7 +95,6 @@ class _ContourWavePainter extends CustomPainter {
       strokeWidth: 1.5,
     );
 
-    // 4. Bottom cluster: Sweeping wave framing above navigation bar
     _drawContourBand(
       canvas: canvas,
       start: Offset(-20, h * 0.82),
@@ -118,7 +111,6 @@ class _ContourWavePainter extends CustomPainter {
   }
 
   void _paintCommunityWaves(Canvas canvas, double w, double h) {
-    // Variasi komunitas: Garis kontur yang lebih lebar dan mengalir dari kiri atas
     _drawContourBand(
       canvas: canvas,
       start: Offset(-10, h * 0.08),
@@ -161,7 +153,6 @@ class _ContourWavePainter extends CustomPainter {
   }
 
   void _paintAssistantWaves(Canvas canvas, double w, double h) {
-    // Variasi Chat AI: Gelombang lembut di latar belakang chat
     _drawContourBand(
       canvas: canvas,
       start: Offset(w * 0.3, -10),
@@ -191,7 +182,6 @@ class _ContourWavePainter extends CustomPainter {
   }
 
   void _paintProfileWaves(Canvas canvas, double w, double h) {
-    // Variasi profil: Gelombang elegan melingkar di atas dan bawah
     _drawContourBand(
       canvas: canvas,
       start: Offset(-20, h * 0.20),
@@ -220,7 +210,6 @@ class _ContourWavePainter extends CustomPainter {
     );
   }
 
-  /// Draws a ribbon of parallel organic wavy contour lines.
   void _drawContourBand({
     required Canvas canvas,
     required Offset start,

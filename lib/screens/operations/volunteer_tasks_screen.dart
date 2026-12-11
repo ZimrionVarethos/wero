@@ -19,6 +19,7 @@ class _VolunteerTasksScreenState extends ConsumerState<VolunteerTasksScreen> {
   List<dynamic> _tasks = [];
   String? _error;
   bool _busy = false;
+  bool _loading = false;
   Timer? _timer;
   @override
   void initState() {
@@ -41,6 +42,8 @@ class _VolunteerTasksScreenState extends ConsumerState<VolunteerTasksScreen> {
         'Bearer ${ref.read(supabaseClientProvider)?.auth.currentSession?.accessToken ?? ''}',
   };
   Future<void> _load() async {
+    if (_loading || !mounted) return;
+    _loading = true;
     try {
       final response = await http
           .get(
@@ -65,6 +68,8 @@ class _VolunteerTasksScreenState extends ConsumerState<VolunteerTasksScreen> {
           () => _error = 'Pembaruan belum tersedia. Status di bawah adalah salinan terakhir; coba lagi.',
         );
       }
+    } finally {
+      _loading = false;
     }
   }
 

@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card selector for choosing the region (daerah kejadian) where an event occurred.
 class PostRegionSelector extends StatelessWidget {
   const PostRegionSelector({
     super.key,

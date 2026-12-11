@@ -7,7 +7,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-/// Full-screen high-priority alert overlay triggered when Web Admin broadcasts an emergency.
 class EmergencyAlertOverlay extends StatelessWidget {
   const EmergencyAlertOverlay({
     super.key,

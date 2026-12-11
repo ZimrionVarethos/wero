@@ -25,7 +25,7 @@ function getFirebaseAdminApp(): App | null {
       if (trimmed.startsWith('{')) {
         serviceAccount = JSON.parse(trimmed);
       } else {
-        // Attempt base64 decode
+
         try {
           const decoded = Buffer.from(trimmed, 'base64').toString('utf8');
           if (decoded.trim().startsWith('{')) {
@@ -83,10 +83,6 @@ export async function sendMagmaPush(code: string, publicationId: string, headlin
   return true;
 }
 
-/**
- * Helper to dispatch Firebase Cloud Messaging (FCM) notifications to mobile devices.
- * Supports modern FCM HTTP v1 (via FIREBASE_SERVICE_ACCOUNT) with fallback to legacy FCM_SERVER_KEY.
- */
 export async function sendFcmBroadcast({
   headline,
   severity,
@@ -122,7 +118,6 @@ export async function sendFcmBroadcast({
   const adminApp = getFirebaseAdminApp();
   const fcmKey = process.env.FCM_SERVER_KEY?.trim();
 
-  // Diagnostics check for Web Push Certificate mistakenly used as server key
   if (fcmKey && (fcmKey.startsWith('BP6') || fcmKey.length > 80 && !fcmKey.startsWith('AAAA'))) {
     console.warn(
       '[FCM WARNING] FCM_SERVER_KEY appears to be a Web Push Certificate (VAPID key), NOT a Server Key! ' +
@@ -132,7 +127,6 @@ export async function sendFcmBroadcast({
 
   let dispatchedCount = 0;
 
-  // 1. Preferred Method: Firebase Admin FCM HTTP v1
   if (adminApp) {
     for (const topic of topics) {
       try {
@@ -167,10 +161,9 @@ export async function sendFcmBroadcast({
         console.error(`[FCM v1] Failed sending to topic "${topic}":`, (e instanceof Error ? e.name : 'UnknownError'));
       }
     }
-    return { success: true, method: 'v1', dispatched: dispatchedCount, topics };
+    return { success: dispatchedCount > 0, method: 'v1', dispatched: dispatchedCount, topics };
   }
 
-  // 2. Fallback Method: Legacy FCM HTTP endpoint
   if (fcmKey && fcmKey.startsWith('AAAA')) {
     for (const topic of topics) {
       try {
@@ -193,7 +186,7 @@ export async function sendFcmBroadcast({
         };
 
         const res = await fetch('https://fcm.googleapis.com/fcm/send', {
-          method: 'POST',
+          method: 'POST', signal: AbortSignal.timeout(6000),
           headers: {
             'Content-Type': 'application/json',
             Authorization: `key=${fcmKey}`,
@@ -201,14 +194,14 @@ export async function sendFcmBroadcast({
           body: JSON.stringify(payload),
         });
 
-        const json = await res.json();
-        console.log(`[FCM Legacy] Dispatched to topic ${topic}:`, json);
+        await res.json();
+        console.log('[FCM Legacy] Dispatch completed', { status: res.status });
         if (res.ok) dispatchedCount++;
       } catch (e: unknown) {
         console.error(`[FCM Legacy] Failed sending to topic ${topic}:`, (e instanceof Error ? e.name : 'UnknownError'));
       }
     }
-    return { success: true, method: 'legacy', dispatched: dispatchedCount, topics };
+    return { success: dispatchedCount > 0, method: 'legacy', dispatched: dispatchedCount, topics };
   }
 
   console.warn(
@@ -222,4 +215,3 @@ export async function sendFcmBroadcast({
     reason: 'Neither FIREBASE_SERVICE_ACCOUNT nor valid legacy FCM_SERVER_KEY is configured',
   };
 }
-

@@ -16,7 +16,6 @@ import '../../widgets/app_feedback.dart';
 import '../../widgets/app_header.dart';
 import 'widgets/profile_edit_dialogs.dart';
 
-/// Screen for displaying and updating user profile and default kabupaten/kota.
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
@@ -247,7 +246,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
         ],
       ),
-      bottomNavigationBar: const AppBottomNavigation(currentTab: AtlasTab.profile),
+      bottomNavigationBar: const AppBottomNavigation(
+        currentTab: AtlasTab.profile,
+      ),
     );
   }
 }

@@ -1,4 +1,3 @@
-/// Model representing a disaster safety check-in record.
 class FamilyCheckin {
   const FamilyCheckin({
     required this.id,

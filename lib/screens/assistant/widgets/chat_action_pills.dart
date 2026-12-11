@@ -7,7 +7,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../../../utils/phone_launcher.dart';
 
-/// Renders suggested action buttons for assistant responses.
 class ChatActionPills extends StatelessWidget {
   const ChatActionPills({super.key, required this.actions});
 

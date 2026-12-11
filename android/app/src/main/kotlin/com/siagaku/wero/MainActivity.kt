@@ -77,7 +77,7 @@ class MainActivity : FlutterActivity() {
             val channelName = "Peringatan Darurat Wero"
             val channelDescription = "Kanal notifikasi peringatan bencana dan evakuasi darurat"
             val importance = NotificationManager.IMPORTANCE_HIGH
-            
+
             val soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             val audioAttributes = AudioAttributes.Builder()
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -91,7 +91,7 @@ class MainActivity : FlutterActivity() {
                 setSound(soundUri, audioAttributes)
             }
             val notificationManager = getSystemService(NotificationManager::class.java)
-            // Remove previous channel if exists so fresh vibration settings take effect
+
             try {
                 notificationManager?.deleteNotificationChannel("emergency_alerts")
             } catch (_: Exception) {}
@@ -99,4 +99,3 @@ class MainActivity : FlutterActivity() {
         }
     }
 }
-

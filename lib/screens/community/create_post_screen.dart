@@ -13,7 +13,6 @@ import '../../widgets/app_header.dart';
 import 'widgets/image_picker_row.dart';
 import 'widgets/post_region_selector.dart';
 
-/// Screen for creating and publishing a community post with specific incident region.
 class CreatePostScreen extends ConsumerStatefulWidget {
   const CreatePostScreen({super.key});
 

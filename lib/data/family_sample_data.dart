@@ -1,7 +1,6 @@
 import '../models/emergency_contact.dart';
 import '../models/family_checkin.dart';
 
-/// Pre-seeded offline fallback sample data for emergency contacts and check-ins.
 abstract final class FamilySampleData {
   static final defaultSampleContacts = [
     EmergencyContact(

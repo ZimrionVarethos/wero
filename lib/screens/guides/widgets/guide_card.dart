@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Card previewing an emergency survival guide.
 class GuideCard extends StatelessWidget {
   const GuideCard({super.key, required this.guide, required this.onTap});
 

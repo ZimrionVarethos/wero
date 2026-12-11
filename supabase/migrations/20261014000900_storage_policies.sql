@@ -1,8 +1,5 @@
--- Run only AFTER creating a PRIVATE Supabase Storage bucket named 'community-images'.
--- Configure allowed MIME types and max file size in the Supabase Dashboard.
--- Recommended object name: <auth.uid>/<post_id>/<random-file-name>.<ext>
--- This file changes policies only; use the Storage API/Dashboard to create and manage buckets.
--- Ensure private bucket exists before applying policies
+
+
 insert into storage.buckets (id, name, public)
 values ('community-images', 'community-images', false)
 on conflict (id) do nothing;

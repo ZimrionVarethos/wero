@@ -50,7 +50,7 @@ try {
     if (next) next.hidden = false;
   }
 } catch {
-  // Selection remains available when browser storage is unavailable.
+
 }
 save.disabled = !selectedOption();
 search?.addEventListener('input', () => {

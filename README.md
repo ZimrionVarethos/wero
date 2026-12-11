@@ -1,79 +1,133 @@
-# Wero ? informasi geologi dan koordinasi bantuan
-Wero membantu warga memilih gunung pantauan, membaca status dan rekomendasi MAGMA Indonesia/PVMBG, menyimpan laporan untuk dibaca offline, serta mengirim SOS ke posko. Dashboard web membantu petugas membaca laporan resmi dan menawarkan penugasan kepada relawan.
+﻿# Wero — pantauan geologi dan koordinasi bantuan
 
-Wero bukan kanal peringatan resmi PVMBG. Tingkat aktivitas gunung mengikuti sumber MAGMA; indikator gempa Wero dan pesan petugas bukan status resmi MAGMA.
+Wero menghubungkan laporan gunung api MAGMA Indonesia/PVMBG dengan aplikasi warga, inbox pembaruan, SOS, dan dashboard koordinasi relawan. Flutter memakai desain Atlas; Next.js menyediakan website, dashboard, serta backend.
 
-## Komponen
-- Flutter/Dart untuk warga dan relawan; versi tepat ada di pubspec.lock.
-- Next.js/React untuk web, backend MAGMA, dan dashboard.
-- PostgreSQL/PostGIS dengan Supabase Auth dan RLS.
-- MAGMA API v2 sebagai sumber status/laporan gunung. BMKG sebagai sumber tambahan gempa dan cuaca.
-- Inbox berbasis PostgreSQL sebagai jalur notifikasi standar. FCM opsional.
-- OpenStreetMap sebagai peta standar. Mapbox dan Gemini opsional dan dinonaktifkan secara standar.
+Wero bukan kanal peringatan resmi PVMBG. Level aktivitas gunung mengikuti MAGMA. Indikator gempa BMKG yang dihitung Wero, laporan warga, dan siaran petugas harus ditampilkan sebagai informasi dari sumber yang berbeda.
 
-## Menjalankan backend
-Gunakan Node.js 24.12 atau lebih baru dalam jalur 24.x. package.json memilih Node 24.x untuk deployment Vercel.
-```sh
+## Mulai di sini
+
+| Keperluan | Dokumen |
+| --- | --- |
+| Meneruskan desain dan implementasi frontend | [FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) |
+| Environment, migrasi, dan Vercel | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Batas produk dan arsitektur | [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Kontrol keamanan dan hasil pemeriksaan | [SECURITY.md](SECURITY.md), [docs/security](docs/security) |
+| Pengumpulan lomba, komponen, dan AI | [SUBMISSION.md](SUBMISSION.md), [THIRD_PARTY.md](THIRD_PARTY.md), [AI_USAGE.md](AI_USAGE.md) |
+
+## Struktur proyek
+
+| Lokasi | Isi |
+| --- | --- |
+| `lib/screens`, `lib/widgets`, `lib/theme` | Layar, komponen, dan token desain Flutter |
+| `lib/core/providers`, `lib/services`, `lib/models` | State, integrasi data, dan model aplikasi |
+| `web/src/app`, `web/src/components` | Halaman Next.js, dashboard, komponen, dan rute API |
+| `web/src/lib/magma` | Normalisasi, token, cache bersama, budget, dan sinkronisasi MAGMA |
+| `supabase/migrations` | Skema PostgreSQL/PostGIS, fungsi, grant, dan RLS |
+| `web/public/preview-mobile` | Prototipe statis berlabel simulasi; terpisah dari Flutter |
+| `scripts`, `web/scripts` | Build aman, migrasi, inventaris, dan pemeriksaan aset |
+
+## Backend lokal
+
+Gunakan Node.js 24.12 atau lebih baru pada jalur 24.x, Flutter/Dart yang kompatibel dengan `pubspec.lock`, serta database Supabase dengan PostGIS.
+
+```powershell
 cd web
 npm ci
-# Salin .env.example ke .env.local dan isi konfigurasi server.
+Copy-Item .env.example .env.local
 npm run dev
 ```
-Aplikasi membaca konfigurasi dari **web/.env.local**. Jangan memasukkan Secret Key MAGMA ke konfigurasi mobile atau NEXT_PUBLIC_*.
 
-Terapkan migrasi lama berurutan ke database pengujian, lalu:
-1. supabase/migrations/20261211000100_magma_cache.sql
-2. supabase/migrations/20261211000200_sos_dispatch_security.sql
+Isi `web/.env.local` sebelum menjalankan backend. Next.js membaca environment di direktori `web`; `.env.local` pada root bukan sumber konfigurasi backend secara otomatis.
 
-Jangan mengulang seluruh migrasi lama pada database live yang sudah dipakai. Tinjau dan uji dua migrasi baru sebelum menerapkannya. Detail ada di [panduan deployment](docs/DEPLOYMENT.md).
+| Variabel | Penggunaan |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL HTTPS Supabase untuk Auth/REST |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Kunci publik Supabase; alias `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` didukung |
+| `DATABASE_URL` | Koneksi PostgreSQL server, biasanya pooler port 6543; berbeda dari URL HTTPS Supabase |
+| `MAGMA_APP_ID`, `MAGMA_SECRET_KEY` | Login MAGMA hanya dari backend |
+| `MAGMA_ACCESS_TOKEN`, `MAGMA_TOKEN_EXPIRES_AT` | Impor opsional token sah yang sudah diterbitkan agar tidak login ulang |
+| `CRON_SECRET` | Bearer rahasia untuk sinkronisasi terjadwal |
+| `WERO_BACKEND_URL` | URL backend yang disalin ke konfigurasi build mobile |
 
-Rute:
-- /pantauan: pantauan MAGMA publik.
-- /admin/magma: laporan dan rekomendasi untuk petugas.
-- /admin/sos: antrean kasus dan penawaran tugas.
-- /api/magma/volcanoes dan /api/magma/reports/{code}: proxy backend dengan cache bersama.
+Default layanan adalah `NOTIFICATION_PROVIDER=inbox`, `MAP_PROVIDER=osm`, dan `AI_PROVIDER=offline`. FCM, Mapbox, dan Gemini memerlukan konfigurasi terpisah serta pemeriksaan ketentuan lomba. Kunci server tidak boleh memakai awalan `NEXT_PUBLIC_` atau masuk ke Dart defines.
 
-## Menjalankan mobile
-```sh
+### Database
+
+Untuk database baru, terapkan migrasi berurutan. Database lama yang telah memiliki migrasi dasar cukup menerima migrasi yang belum terpasang:
+
+1. `20261211000100_magma_cache.sql`
+2. `20261211000200_sos_dispatch_security.sql`
+3. `20261211000300_authorization_boundaries.sql`
+
+Dari `web/`, jalankan validasi terlebih dahulu:
+
+```powershell
+node scripts/migrate-magma.cjs
+node scripts/migrate-magma.cjs --apply
+```
+
+Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database di `.temp/migration-backups` dan menguji akses dengan fixture yang seluruhnya dibatalkan. Migrasi ketiga memisahkan wilayah wewenang petugas dalam `public.admin_jurisdictions`, memperketat RLS posko/SOS, serta menyembunyikan seed bencana dan posko simulasi lama yang belum diverifikasi. Tinjau penetapan wilayah awal yang disalin dari profil petugas lama. Penetapan berikutnya harus melalui SQL/server tepercaya, bukan edit profil warga.
+
+### Halaman
+
+- `/`: landing page dan demo mobile.
+- `/pantauan`: pantauan MAGMA publik.
+- `/admin/login`: login petugas menggunakan Supabase Auth.
+- `/admin/magma`, `/admin/sos`, `/admin/siaran`: laporan resmi dan operasi petugas.
+
+Berikan peran melalui `public.user_roles`. `ADMIN_EMAILS` hanya untuk bootstrap akun dengan email terverifikasi; kosongkan setelah peran resmi disiapkan. Tidak ada akun atau password demo bawaan.
+
+## Mobile dan build
+
+Dari root repo:
+
+```powershell
 flutter pub get
 node web/scripts/mobile-config.cjs
 flutter run --dart-define-from-file=.temp/flutter-defines.json
 ```
-Script konfigurasi hanya menyalin URL backend, URL Supabase, dan kunci publik. Kredensial MAGMA, database, Firebase Admin, dan Gemini tidak ikut dibundel.
 
-```sh
+Script hanya menyalin URL backend, URL Supabase, dan kunci publik. Untuk menghasilkan build publik:
+
+```powershell
 powershell -File scripts/build-client-web.ps1
+node web/scripts/sync-flutter-web.cjs
 flutter build apk --release --dart-define-from-file=.temp/flutter-defines.json --no-tree-shake-icons
+Copy-Item build/app/outputs/flutter-apk/app-release.apk web/public/wero.apk
 ```
-**Jangan menjalankan flutter build web langsung dari root.** Folder web juga memuat backend Next.js dan environment server; gunakan staging whitelist pada scripts/build-client-web.ps1.
 
-Publikasi build Flutter web ke web/public/app dilakukan dengan web/scripts/sync-flutter-web.cjs setelah build. APK rilis memerlukan setup Android/Firebase sesuai target; jangan menganggap APK lama di public sebagai hasil kode terbaru.
+**Gunakan script staging untuk Flutter web.** Folder `web/` juga menyimpan backend dan environment; `flutter build web` langsung dari root berisiko menyalinnya ke aset publik. Staging menggunakan daftar file yang diizinkan dan menolak direktori backend/environment.
 
-## Data, cache, dan batas fitur
-Backend menyimpan token, cooldown login, anggaran permintaan, dan cache di schema private. Login tidak diulang sebelum satu jam ketika hasilnya belum pasti. Pengambilan data bersama memakai TTL 5 menit, jeda kegagalan, dan batas internal di bawah kuota MAGMA.
+APK demo memakai signing debug. Signing produksi dan uji perangkat nyata tetap diperlukan untuk distribusi produksi. Setelah mengganti kode Flutter, rebuild Flutter web dan APK agar demo yang diunduh sesuai source.
 
-Aplikasi menyimpan laporan beserta waktu sinkronisasi. Salinan offline dan cache kedaluwarsa diberi label. Tanggal laporan berasal dari sumber; waktu sinkronisasi ditampilkan terpisah.
+## Perilaku yang harus dipertahankan
 
-Fitur simpan posko menyimpan metadata titik. **Tile peta, navigasi jalan, dan perhitungan jalur evakuasi offline belum tersedia.** Tidak ada klaim jalur aman otomatis. Titik posko perlu validasi pengelola setempat.
+Backend MAGMA memakai cache PostgreSQL bersama dengan TTL lima menit, lease untuk mencegah refresh ganda, jeda kegagalan, dan budget internal di bawah kuota panitia. Koneksi database dilepas sebelum menunggu HTTP. Marker percobaan login sudah di-commit sebelum login; hasil yang belum pasti tidak memicu login ulang selama satu jam.
 
-SOS privat hanya dibuka pemilik, petugas sesuai wilayah, dan relawan yang ditugaskan. Pengiriman memakai ID permintaan yang tetap saat percobaan ulang. Penawaran, penerimaan, keberangkatan, kedatangan, dan penyelesaian adalah status terpisah.
+Tampilkan sumber, tanggal publikasi, dan waktu sinkronisasi secara terpisah. Salinan offline/arsip/kedaluwarsa harus berlabel. Kode gunung berasal dari katalog API; jangan membuat kode sendiri atau mengarang laporan ketika API gagal.
 
-## Notifikasi
-.github/workflows/magma_sync.yml memanggil backend setiap lima menit. Atur GitHub Actions secrets WERO_BACKEND_URL dan WERO_CRON_SECRET; nilainya harus cocok dengan backend.
-Inbox tidak menjamin pemberitahuan ketika aplikasi ditutup. FCM opsional perlu konfigurasi platform, pemeriksaan ketentuan lomba, dan uji perangkat terkunci. Replay untuk demo wajib berlabel Simulasi.
+SOS baru dianggap terkirim setelah server mengonfirmasi. Retry memakai ID yang sama. Penawaran, penerimaan, keberangkatan, kedatangan, dan penyelesaian merupakan status terpisah. Kasus privat hanya dapat dibaca pemilik, petugas sesuai wilayah penugasan, dan relawan yang ditugaskan. Alarm aplikasi memeriksa data server, umur laporan, dan wilayah penerima.
+
+## Batas fitur
+
+- Simpan posko menyediakan metadata titik. Tile peta offline, navigasi jalan, dan penentuan jalur evakuasi aman belum tersedia.
+- Inbox dibaca ketika aplikasi berjalan. FCM perlu uji notifikasi pada perangkat terkunci; tidak ada jaminan pengiriman darurat.
+- Check-in/kontak keluarga masih memerlukan skema `family_checkins`/`emergency_contacts` tersendiri yang belum tersedia dalam migrasi repo. UI harus menampilkan kegagalan pengiriman; fitur ini tidak menjadi kriteria demo MAGMA/SOS. Data contoh tidak dipakai sebagai keadaan keluarga nyata.
+- Gemini bersifat opsional, membutuhkan login, memiliki batas permintaan, dan tidak menjadi sumber status gunung atau keputusan evakuasi.
 
 ## Pemeriksaan
-```sh
+
+```powershell
 cd web
 npm test
 npm run lint
 npm run build
-# Kembali ke root:
+node scripts/check-public-artifacts.cjs
+cd ..
 flutter analyze
 flutter test
 ```
-Laporan dependensi dan pengumpulan: [SUBMISSION.md](SUBMISSION.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY.md](THIRD_PARTY.md), dan [AI_USAGE.md](AI_USAGE.md).
 
-Lisensi karya tim dan dokumen pengalihan hak ekonomi harus ditetapkan serta ditandatangani pemilik karya. Komponen pihak ketiga tetap mengikuti lisensinya; inventaris otomatis tidak membuktikan izin atas aset buatan/desain lama.
+Sinkronisasi terjadwal berada di `.github/workflows/magma_sync.yml`. Atur GitHub Actions secrets `WERO_BACKEND_URL` dan `WERO_CRON_SECRET` sesuai deployment. Uji timeout, retry, dan kuota dengan stub lokal; jangan membebani API panitia.
 
-APK demo menggunakan signing debug yang sudah ada di proyek; konfigurasi signing produksi diperlukan untuk distribusi produksi.
+Komentar penjelas kode telah dibersihkan untuk handoff. Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.

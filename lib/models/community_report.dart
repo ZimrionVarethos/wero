@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Domain model representing a user report against a community post.
 class CommunityReport {
   const CommunityReport({
     required this.id,
@@ -25,13 +24,12 @@ class CommunityReport {
   final String reporterId;
   final String reasonCode;
   final String? details;
-  final String status; // 'PENDING' | 'REVIEWED_ACTION' | 'DISMISSED'
+  final String status;
   final DateTime createdAt;
   final DateTime? reviewedAt;
   final String? reviewerId;
   final String? resolution;
 
-  // Optional joined post metadata for moderation display
   final String? postTitle;
   final String? postBody;
   final String? postAuthorName;

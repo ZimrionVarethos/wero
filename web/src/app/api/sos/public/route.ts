@@ -1,3 +1,5 @@
+import { boundedJson } from '@/lib/http';
+import { userPreflight } from '@/lib/http';
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { requireUser } from '@/lib/user-session';
@@ -24,12 +26,17 @@ export async function GET(request:Request){
 export async function POST(request:Request){
   let client;
   try{
-    const user=await requireUser(request);const body=await request.json();
+    const user=await requireUser(request);const body=await boundedJson(request);
     if(!isUuid(body.sos_id)||!['EN_ROUTE','ARRIVED','RELEASED'].includes(body.status||'EN_ROUTE'))throw new HttpError(400,'Permintaan tidak valid.');
     const status=body.status||'EN_ROUTE';
     client=await pool.connect();await client.query('BEGIN');
     const row=(await client.query("select id,victim_id from public.sos_events where id=$1 and mode='PUBLIC' and status in ('ACTIVE','CLAIMED') for update",[body.sos_id])).rows[0];
     if(!row||row.victim_id===user.id)throw new HttpError(404,'Kasus publik tidak tersedia.');
+    await client.query('select pg_advisory_xact_lock(hashtext($1))',[`wero:responder:${user.id}`]);
+    const busy=await client.query(`select 1 from public.responder_claims rc
+      join public.sos_events s on s.id=rc.sos_id where rc.responder_id=$1 and rc.sos_id<>$2
+      and rc.status in ('OFFERED','ACCEPTED','EN_ROUTE','ARRIVED') and s.status in ('ACTIVE','CLAIMED') limit 1`,[user.id,body.sos_id]);
+    if(busy.rows.length&&status!=='RELEASED')throw new HttpError(409,'Selesaikan tugas aktif sebelum mengambil kasus lain.');
     const claims=(await client.query("select responder_id,status from public.responder_claims where sos_id=$1 and status in ('OFFERED','ACCEPTED','EN_ROUTE','ARRIVED')",[body.sos_id])).rows;
     const own=claims.find(item=>item.responder_id===user.id);
     if(claims.length&&!own)throw new HttpError(409,'Kasus sudah ditangani relawan.');
@@ -43,3 +50,5 @@ export async function POST(request:Request){
   }catch(error){if(client)await client.query('ROLLBACK').catch(()=>undefined);return errorResponse(error,'Status relawan belum diperbarui.');}
   finally{client?.release();}
 }
+
+export const OPTIONS = userPreflight;

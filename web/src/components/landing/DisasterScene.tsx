@@ -12,13 +12,11 @@ type Props = {
   className?: string;
 };
 
-// Ukuran dunia dan resolusi grid. Grid sengaja moderat agar ringan di laptop dan ponsel.
 const WORLD = 24;
 const TERRAIN_SEGMENTS = 150;
 const WATER_SEGMENTS = 110;
 const TEX_SIZE = 512;
 
-// Palet Wero. Warna status hanya dipakai untuk makna status.
 const COLOR = {
   navy: 0x12263f,
   cream: 0xf4f2ee,
@@ -28,7 +26,6 @@ const COLOR = {
   info: 0x1565c0,
 };
 
-// Parameter per skenario. Nilai dicampur halus saat skenario berganti.
 const SCENARIO_PARAMS: Record<
   DisasterScenario,
   { waterLevel: number; shake: number; tsunami: number; rain: number; ripple: number }
@@ -37,8 +34,6 @@ const SCENARIO_PARAMS: Record<
   tsunami: { waterLevel: 0.05, shake: 0, tsunami: 1, rain: 0, ripple: 0.4 },
   banjir: { waterLevel: 0.62, shake: 0, tsunami: 0, rain: 1, ripple: 0.25 },
 };
-
-/* ---------- Noise prosedural (value noise + fbm), deterministik ---------- */
 
 function hash(x: number, y: number) {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
@@ -76,23 +71,20 @@ function smoothstep(e0: number, e1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-// Koordinat garis pantai. Nilai negatif berarti daratan, positif berarti laut.
 function coast(x: number, z: number) {
   return x - 1.2 + Math.sin(z * 0.32) * 0.9 + Math.sin(z * 0.11 + 1.3) * 0.6;
 }
 
 function terrainHeight(x: number, z: number) {
   const s = coast(x, z);
-  // Lereng pantai landai lalu dasar laut.
+
   const shore = THREE.MathUtils.clamp(-s * 0.16, -1.4, 0.55);
-  // Perbukitan di sisi darat yang jauh dari pantai, tempat titik evakuasi.
+
   const hillMask = smoothstep(-3.5, -9, s);
   const hills = hillMask * (fbm(x * 0.16 + 3.1, z * 0.16 - 1.7, 4) * 4.2 - 0.6);
   const detail = (fbm(x * 0.9, z * 0.9, 3) - 0.5) * 0.12;
   return shore + Math.max(0, hills) + detail;
 }
-
-/* ---------- Tekstur PBR prosedural (pengganti map_Kd / map_Pr / map_Bump) ---------- */
 
 function makeTerrainTextures() {
   const size = TEX_SIZE;
@@ -125,7 +117,6 @@ function makeTerrainTextures() {
       const h = terrainHeight(x, z);
       const grain = fbm(x * 3.2, z * 3.2, 3);
 
-      // Albedo berdasar ketinggian, seperti peta topografi yang tenang.
       if (h < -0.15) tmp.copy(seabed).lerp(wetSand, smoothstep(-1.2, -0.15, h));
       else if (h < 0.12) tmp.copy(wetSand).lerp(sand, smoothstep(-0.15, 0.12, h));
       else if (h < 0.7) tmp.copy(sand).lerp(grass, smoothstep(0.12, 0.7, h));
@@ -139,13 +130,11 @@ function makeTerrainTextures() {
       aImg.data[k + 2] = tmp.b * 255;
       aImg.data[k + 3] = 255;
 
-      // Roughness, pasir basah di bibir pantai lebih mengkilap.
       const wet = 1 - smoothstep(-0.05, 0.25, Math.abs(h));
       const r = THREE.MathUtils.clamp(0.92 - wet * 0.45 + (grain - 0.5) * 0.15, 0.3, 1);
       rImg.data[k] = rImg.data[k + 1] = rImg.data[k + 2] = r * 255;
       rImg.data[k + 3] = 255;
 
-      // Normal map detail mikro dari turunan noise halus.
       const e = 0.04;
       const fx = fbm((x + e) * 3.2, z * 3.2, 3) - grain;
       const fz = fbm(x * 3.2, (z + e) * 3.2, 3) - grain;
@@ -162,7 +151,6 @@ function makeTerrainTextures() {
   rCtx.putImageData(rImg, 0, 0);
   nCtx.putImageData(nImg, 0, 0);
 
-  // Kanvas baris 0 dipetakan ke z = -WORLD/2, jadi flipY dimatikan agar cocok dengan UV plane.
   const map = new THREE.CanvasTexture(albedo);
   map.colorSpace = THREE.SRGBColorSpace;
   const roughnessMap = new THREE.CanvasTexture(rough);
@@ -175,7 +163,7 @@ function makeTerrainTextures() {
 }
 
 function makeFacadeTexture() {
-  // Fasad gedung sederhana dengan jendela, dipakai sebagai map dan roughnessMap.
+
   const c = document.createElement("canvas");
   c.width = 64;
   c.height = 128;
@@ -191,8 +179,6 @@ function makeFacadeTexture() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
-
-/* ---------- Komponen ---------- */
 
 export default function DisasterScene({ scenario, className }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -227,7 +213,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(COLOR.navy, 26, 48);
 
-    // Lingkungan IBL agar material PBR punya pantulan yang meyakinkan.
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
@@ -246,7 +231,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     controls.autoRotate = !reducedMotion;
     controls.autoRotateSpeed = 0.35;
 
-    // Cahaya: matahari hangat + pengisi dingin dari langit.
     const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
     sun.position.set(-10, 16, 8);
     sun.castShadow = true;
@@ -261,11 +245,9 @@ export default function DisasterScene({ scenario, className }: Props) {
     scene.add(sun);
     scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x3a3328, 0.6));
 
-    // Grup yang ikut bergetar saat gempa.
     const ground = new THREE.Group();
     scene.add(ground);
 
-    /* Terrain */
     const terrainGeo = new THREE.PlaneGeometry(WORLD, WORLD, TERRAIN_SEGMENTS, TERRAIN_SEGMENTS);
     terrainGeo.rotateX(-Math.PI / 2);
     {
@@ -274,7 +256,7 @@ export default function DisasterScene({ scenario, className }: Props) {
         pos.setY(i, terrainHeight(pos.getX(i), pos.getZ(i)));
       }
       terrainGeo.computeVertexNormals();
-      // Plane yang diputar membalik sumbu V. Samakan UV dengan koordinat dunia z.
+
       const uv = terrainGeo.attributes.uv;
       for (let i = 0; i < uv.count; i++) {
         uv.setXY(i, (pos.getX(i) + WORLD / 2) / WORLD, (pos.getZ(i) + WORLD / 2) / WORLD);
@@ -292,14 +274,12 @@ export default function DisasterScene({ scenario, className }: Props) {
     terrain.castShadow = true;
     ground.add(terrain);
 
-    // Dasar diorama, memberi kesan maket fisik.
     const baseGeo = new THREE.BoxGeometry(WORLD, 1.6, WORLD);
     const baseMat = new THREE.MeshStandardMaterial({ color: COLOR.navy, roughness: 0.55, metalness: 0.2 });
     const base = new THREE.Mesh(baseGeo, baseMat);
     base.position.y = -2.2;
     ground.add(base);
 
-    /* Gedung kota pesisir (InstancedMesh) */
     const facade = makeFacadeTexture();
     const buildingGeo = new THREE.BoxGeometry(1, 1, 1);
     buildingGeo.translate(0, 0.5, 0);
@@ -317,7 +297,7 @@ export default function DisasterScene({ scenario, className }: Props) {
         const s = coast(jx, jz);
         const h0 = terrainHeight(jx, jz);
         if (s > -0.9 || s < -6.5 || h0 > 1.1 || h0 < 0.12) continue;
-        if (hash(jx * 3.1, jz * 1.7) < 0.32) continue; // jalan dan ruang terbuka
+        if (hash(jx * 3.1, jz * 1.7) < 0.32) continue;
         const nearCoast = 1 - smoothstep(-6.5, -0.9, s);
         buildings.push({
           x: jx,
@@ -344,7 +324,7 @@ export default function DisasterScene({ scenario, className }: Props) {
     function layoutBuildings(quake: number, t: number) {
       buildings.forEach((b, i) => {
         dummy.position.set(b.x, b.base, b.z);
-        // Gedung bergoyang kecil saat gempa, bukan runtuh dramatis.
+
         const sway = quake * 0.05 * Math.sin(t * 22 + b.x * 3);
         dummy.rotation.set(sway * b.tilt, 0, sway);
         dummy.scale.set(b.w, b.h, b.d);
@@ -355,7 +335,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     }
     layoutBuildings(0, 0);
 
-    /* Titik evakuasi di puncak bukit tertinggi (status AMAN) */
     let evac = { x: -8, z: 0, h: 0 };
     for (let x = -11; x < -3; x += 0.25) {
       for (let z = -10; z < 10; z += 0.25) {
@@ -395,7 +374,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     evacGroup.add(amanRing);
     ground.add(evacGroup);
 
-    // Jalur evakuasi putus-putus dari kota menuju bukit.
     const routeStart = buildings.reduce((best, b) => (coast(b.x, b.z) > coast(best.x, best.z) ? b : best), buildings[0]);
     const routePts: THREE.Vector3[] = [];
     if (routeStart) {
@@ -412,7 +390,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     route.computeLineDistances();
     ground.add(route);
 
-    /* Sinyal SOS (status AWAS) di salah satu gedung dekat pantai */
     const sosTarget = routeStart ?? { x: 0, z: 0, base: 0, h: 1 };
     const sosGroup = new THREE.Group();
     sosGroup.position.set(sosTarget.x, sosTarget.base + sosTarget.h + 0.05, sosTarget.z);
@@ -433,7 +410,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     });
     ground.add(sosGroup);
 
-    /* Gelombang seismik dari episentrum di laut (hanya skenario gempa) */
     const epicenter = new THREE.Vector3(7, 0, -3);
     const quakeRings = [0, 1, 2].map(() => {
       const ring = new THREE.Mesh(
@@ -446,11 +422,10 @@ export default function DisasterScene({ scenario, className }: Props) {
       return ring;
     });
 
-    /* Air laut dengan material fisik (clearcoat + vertex color untuk buih) */
     const waterGeo = new THREE.PlaneGeometry(WORLD, WORLD, WATER_SEGMENTS, WATER_SEGMENTS);
     waterGeo.rotateX(-Math.PI / 2);
     const waterPos = waterGeo.attributes.position;
-    // Ketinggian dasar dan jarak ke pantai statis, cukup dihitung sekali.
+
     const waterGround = new Float32Array(waterPos.count);
     const waterCoast = new Float32Array(waterPos.count);
     const waterX = new Float32Array(waterPos.count);
@@ -482,7 +457,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     const muddy = new THREE.Color(0x6b5a3e);
     const wc = new THREE.Color();
 
-    /* Hujan untuk skenario banjir */
     const RAIN = 1400;
     const rainGeo = new THREE.BufferGeometry();
     const rainPos = new Float32Array(RAIN * 3);
@@ -496,7 +470,6 @@ export default function DisasterScene({ scenario, className }: Props) {
     const rain = new THREE.Points(rainGeo, rainMat);
     scene.add(rain);
 
-    /* Resize, visibilitas, dan loop */
     function resize() {
       const w = mount!.clientWidth;
       const h = mount!.clientHeight;
@@ -505,7 +478,7 @@ export default function DisasterScene({ scenario, className }: Props) {
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       camera.aspect = w / h;
-      // Jauhkan kamera di layar sempit agar seluruh diorama terlihat.
+
       camera.fov = w / h < 1 ? 52 : 40;
       camera.updateProjectionMatrix();
     }
@@ -540,7 +513,6 @@ export default function DisasterScene({ scenario, className }: Props) {
         current[key] += (target[key] - current[key]) * k;
       }
 
-      // Gempa: guncangan acak teredam pada daratan.
       const quake = current.shake * motion * (0.55 + 0.45 * Math.sin(t * 0.9) ** 2);
       ground.position.set(
         (valueNoise(t * 18, 0.5) - 0.5) * 0.14 * quake,
@@ -556,7 +528,6 @@ export default function DisasterScene({ scenario, className }: Props) {
         ring.visible = current.shake > 0.02;
       });
 
-      // Tsunami: puncak gelombang bergerak dari laut ke darat lalu surut.
       tsunamiPhase = (tsunamiPhase + dt * 0.11 * motion) % 1;
       const front = THREE.MathUtils.lerp(13, -5.5, smoothstep(0, 0.75, tsunamiPhase));
       const fade = 1 - smoothstep(0.75, 1, tsunamiPhase);
@@ -587,7 +558,6 @@ export default function DisasterScene({ scenario, className }: Props) {
       (waterGeo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
       waterGeo.computeVertexNormals();
 
-      // Hujan
       rainMat.opacity = current.rain * 0.75;
       rain.visible = current.rain > 0.02;
       if (rain.visible) {
@@ -600,7 +570,6 @@ export default function DisasterScene({ scenario, className }: Props) {
         rp.needsUpdate = true;
       }
 
-      // Denyut sinyal SOS dan bendera titik evakuasi.
       sosRings.forEach((ring, i) => {
         const p = (t * 0.7 + i / 3) % 1;
         const r = 1 + p * 5;

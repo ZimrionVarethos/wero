@@ -17,7 +17,6 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
     return () => clearTimeout(timer);
   }, []);
 
-  // Kunci scroll background saat modal terbuka
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -40,7 +39,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
         className="relative mx-auto w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-border-neutral text-left animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Tombol Tutup Silang di Kanan Atas */}
+        {                                       }
         <button
           type="button"
           onClick={() => setIsOpen(false)}
@@ -50,7 +49,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
           <X className="size-5" />
         </button>
 
-        {/* Header Modal */}
+        {                  }
         <div className="flex items-center gap-3.5 shrink-0 pr-8">
           <div className="grid size-12 place-items-center rounded-2xl bg-black text-white shadow-md">
             <Apple className="size-6 fill-current" />
@@ -65,9 +64,9 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
           </div>
         </div>
 
-        {/* Content Body (Scrollable bila viewport pendek) */}
+        {                                                    }
         <div className="mt-6 space-y-3.5 overflow-y-auto pr-1">
-          {/* Opsi 1: IPA File via GitHub Release / Actions */}
+          {                                                   }
           <div className="rounded-2xl border border-border-neutral bg-[#FBFBFA] p-4 transition-colors hover:border-black/30">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-black text-white">
@@ -92,7 +91,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
             </div>
           </div>
 
-          {/* Opsi 2: Instalasi via Sideload */}
+          {                                    }
           <div className="rounded-2xl border border-border-neutral bg-[#FBFBFA] p-4 transition-colors hover:border-black/30">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-navy text-white">
@@ -109,7 +108,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
             </div>
           </div>
 
-          {/* Opsi 3: Pasang sebagai Web App (PWA) di Safari */}
+          {                                                    }
           <div className="rounded-2xl border border-border-neutral bg-[#FBFBFA] p-4 transition-colors hover:border-black/30">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-accent text-white">
@@ -127,7 +126,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
           </div>
         </div>
 
-        {/* Tombol Aksi di Bawah */}
+        {                          }
         <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 shrink-0 pt-2 border-t border-border-neutral/60">
           <button
             type="button"
@@ -152,7 +151,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
 
   return (
     <>
-      {/* Tombol Unduh iOS di Header dengan Logo Apple */}
+      {                                                  }
       <button
         type="button"
         onClick={() => setIsOpen(true)}
@@ -163,7 +162,7 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
         <span>Unduh iOS</span>
       </button>
 
-      {/* Render Portal ke document.body agar benar-benar di tengah layar viewport */}
+      {                                                                              }
       {modalContent ? createPortal(modalContent, document.body) : null}
     </>
   );

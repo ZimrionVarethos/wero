@@ -5,7 +5,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Interactive tile displaying an official Indonesian emergency hotline.
 class EmergencyHotlineTile extends StatelessWidget {
   const EmergencyHotlineTile({
     super.key,

@@ -4,7 +4,6 @@ import '../../../data/emergency_hotlines_data.dart';
 import '../../../theme/app_spacing.dart';
 import 'emergency_hotline_tile.dart';
 
-/// Tab listing verified Indonesian emergency hotlines.
 class FamilyHotlinesTab extends StatelessWidget {
   const FamilyHotlinesTab({super.key, required this.onCallHotline});
 

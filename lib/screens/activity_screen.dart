@@ -17,7 +17,6 @@ import 'activity/widgets/local_community_section.dart';
 import 'activity/widgets/quick_access_bar.dart';
 import 'operations/widgets/sos_button.dart';
 
-/// Atlas landing screen for residents.
 class ActivityScreen extends ConsumerWidget {
   const ActivityScreen({super.key});
 

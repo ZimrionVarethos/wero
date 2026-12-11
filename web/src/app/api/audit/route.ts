@@ -4,8 +4,8 @@ import { verifyAuditChain, writeAudit } from '@/lib/admin/audit';
 import { errorResponse, HttpError, isUuid, regionScope, requireAdmin } from '@/lib/admin/session';
 import { SOS_SCOPE_CTE, SOS_SCOPE_JOIN, SOS_SCOPE_WHERE } from '@/lib/admin/scope';
 
-// Government admins see audit rows for SOS cases in their region and rows they wrote themselves.
-// $1 region scope, $2 caller id.
+
+
 const AUDIT_SCOPE = `(
   $1::uuid is null
   or a.actor_id = $2::uuid

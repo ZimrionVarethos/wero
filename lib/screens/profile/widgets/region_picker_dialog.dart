@@ -6,7 +6,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal dialog allowing the user to select their region manually or via live GPS.
 class RegionPickerDialog extends StatefulWidget {
   const RegionPickerDialog({
     super.key,
@@ -102,7 +101,7 @@ class _RegionPickerDialogState extends State<RegionPickerDialog> {
                 style: AppTextStyles.caption,
               ),
               const SizedBox(height: AppSpacing.base),
-              // Live GPS Detection Button
+
               Material(
                 color: AppColors.canvasBlue,
                 borderRadius: BorderRadius.circular(AppRadius.iconTile),

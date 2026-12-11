@@ -8,7 +8,6 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 
-/// Modal dialog to create or edit an emergency contact.
 class AddContactDialog extends ConsumerStatefulWidget {
   const AddContactDialog({super.key, this.contactToEdit});
 
