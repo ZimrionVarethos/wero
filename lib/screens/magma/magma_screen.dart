@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/magma_providers.dart';
 import '../../theme/app_colors.dart';
@@ -40,7 +41,7 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
           IconButton(
             tooltip: 'Pembaruan pantauan',
             onPressed: () => context.push('/magma-notifications'),
-            icon: const Icon(Icons.notifications_outlined),
+            icon: const Icon(WeroIcons.notifications_outlined),
           ),
         ],
       ),
@@ -75,7 +76,7 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
               imageAlignment: const Alignment(0, -0.60),
               trailing: WeroSecondaryButton(
                 label: 'Jelajahi gunung 3D',
-                icon: Icons.view_in_ar_outlined,
+                icon: WeroIcons.view_in_ar_outlined,
                 onPressed: () => context.push('/volcano-tour'),
               ),
             ),
@@ -84,7 +85,7 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
               TextField(
                 decoration: const InputDecoration(
                   hintText: 'Cari gunung atau wilayah',
-                  prefixIcon: Icon(Icons.search_rounded),
+                  prefixIcon: Icon(WeroIcons.search_rounded),
                 ),
                 onChanged: (value) =>
                     setState(() => _search = value.toLowerCase()),
@@ -215,7 +216,7 @@ class _VolcanoCatalogCard extends StatelessWidget {
                   ),
                 ),
                 child: Icon(
-                  Icons.volcano_outlined,
+                  WeroIcons.volcano_outlined,
                   color: isSelected ? AppColors.orange : AppColors.navy,
                   size: 21,
                 ),
@@ -236,7 +237,7 @@ class _VolcanoCatalogCard extends StatelessWidget {
                         if (isSelected) ...[
                           const SizedBox(width: 6),
                           const Icon(
-                            Icons.check_circle_rounded,
+                            WeroIcons.check_circle_rounded,
                             size: 18,
                             color: AppColors.navy,
                           ),
@@ -253,7 +254,7 @@ class _VolcanoCatalogCard extends StatelessWidget {
               ),
               if (!isDetailView)
                 const Icon(
-                  Icons.chevron_right_rounded,
+                  WeroIcons.chevron_right_rounded,
                   size: 22,
                   color: AppColors.navy,
                 ),

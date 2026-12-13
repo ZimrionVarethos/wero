@@ -2,6 +2,7 @@ import '../../widgets/atlas_scaffold.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/community_providers.dart';
 import '../../core/providers/moderation_providers.dart';
@@ -163,7 +164,7 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
-                  Icons.verified_user_outlined,
+                  WeroIcons.verified_user_outlined,
                   size: 56,
                   color: AppColors.chartGreen,
                 ),

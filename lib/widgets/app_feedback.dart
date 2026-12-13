@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -78,7 +79,7 @@ class AppFeedbackCard extends StatelessWidget {
                         if (onRetry != null)
                           OutlinedButton.icon(
                             onPressed: onRetry,
-                            icon: const Icon(Icons.refresh_rounded, size: 17),
+                            icon: const Icon(WeroIcons.refresh_rounded, size: 17),
                             label: Text(retryLabel),
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(88, 44),

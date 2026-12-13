@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/operations_providers.dart';
 import '../../../models/evacuation_point.dart';
@@ -197,7 +198,7 @@ class _AdminFacilityDialogState extends ConsumerState<AdminFacilityDialog> {
                 Row(
                   children: [
                     const Icon(
-                      Icons.admin_panel_settings_rounded,
+                      WeroIcons.admin_panel_settings_rounded,
                       color: AppColors.chartBlue,
                     ),
                     const SizedBox(width: AppSpacing.xs),
@@ -211,7 +212,7 @@ class _AdminFacilityDialogState extends ConsumerState<AdminFacilityDialog> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(WeroIcons.close),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ],
@@ -236,7 +237,7 @@ class _AdminFacilityDialogState extends ConsumerState<AdminFacilityDialog> {
                       IconButton(
                         tooltip: 'Hapus Posko',
                         icon: const Icon(
-                          Icons.delete_outline,
+                          WeroIcons.delete_outline,
                           color: AppColors.chartRed,
                         ),
                         onPressed: _isLoading ? null : _delete,

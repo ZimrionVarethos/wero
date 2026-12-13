@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -41,25 +42,25 @@ class _EvacuationFilterSheetState extends State<EvacuationFilterSheet> {
       kind: null,
       title: 'Semua Fasilitas',
       subtitle: 'Tampilkan seluruh posko shelter, kesehatan, & titik kumpul',
-      icon: Icons.grid_view_rounded,
+      icon: WeroIcons.grid_view_rounded,
     ),
     EvacuationFilterOption(
       kind: 'SHELTER',
       title: 'Shelter Evakuasi',
       subtitle: 'Tempat pengungsian resmi, posko logistik, dan barak warga',
-      icon: Icons.home_work_rounded,
+      icon: WeroIcons.home_work_rounded,
     ),
     EvacuationFilterOption(
       kind: 'HEALTH',
       title: 'Fasilitas Kesehatan',
       subtitle: 'Rumah sakit darurat, puskesmas, dan posko medis bencana',
-      icon: Icons.local_hospital_rounded,
+      icon: WeroIcons.local_hospital_rounded,
     ),
     EvacuationFilterOption(
       kind: 'ASSEMBLY',
       title: 'Titik Kumpul Aman',
       subtitle: 'Lapangan terbuka, alun-alun, dan zona evakuasi sementara',
-      icon: Icons.groups_rounded,
+      icon: WeroIcons.groups_rounded,
     ),
   ];
 
@@ -138,7 +139,7 @@ class _EvacuationFilterSheetState extends State<EvacuationFilterSheet> {
                     child: const Text('Reset'),
                   ),
                 IconButton(
-                  icon: const Icon(Icons.close_rounded, size: 20),
+                  icon: const Icon(WeroIcons.close_rounded, size: 20),
                   onPressed: () => Navigator.pop(context),
                   tooltip: 'Tutup',
                 ),

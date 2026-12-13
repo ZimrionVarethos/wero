@@ -17,3 +17,5 @@ CA Supabase di web/certs adalah trust anchor publik, diperoleh dari https://supa
 Plus Jakarta Sans pada aplikasi Flutter dibundel di `assets/fonts/` (14 varian normal/italic). Sumber file mengikuti manifest hash `google_fonts` 6.3.3; seluruh SHA-256 diverifikasi pada unduhan. Lisensi SIL Open Font License 1.1 ada pada `assets/fonts/OFL.txt` dan didaftarkan ke Flutter LicenseRegistry. Sumber keluarga font dan lisensi: https://github.com/google/fonts/tree/main/ofl/plusjakartasans. Laporan integritas ada pada `docs/security/bundled-fonts.json`.
 
 Geometri gunung rekaan pada tur 3D dibentuk oleh kode lokal proyek. Ringkasan istilah edukasi merujuk pada glosarium Volcano Hazards Program USGS: https://www.usgs.gov/glossary/volcano-hazards-program-glossary. Model tidak menggunakan elevasi atau zona bahaya gunung nyata.
+
+Ikon Solar Linear yang dipakai di Flutter berasal dari Solar Icon Set oleh 480 Design. Artwork dikonversi menjadi outline font dan disertakan sesuai CC BY 4.0. Sumber: https://solar-icons.dev/ dan https://www.figma.com/community/file/1166831539721848736. Lisensi: https://creativecommons.org/licenses/by/4.0/.

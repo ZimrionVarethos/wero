@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../routing/app_router.dart';
 import '../../theme/app_colors.dart';
@@ -60,7 +61,7 @@ class LoginScreen extends StatelessWidget {
                             ),
                             onPressed: () => context.go(AppRoutes.onboarding),
                             icon: const Icon(
-                              Icons.arrow_back_rounded,
+                              WeroIcons.arrow_back_rounded,
                               size: 18,
                             ),
                             label: const Text('Pembuka'),

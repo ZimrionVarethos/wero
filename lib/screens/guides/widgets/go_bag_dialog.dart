@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/guide_providers.dart';
 import '../../../services/offline_guide_service.dart';
@@ -53,7 +54,7 @@ class GoBagDialog extends ConsumerWidget {
               Row(
                 children: [
                   const Icon(
-                    Icons.backpack_rounded,
+                    WeroIcons.backpack_rounded,
                     color: AppColors.accentOrange,
                     size: 24,
                   ),

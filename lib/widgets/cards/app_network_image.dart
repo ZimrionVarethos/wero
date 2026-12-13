@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -10,7 +11,7 @@ class AppNetworkImage extends StatelessWidget {
     this.aspectRatio = 16 / 9,
     this.borderRadius = AppRadius.card,
     this.fit = BoxFit.cover,
-    this.fallbackIcon = Icons.image_not_supported_outlined,
+    this.fallbackIcon = WeroIcons.image_not_supported_outlined,
     this.height,
     this.width,
   });

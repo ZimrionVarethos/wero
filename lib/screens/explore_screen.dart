@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/operations_providers.dart';
 import '../models/disaster_event.dart';
@@ -47,7 +48,7 @@ class ExploreScreen extends ConsumerWidget {
               eyebrow: 'Jelajah Wero',
               title: 'Baca kabar.\nKenali lingkungan.',
               description: 'Laporan bersumber dan ruang belajar untuk membantu warga bersiap.',
-              icon: Icons.explore_outlined,
+              icon: WeroIcons.explore_outlined,
             ),
             const SizedBox(height: AppSpacing.lg),
             _sectionHeading(
@@ -379,7 +380,7 @@ class _BulletinDetails extends StatelessWidget {
                 width: double.infinity,
                 child: WeroSecondaryButton(
                   label: 'Buka laporan sumber',
-                  icon: Icons.open_in_new_rounded,
+                  icon: WeroIcons.open_in_new_rounded,
                   onPressed: () => _openSource(context, event.sourceUrl!),
                 ),
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -51,7 +52,7 @@ class MapZoomControls extends StatelessWidget {
                     minHeight: 44,
                   ),
                   icon: const Icon(
-                    Icons.add_rounded,
+                    WeroIcons.add_rounded,
                     color: AppColors.navy,
                     size: 20,
                   ),
@@ -68,7 +69,7 @@ class MapZoomControls extends StatelessWidget {
                     minHeight: 44,
                   ),
                   icon: const Icon(
-                    Icons.remove_rounded,
+                    WeroIcons.remove_rounded,
                     color: AppColors.navy,
                     size: 20,
                   ),

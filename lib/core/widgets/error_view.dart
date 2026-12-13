@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -10,7 +11,7 @@ class ErrorStateView extends StatelessWidget {
     required this.message,
     this.title = 'Terjadi Kendala',
     this.onRetry,
-    this.icon = Icons.error_outline_rounded,
+    this.icon = WeroIcons.error_outline_rounded,
     this.retryLabel = 'Coba Lagi',
   });
 
@@ -47,7 +48,7 @@ class ErrorStateView extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded, size: 18),
+                icon: const Icon(WeroIcons.refresh_rounded, size: 18),
                 label: Text(retryLabel),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primaryNavy,

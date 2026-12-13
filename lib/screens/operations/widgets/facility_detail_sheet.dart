@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/evacuation_point.dart';
 import '../../../theme/app_colors.dart';
@@ -89,7 +90,7 @@ class FacilityDetailSheet extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                   icon: const Icon(
-                    Icons.edit_note_rounded,
+                    WeroIcons.edit_note_rounded,
                     color: AppColors.chartBlue,
                     size: 22,
                   ),
@@ -112,7 +113,7 @@ class FacilityDetailSheet extends StatelessWidget {
             Row(
               children: [
                 const Icon(
-                  Icons.location_on_outlined,
+                  WeroIcons.location_on_outlined,
                   size: 16,
                   color: AppColors.textSecondary,
                 ),
@@ -157,7 +158,7 @@ class FacilityDetailSheet extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
               icon: const Icon(
-                Icons.directions_walk_rounded,
+                WeroIcons.directions_walk_rounded,
                 color: Colors.white,
               ),
               label: const Text(

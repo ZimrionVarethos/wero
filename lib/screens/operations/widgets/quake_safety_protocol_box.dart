@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -22,7 +23,7 @@ class QuakeSafetyProtocolBox extends StatelessWidget {
           Row(
             children: [
               const Icon(
-                Icons.health_and_safety_rounded,
+                WeroIcons.health_and_safety_rounded,
                 size: 18,
                 color: AppColors.chartBlue,
               ),

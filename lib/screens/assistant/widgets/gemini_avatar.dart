@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 class GeminiAvatar extends StatelessWidget {
   const GeminiAvatar({super.key, this.size = 34, this.iconSize = 19});
@@ -21,7 +22,7 @@ class GeminiAvatar extends StatelessWidget {
       ),
       child: Center(
         child: Icon(
-          Icons.auto_awesome_rounded,
+          WeroIcons.auto_awesome_rounded,
           size: iconSize,
           color: Colors.white,
         ),

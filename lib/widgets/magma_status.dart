@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/magma_data.dart';
 import '../theme/app_colors.dart';
@@ -22,8 +23,8 @@ class MagmaTimestamp extends StatelessWidget {
         children: [
           Icon(
             data.stale || data.offline
-                ? Icons.cloud_off_outlined
-                : Icons.schedule_rounded,
+                ? WeroIcons.cloud_off_outlined
+                : WeroIcons.schedule_rounded,
             size: 17,
             color: AppColors.mutedText,
           ),

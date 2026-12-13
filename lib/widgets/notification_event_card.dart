@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/disaster_event.dart';
 import '../theme/app_colors.dart';
@@ -68,7 +69,7 @@ class NotificationEventContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const WeroIconDisc(
-              icon: Icons.notifications_active_outlined,
+              icon: WeroIcons.notifications_active_outlined,
               size: 42,
             ),
             const SizedBox(width: 12),
@@ -120,7 +121,7 @@ class NotificationEventContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Icon(
-              Icons.location_on_outlined,
+              WeroIcons.location_on_outlined,
               size: 16,
               color: AppColors.orange,
             ),
@@ -156,7 +157,7 @@ class NotificationEventContent extends StatelessWidget {
                 ),
               ),
               const Icon(
-                Icons.arrow_forward_rounded,
+                WeroIcons.arrow_forward_rounded,
                 size: 18,
                 color: AppColors.navy,
               ),
@@ -186,7 +187,7 @@ class NotificationDetailView extends StatelessWidget {
       leading: IconButton(
         tooltip: 'Kembali ke notifikasi',
         onPressed: onClose,
-        icon: const Icon(Icons.arrow_back_rounded),
+        icon: const Icon(WeroIcons.arrow_back_rounded),
       ),
     ),
     body: SingleChildScrollView(
@@ -204,7 +205,7 @@ class NotificationDetailView extends StatelessWidget {
               const SizedBox(height: 20),
               FilledButton.icon(
                 onPressed: onOpenMap,
-                icon: const Icon(Icons.map_outlined),
+                icon: const Icon(WeroIcons.map_outlined),
                 label: const Text('Buka peta bantuan'),
               ),
               const SizedBox(height: 10),

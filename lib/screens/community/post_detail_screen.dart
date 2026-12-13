@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/community_providers.dart';
 import '../../core/providers/supabase_providers.dart';
@@ -98,13 +99,13 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.delete_outline, color: AppColors.awas),
+                  : const Icon(WeroIcons.delete_outline, color: AppColors.awas),
               tooltip: 'Hapus Postingan',
               onPressed: _isDeleting ? null : _confirmDelete,
             )
           else
             IconButton(
-              icon: const Icon(Icons.flag_outlined, color: AppColors.navy),
+              icon: const Icon(WeroIcons.flag_outlined, color: AppColors.navy),
               tooltip: 'Laporkan Konten',
               onPressed: _openReportDialog,
             ),
@@ -127,7 +128,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                 child: Row(
                   children: [
                     const Icon(
-                      Icons.shield_outlined,
+                      WeroIcons.shield_outlined,
                       color: AppColors.orange,
                       size: 20,
                     ),
@@ -265,7 +266,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                 color: AppColors.canvas,
                 child: const Center(
                   child: Icon(
-                    Icons.broken_image_outlined,
+                    WeroIcons.broken_image_outlined,
                     color: AppColors.muted,
                   ),
                 ),

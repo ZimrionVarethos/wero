@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/magma_providers.dart';
 import '../../../theme/app_colors.dart';
@@ -34,7 +35,7 @@ class ConditionSummaryBanner extends ConsumerWidget {
                   border: Border.all(color: AppColors.navy, width: 1),
                 ),
                 child: const Icon(
-                  Icons.volcano_outlined,
+                  WeroIcons.volcano_outlined,
                   color: AppColors.orange,
                   size: 18,
                 ),

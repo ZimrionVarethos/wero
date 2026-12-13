@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/community_post.dart';
 import '../../../routing/app_router.dart';
@@ -57,7 +58,7 @@ class LocalCommunitySection extends StatelessWidget {
           width: double.infinity,
           child: WeroSecondaryButton(
             label: 'Buka ruang komunitas',
-            icon: Icons.arrow_forward_rounded,
+            icon: WeroIcons.arrow_forward_rounded,
             onPressed: () => context.go(AppRoutes.community),
           ),
         ),
@@ -80,7 +81,7 @@ class LocalCommunitySection extends StatelessWidget {
                 border: Border.all(color: AppColors.line),
               ),
               child: const Icon(
-                Icons.forum_outlined,
+                WeroIcons.forum_outlined,
                 size: 22,
                 color: AppColors.muted,
               ),

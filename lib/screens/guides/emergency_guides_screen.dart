@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/guide_providers.dart';
 import '../../models/emergency_guide.dart';
@@ -91,7 +92,7 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
         child: Row(
           children: [
             const WeroIconDisc(
-              icon: Icons.backpack_outlined,
+              icon: WeroIcons.backpack_outlined,
               peach: true,
               size: 44,
               iconSize: 21,
@@ -114,7 +115,7 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
               ),
             ),
             const Icon(
-              Icons.chevron_right_rounded,
+              WeroIcons.chevron_right_rounded,
               color: AppColors.navy,
               size: 22,
             ),

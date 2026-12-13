@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/auth_providers.dart';
 import '../../core/providers/community_providers.dart';
@@ -174,7 +175,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
               const SizedBox(height: AppSpacing.lg),
               AtlasPrimaryButton(
                 label: _isPublishing ? 'Menerbitkan…' : 'Terbitkan Kabar',
-                icon: Icons.send_rounded,
+                icon: WeroIcons.send_rounded,
                 onPressed: _isPublishing ? null : _publish,
               ),
             ],

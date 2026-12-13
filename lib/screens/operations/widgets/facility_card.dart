@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/evacuation_point.dart';
 import '../../../theme/app_colors.dart';
@@ -15,11 +16,11 @@ class FacilityCard extends StatelessWidget {
 
   IconData get _kindIcon {
     return switch (point.kind) {
-      'SHELTER' => Icons.night_shelter_outlined,
-      'HEALTH' => Icons.local_hospital_outlined,
-      'ASSEMBLY' => Icons.groups_outlined,
-      'WATER' => Icons.water_drop_outlined,
-      _ => Icons.place_outlined,
+      'SHELTER' => WeroIcons.night_shelter_outlined,
+      'HEALTH' => WeroIcons.local_hospital_outlined,
+      'ASSEMBLY' => WeroIcons.groups_outlined,
+      'WATER' => WeroIcons.water_drop_outlined,
+      _ => WeroIcons.place_outlined,
     };
   }
 
@@ -93,7 +94,7 @@ class FacilityCard extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(
-                        Icons.location_on_outlined,
+                        WeroIcons.location_on_outlined,
                         size: 14,
                         color: AppColors.muted,
                       ),
@@ -116,7 +117,7 @@ class FacilityCard extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 10),
             child: Icon(
-              Icons.chevron_right_rounded,
+              WeroIcons.chevron_right_rounded,
               color: AppColors.navy,
               size: 22,
             ),

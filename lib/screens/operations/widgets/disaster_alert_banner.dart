@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/disaster_event.dart';
 import '../../../theme/app_colors.dart';
@@ -94,7 +95,7 @@ class DisasterAlertBanner extends StatelessWidget {
                   ),
                 ),
                 const Icon(
-                  Icons.chevron_right_rounded,
+                  WeroIcons.chevron_right_rounded,
                   size: 20,
                   color: AppColors.textSecondary,
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -65,8 +66,8 @@ class PostThumbnail extends StatelessWidget {
                   ),
                   child: Icon(
                     hasHazard
-                        ? Icons.warning_amber_rounded
-                        : Icons.newspaper_rounded,
+                        ? WeroIcons.warning_amber_rounded
+                        : WeroIcons.newspaper_rounded,
                     color: AppColors.chartBlue,
                     size: 24,
                   ),
@@ -82,7 +83,7 @@ class PostThumbnail extends StatelessWidget {
               ],
             ),
             const Icon(
-              Icons.chevron_right_rounded,
+              WeroIcons.chevron_right_rounded,
               color: AppColors.textSecondary,
               size: 20,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../data/emergency_hotlines_data.dart';
 import '../../../theme/app_colors.dart';
@@ -72,7 +73,7 @@ class EmergencyHotlineTile extends StatelessWidget {
           IconButton(
             tooltip: 'Hubungi Hotline',
             icon: const Icon(
-              Icons.phone_in_talk_rounded,
+              WeroIcons.phone_in_talk_rounded,
               color: AppColors.chartRed,
             ),
             onPressed: onCall,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/evacuation_point.dart';
 import '../../../theme/app_colors.dart';
@@ -53,7 +54,7 @@ class ActiveRouteBanner extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                Icons.directions_walk_rounded,
+                WeroIcons.directions_walk_rounded,
                 color: AppColors.chartBlue,
                 size: 20,
               ),
@@ -84,7 +85,7 @@ class ActiveRouteBanner extends StatelessWidget {
               ),
             ),
             IconButton(
-              icon: const Icon(Icons.close_rounded, size: 20),
+              icon: const Icon(WeroIcons.close_rounded, size: 20),
               onPressed: onClearRoute,
               tooltip: 'Tutup Rute',
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../theme/app_colors.dart';
 
@@ -79,10 +80,10 @@ class ModerationAction {
 
   IconData get actionIcon {
     return switch (action) {
-      'APPROVE_RESTORE' => Icons.check_circle_outline_rounded,
-      'REMOVE_TAKEDOWN' => Icons.block_rounded,
-      'DISMISS_REPORTS' => Icons.done_all_rounded,
-      _ => Icons.shield_outlined,
+      'APPROVE_RESTORE' => WeroIcons.check_circle_outline_rounded,
+      'REMOVE_TAKEDOWN' => WeroIcons.block_rounded,
+      'DISMISS_REPORTS' => WeroIcons.done_all_rounded,
+      _ => WeroIcons.shield_outlined,
     };
   }
 }

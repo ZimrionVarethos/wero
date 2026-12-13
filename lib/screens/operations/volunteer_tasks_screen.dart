@@ -10,6 +10,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 import 'package:http/http.dart' as http;
 
 import '../../core/config/app_config.dart';
@@ -120,7 +121,7 @@ class _VolunteerTasksScreenState extends ConsumerState<VolunteerTasksScreen> {
             eyebrow: 'Koordinasi posko',
             title: 'Bergerak bersama,\nbantu dengan jelas.',
             description: 'Tawaran, penerimaan, keberangkatan, dan kedatangan adalah tahap yang berbeda.',
-            icon: Icons.volunteer_activism_outlined,
+            icon: WeroIcons.volunteer_activism_outlined,
           ),
           const SizedBox(height: 18),
           if (_error != null)
@@ -149,7 +150,7 @@ class _VolunteerTasksScreenState extends ConsumerState<VolunteerTasksScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.assignment_outlined),
+                        const Icon(WeroIcons.assignment_outlined),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(switch (task['status']) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
@@ -63,7 +64,7 @@ class DisasterHistoryTile extends StatelessWidget {
               ),
             ),
             const Icon(
-              Icons.chevron_right_rounded,
+              WeroIcons.chevron_right_rounded,
               size: 21,
               color: AppColors.navy,
             ),

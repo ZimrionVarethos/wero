@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/statistic.dart';
 import '../theme/app_colors.dart';
@@ -19,21 +20,21 @@ final List<StatisticItem> statisticItems = [
   StatisticItem(
     label: 'Training',
     value: '4.5 hours',
-    iconData: Icons.fitness_center_rounded,
+    iconData: WeroIcons.fitness_center_rounded,
     iconColor: AppColors.chartGreen,
     iconBackground: AppColors.softGreen,
   ),
   StatisticItem(
     label: 'Steps',
     value: '24 km per week',
-    iconData: Icons.directions_walk_rounded,
+    iconData: WeroIcons.directions_walk_rounded,
     iconColor: AppColors.chartRed,
     iconBackground: AppColors.softRed,
   ),
   StatisticItem(
     label: 'Calories',
     value: '6215 calories burned',
-    iconData: Icons.local_fire_department_rounded,
+    iconData: WeroIcons.local_fire_department_rounded,
     iconColor: AppColors.chartBlue,
     iconBackground: AppColors.softBlue,
   ),

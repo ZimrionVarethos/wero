@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/evacuation_point.dart';
 import '../../../services/evacuation_cache_service.dart';
@@ -126,7 +127,7 @@ class _OfflineMapDownloadDialogState extends State<OfflineMapDownloadDialog> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
-                    Icons.download_for_offline_rounded,
+                    WeroIcons.download_for_offline_rounded,
                     color: AppColors.accentOrange,
                     size: 26,
                   ),

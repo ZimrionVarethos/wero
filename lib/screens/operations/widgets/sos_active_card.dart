@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/operations_providers.dart';
 import '../../../models/sos_event.dart';
@@ -37,7 +38,7 @@ class SosActiveCard extends ConsumerWidget {
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.warning_amber_rounded,
+                  WeroIcons.warning_amber_rounded,
                   color: Colors.white,
                   size: 20,
                 ),
@@ -97,7 +98,7 @@ class SosActiveCard extends ConsumerWidget {
                     ),
                   ),
                   icon: const Icon(
-                    Icons.check_circle_outline,
+                    WeroIcons.check_circle_outline,
                     color: Colors.white,
                     size: 16,
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -29,13 +30,13 @@ class ScopeSelector extends StatelessWidget {
           _buildItem(
             label: 'Lokal',
             scope: 'LOCAL',
-            icon: Icons.location_on_outlined,
+            icon: WeroIcons.location_on_outlined,
           ),
           const SizedBox(width: AppSpacing.xs),
           _buildItem(
             label: 'Nasional',
             scope: 'NATIONAL',
-            icon: Icons.public_outlined,
+            icon: WeroIcons.public_outlined,
           ),
         ],
       ),

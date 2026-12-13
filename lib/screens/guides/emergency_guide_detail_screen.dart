@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/config/app_config.dart';
 import '../../models/emergency_guide.dart';
@@ -68,7 +69,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
                 Uri.parse(source.url),
                 mode: LaunchMode.externalApplication,
               ),
-              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              icon: const Icon(WeroIcons.open_in_new_rounded, size: 16),
               label: Text(source.label),
             ),
           if (guide.learningSlug != null)
@@ -79,7 +80,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
                 ),
                 mode: LaunchMode.externalApplication,
               ),
-              icon: const Icon(Icons.quiz_outlined, size: 18),
+              icon: const Icon(WeroIcons.quiz_outlined, size: 18),
               label: const Text('Latihan pemahaman di web'),
             ),
           const SizedBox(height: 6),
@@ -117,7 +118,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
-                      Icons.offline_pin_outlined,
+                      WeroIcons.offline_pin_outlined,
                       size: 14,
                       color: AppColors.orange,
                     ),
@@ -149,7 +150,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
           Row(
             children: [
               const WeroIconDisc(
-                icon: Icons.phone_in_talk_outlined,
+                icon: WeroIcons.phone_in_talk_outlined,
                 peach: true,
                 size: 36,
                 iconSize: 18,
@@ -182,7 +183,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(
-                  Icons.call_outlined,
+                  WeroIcons.call_outlined,
                   size: 16,
                   color: AppColors.orange,
                 ),
@@ -205,7 +206,7 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
             Row(
               children: [
                 const Icon(
-                  Icons.check_circle_outline_rounded,
+                  WeroIcons.check_circle_outline_rounded,
                   size: 19,
                   color: AppColors.orange,
                 ),

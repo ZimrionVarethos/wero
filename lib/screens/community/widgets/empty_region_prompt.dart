@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
@@ -23,7 +24,7 @@ class EmptyRegionPrompt extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const WeroIconDisc(
-                icon: Icons.location_on_outlined,
+                icon: WeroIcons.location_on_outlined,
                 peach: true,
                 size: 52,
                 iconSize: 24,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/auth_providers.dart';
 import '../../core/providers/community_providers.dart';
@@ -98,7 +99,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
-                        Icons.edit_outlined,
+                        WeroIcons.edit_outlined,
                         color: AppColors.orange,
                         size: 18,
                       ),
@@ -131,7 +132,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
       alignment: Alignment.center,
       children: [
         IconButton(
-          icon: const Icon(Icons.tune_rounded, size: 21),
+          icon: const Icon(WeroIcons.tune_rounded, size: 21),
           color: AppColors.navy,
           tooltip: 'Filter Berita & Kategori',
           onPressed: () => CommunityFilterSheet.show(context),
@@ -197,7 +198,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
         child: Row(
           children: [
             const Icon(
-              Icons.cloud_off_outlined,
+              WeroIcons.cloud_off_outlined,
               size: 16,
               color: AppColors.orange,
             ),

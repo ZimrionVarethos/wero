@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/auth_providers.dart';
 import '../../../core/providers/community_providers.dart';
@@ -102,7 +103,7 @@ class _CommunityFilterSheetState extends ConsumerState<CommunityFilterSheet> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close_rounded, size: 22),
+                  icon: const Icon(WeroIcons.close_rounded, size: 22),
                   color: AppColors.mutedText,
                   tooltip: 'Tutup',
                   onPressed: () => Navigator.pop(context),
@@ -136,7 +137,7 @@ class _CommunityFilterSheetState extends ConsumerState<CommunityFilterSheet> {
                           child: _buildScopeOption(
                             label: 'Lokal',
                             description: regionName,
-                            icon: Icons.location_on_rounded,
+                            icon: WeroIcons.location_on_rounded,
                             isSelected: _selectedScope == 'LOCAL',
                             onTap: () =>
                                 setState(() => _selectedScope = 'LOCAL'),
@@ -147,7 +148,7 @@ class _CommunityFilterSheetState extends ConsumerState<CommunityFilterSheet> {
                           child: _buildScopeOption(
                             label: 'Nasional',
                             description: 'Seluruh Indonesia',
-                            icon: Icons.public_rounded,
+                            icon: WeroIcons.public_rounded,
                             isSelected: _selectedScope == 'NATIONAL',
                             onTap: () =>
                                 setState(() => _selectedScope = 'NATIONAL'),

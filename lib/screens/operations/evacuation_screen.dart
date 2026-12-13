@@ -3,6 +3,7 @@ import '../../widgets/atlas_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/operations_providers.dart';
 import '../../core/providers/supabase_providers.dart';
@@ -155,7 +156,7 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
           IconButton(
             tooltip: 'Simpan Data Posko Offline',
             icon: const Icon(
-              Icons.download_for_offline_outlined,
+              WeroIcons.download_for_offline_outlined,
               color: AppColors.navy,
             ),
             onPressed: () {
@@ -167,7 +168,7 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
             IconButton(
               tooltip: 'Tambah Posko Baru (Petugas)',
               icon: const Icon(
-                Icons.add_location_alt_outlined,
+                WeroIcons.add_location_alt_outlined,
                 color: AppColors.navy,
               ),
               onPressed: () => AdminFacilityDialog.show(
@@ -179,8 +180,8 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
             tooltip: _isMapView ? 'Tampilan Daftar' : 'Tampilan Peta',
             icon: Icon(
               _isMapView
-                  ? Icons.format_list_bulleted_rounded
-                  : Icons.map_rounded,
+                  ? WeroIcons.format_list_bulleted_rounded
+                  : WeroIcons.map_rounded,
               color: AppColors.primaryNavy,
             ),
             onPressed: () => setState(() => _isMapView = !_isMapView),
@@ -192,7 +193,7 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
               backgroundColor: AppColors.accentOrange,
               smallSize: 8,
               child: Icon(
-                Icons.tune_rounded,
+                WeroIcons.tune_rounded,
                 color: _selectedKind != null
                     ? AppColors.accentOrange
                     : AppColors.primaryNavy,

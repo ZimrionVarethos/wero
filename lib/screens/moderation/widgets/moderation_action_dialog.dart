@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -56,8 +57,8 @@ class _ModerationActionDialogState extends State<ModerationActionDialog> {
         children: [
           Icon(
             widget.isApprove
-                ? Icons.check_circle_outline_rounded
-                : Icons.block_rounded,
+                ? WeroIcons.check_circle_outline_rounded
+                : WeroIcons.block_rounded,
             color: actionColor,
           ),
           const SizedBox(width: AppSpacing.sm),

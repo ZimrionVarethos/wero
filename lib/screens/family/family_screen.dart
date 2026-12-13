@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/errors/app_exceptions.dart';
 import '../../core/providers/family_providers.dart';
@@ -130,7 +131,7 @@ class _FamilyScreenState extends ConsumerState<FamilyScreen>
           ? FloatingActionButton.extended(
               onPressed: () => AddContactDialog.show(context),
               backgroundColor: AppColors.navy,
-              icon: const Icon(Icons.person_add_outlined, color: Colors.white),
+              icon: const Icon(WeroIcons.person_add_outlined, color: Colors.white),
               label: const Text(
                 'Tambah kerabat',
                 style: TextStyle(color: Colors.white),
@@ -259,7 +260,7 @@ class _FamilyScreenState extends ConsumerState<FamilyScreen>
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: _createCheckin,
-                icon: const Icon(Icons.edit_note_rounded),
+                icon: const Icon(WeroIcons.edit_note_rounded),
                 label: const Text('Catat kondisi saya'),
               ),
               const SizedBox(height: 10),

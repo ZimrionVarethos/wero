@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/errors/app_exceptions.dart';
 import '../../core/providers/auth_providers.dart';
@@ -152,7 +153,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           IconButton(
                             tooltip: 'Ubah nama tampilan',
                             icon: const Icon(
-                              Icons.edit_outlined,
+                              WeroIcons.edit_outlined,
                               size: 18,
                               color: AppColors.navy,
                             ),
@@ -203,7 +204,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 child: Row(
                   children: [
                     const WeroIconDisc(
-                      icon: Icons.place_outlined,
+                      icon: WeroIcons.place_outlined,
                       peach: true,
                     ),
                     const SizedBox(width: AppSpacing.md),
@@ -228,7 +229,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       )
                     else
                       const Icon(
-                        Icons.chevron_right_rounded,
+                        WeroIcons.chevron_right_rounded,
                         color: AppColors.navy,
                       ),
                   ],
@@ -262,7 +263,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: Row(
               children: [
                 const WeroIconDisc(
-                  icon: Icons.family_restroom_rounded,
+                  icon: WeroIcons.family_restroom_rounded,
                   peach: false,
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -280,7 +281,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                 ),
                 const Icon(
-                  Icons.chevron_right_rounded,
+                  WeroIcons.chevron_right_rounded,
                   color: AppColors.navy,
                 ),
               ],
@@ -295,7 +296,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           else
             WeroSecondaryButton(
               label: 'Keluar dari Akun',
-              icon: Icons.logout_rounded,
+              icon: WeroIcons.logout_rounded,
               onPressed: () async {
                 await ref.read(authServiceProvider).signOut();
                 ref.invalidate(userProfileProvider);

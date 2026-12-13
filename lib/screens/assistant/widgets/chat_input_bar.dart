@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -45,7 +46,7 @@ class ChatInputBar extends StatelessWidget {
           ),
           IconButton(
             icon: Icon(
-              Icons.send_rounded,
+              WeroIcons.send_rounded,
               color: isGenerating
                   ? AppColors.textSecondary
                   : AppColors.chartBlue,

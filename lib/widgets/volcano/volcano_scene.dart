@@ -1,6 +1,7 @@
 import 'volcano_painters.dart';
 
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../theme/app_colors.dart';
 import 'volcano_geometry.dart';
@@ -170,12 +171,12 @@ class _VolcanoSceneState extends State<VolcanoScene>
                         IconButton(
                           tooltip: 'Putar ke kiri',
                           onPressed: () => setState(() => _yaw -= .3),
-                          icon: const Icon(Icons.rotate_left_rounded),
+                          icon: const Icon(WeroIcons.rotate_left_rounded),
                         ),
                         IconButton(
                           tooltip: 'Putar ke kanan',
                           onPressed: () => setState(() => _yaw += .3),
-                          icon: const Icon(Icons.rotate_right_rounded),
+                          icon: const Icon(WeroIcons.rotate_right_rounded),
                         ),
                         IconButton(
                           tooltip: 'Perkecil model',
@@ -184,7 +185,7 @@ class _VolcanoSceneState extends State<VolcanoScene>
                               : () => setState(
                                   () => _zoom = (_zoom - .2).clamp(.7, 2.0),
                                 ),
-                          icon: const Icon(Icons.remove_rounded),
+                          icon: const Icon(WeroIcons.remove_rounded),
                         ),
                         IconButton(
                           tooltip: 'Perbesar model',
@@ -193,12 +194,12 @@ class _VolcanoSceneState extends State<VolcanoScene>
                               : () => setState(
                                   () => _zoom = (_zoom + .2).clamp(.7, 2.0),
                                 ),
-                          icon: const Icon(Icons.add_rounded),
+                          icon: const Icon(WeroIcons.add_rounded),
                         ),
                         IconButton(
                           tooltip: 'Atur ulang tampilan',
                           onPressed: _reset,
-                          icon: const Icon(Icons.restart_alt_rounded),
+                          icon: const Icon(WeroIcons.restart_alt_rounded),
                         ),
                         if ([2, 3, 4].contains(widget.stop))
                           IconButton(
@@ -215,8 +216,8 @@ class _VolcanoSceneState extends State<VolcanoScene>
                                   }),
                             icon: Icon(
                               _playing
-                                  ? Icons.pause_rounded
-                                  : Icons.play_arrow_rounded,
+                                  ? WeroIcons.pause_rounded
+                                  : WeroIcons.play_arrow_rounded,
                             ),
                           ),
                       ].map((control) => Expanded(child: control)).toList(),

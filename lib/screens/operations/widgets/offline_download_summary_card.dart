@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -28,19 +29,19 @@ class OfflineDownloadSummaryCard extends StatelessWidget {
       child: Column(
         children: [
           _buildItemRow(
-            Icons.my_location_rounded,
+            WeroIcons.my_location_rounded,
             'Cakupan Wilayah',
             'Titik yang tersedia pada daftar saat disimpan',
           ),
           const SizedBox(height: 8),
           _buildItemRow(
-            Icons.shield_outlined,
+            WeroIcons.shield_outlined,
             'Data Posko Tersimpan',
             '$shelterCount Fasilitas & Shelter',
           ),
           const SizedBox(height: 8),
           _buildItemRow(
-            Icons.sd_storage_outlined,
+            WeroIcons.sd_storage_outlined,
             'Isi tersimpan',
             'Metadata titik; tidak termasuk tile peta',
           ),
@@ -49,7 +50,7 @@ class OfflineDownloadSummaryCard extends StatelessWidget {
             Row(
               children: [
                 const Icon(
-                  Icons.check_circle_rounded,
+                  WeroIcons.check_circle_rounded,
                   size: 16,
                   color: AppColors.siaga,
                 ),

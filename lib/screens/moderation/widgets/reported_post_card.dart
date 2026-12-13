@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/community_report.dart';
 import '../../../theme/app_colors.dart';
@@ -53,7 +54,7 @@ class ReportedPostCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
-                      Icons.warning_amber_rounded,
+                      WeroIcons.warning_amber_rounded,
                       size: 13,
                       color: AppColors.accentOrange,
                     ),
@@ -105,7 +106,7 @@ class ReportedPostCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Icon(
-                    Icons.info_outline,
+                    WeroIcons.info_outline,
                     size: 14,
                     color: AppColors.chartBlue,
                   ),
@@ -143,7 +144,7 @@ class ReportedPostCard extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     icon: const Icon(
-                      Icons.check_circle_outline_rounded,
+                      WeroIcons.check_circle_outline_rounded,
                       size: 16,
                     ),
                     label: const Text('Pulihkan'),
@@ -161,7 +162,7 @@ class ReportedPostCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: ElevatedButton.icon(
-                    icon: const Icon(Icons.block_rounded, size: 16),
+                    icon: const Icon(WeroIcons.block_rounded, size: 16),
                     label: const Text('Takedown'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.chartRed,

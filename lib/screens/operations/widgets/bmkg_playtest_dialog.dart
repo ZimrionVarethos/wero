@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../../core/providers/bmkg_providers.dart';
 import '../../../../routing/app_router.dart';
@@ -206,7 +207,7 @@ class _BmkgPlaytestDialogState extends ConsumerState<BmkgPlaytestDialog> {
               ),
             ),
             icon: Icon(
-              _isPlaying ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+              _isPlaying ? WeroIcons.volume_off_rounded : WeroIcons.volume_up_rounded,
               color: Colors.white,
             ),
             label: Text(
@@ -230,7 +231,7 @@ class _BmkgPlaytestDialogState extends ConsumerState<BmkgPlaytestDialog> {
               Navigator.pop(context);
               context.push(AppRoutes.evacuation);
             },
-            icon: const Icon(Icons.near_me_outlined, size: 18),
+            icon: const Icon(WeroIcons.near_me_outlined, size: 18),
             label: const Text('Buka Peta Jalur Evakuasi'),
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/map_configuration.dart';
 import '../../../theme/app_colors.dart';
@@ -8,10 +9,10 @@ import '../../../widgets/atlas_scaffold.dart';
 export '../../../models/map_configuration.dart' show EvacuationMapStyle;
 
 IconData mapStyleIcon(EvacuationMapStyle style) => switch (style) {
-  EvacuationMapStyle.openStreetMap => Icons.public_outlined,
-  EvacuationMapStyle.satellite => Icons.satellite_alt_outlined,
-  EvacuationMapStyle.streets => Icons.map_outlined,
-  EvacuationMapStyle.outdoors => Icons.terrain_outlined,
+  EvacuationMapStyle.openStreetMap => WeroIcons.public_outlined,
+  EvacuationMapStyle.satellite => WeroIcons.satellite_alt_outlined,
+  EvacuationMapStyle.streets => WeroIcons.map_outlined,
+  EvacuationMapStyle.outdoors => WeroIcons.terrain_outlined,
 };
 
 class MapLayerButton extends StatelessWidget {
@@ -70,7 +71,7 @@ class MapLayerButton extends StatelessWidget {
             ),
             if (selected)
               const Icon(
-                Icons.check_circle_rounded,
+                WeroIcons.check_circle_rounded,
                 size: 18,
                 color: AppColors.navy,
               ),
@@ -103,7 +104,7 @@ class MapLayerButton extends StatelessWidget {
             EvacuationMapStyle.streets => 'Jalan',
             EvacuationMapStyle.outdoors => 'Topografi',
           }, style: AppTextStyles.label.copyWith(fontSize: 12)),
-          const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
+          const Icon(WeroIcons.keyboard_arrow_down_rounded, size: 18),
         ],
       ),
     ),

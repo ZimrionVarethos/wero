@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/magma_providers.dart';
 import '../../theme/app_colors.dart';
@@ -127,7 +128,7 @@ class MagmaReports extends ConsumerWidget {
                             Uri.parse(report['sourceUrl'] as String),
                             mode: LaunchMode.externalApplication,
                           ),
-                          icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                          icon: const Icon(WeroIcons.open_in_new_rounded, size: 16),
                           label: const Text('Buka laporan asli'),
                         ),
                       Wrap(

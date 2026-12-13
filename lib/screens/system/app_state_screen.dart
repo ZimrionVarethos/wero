@@ -2,6 +2,7 @@ import '../../widgets/atlas_scaffold.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../services/evacuation_cache_service.dart';
 import '../../theme/app_colors.dart';
@@ -184,7 +185,7 @@ class _RecoveryIllustration extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
-                      Icons.wifi_off_rounded,
+                      WeroIcons.wifi_off_rounded,
                       color: AppColors.primaryNavy,
                     ),
                     const SizedBox(width: AppSpacing.xs),
@@ -252,7 +253,7 @@ class _NotFoundActions extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           OutlinedButton.icon(
             onPressed: () => context.pop(),
-            icon: const Icon(Icons.arrow_back_rounded),
+            icon: const Icon(WeroIcons.arrow_back_rounded),
             label: const Text('Kembali'),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.primaryNavy,
@@ -295,7 +296,7 @@ class _OfflineActions extends StatelessWidget {
             if (snapshot.data != true) return const SizedBox.shrink();
             return OutlinedButton.icon(
               onPressed: () => context.go('/evacuation'),
-              icon: const Icon(Icons.map_outlined),
+              icon: const Icon(WeroIcons.map_outlined),
               label: const Text('Buka peta tersimpan'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primaryNavy,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/errors/app_exceptions.dart';
 import '../../../core/providers/auth_providers.dart';
@@ -127,7 +128,7 @@ class _CheckinActionSheetState extends ConsumerState<CheckinActionSheet> {
           children: [
             Row(
               children: [
-                const Icon(Icons.edit_note_rounded, color: AppColors.orange),
+                const Icon(WeroIcons.edit_note_rounded, color: AppColors.orange),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -138,7 +139,7 @@ class _CheckinActionSheetState extends ConsumerState<CheckinActionSheet> {
                 IconButton(
                   tooltip: 'Tutup formulir',
                   onPressed: _loading ? null : () => Navigator.pop(context),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(WeroIcons.close),
                 ),
               ],
             ),
@@ -213,7 +214,7 @@ class _CheckinActionSheetState extends ConsumerState<CheckinActionSheet> {
                         color: Colors.white,
                       ),
                     )
-                  : const Icon(Icons.check_rounded),
+                  : const Icon(WeroIcons.check_rounded),
               label: Text(
                 _loading
                     ? 'Menyimpan…'

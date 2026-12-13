@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../models/volcano_tour.dart';
 import '../../theme/app_colors.dart';
@@ -29,7 +30,7 @@ class _VolcanoTourScreenState extends State<VolcanoTourScreen> {
           IconButton(
             tooltip: 'Pantauan MAGMA',
             onPressed: () => context.push('/magma'),
-            icon: const Icon(Icons.volcano_outlined),
+            icon: const Icon(WeroIcons.volcano_outlined),
           ),
         ],
       ),
@@ -145,7 +146,7 @@ class _VolcanoTourScreenState extends State<VolcanoTourScreen> {
                 const SizedBox(height: 10),
                 TextButton.icon(
                   onPressed: () => context.push('/magma'),
-                  icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                  icon: const Icon(WeroIcons.open_in_new_rounded, size: 17),
                   label: const Text('Lihat laporan MAGMA'),
                 ),
               ],
@@ -154,7 +155,7 @@ class _VolcanoTourScreenState extends State<VolcanoTourScreen> {
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: () => context.push('/belajar/gunung-api'),
-            icon: const Icon(Icons.school_outlined, size: 18),
+            icon: const Icon(WeroIcons.school_outlined, size: 18),
             label: const Text('Belajar mitigasi gunung api'),
           ),
           const SizedBox(height: 12),
@@ -165,7 +166,7 @@ class _VolcanoTourScreenState extends State<VolcanoTourScreen> {
               ),
               mode: LaunchMode.externalApplication,
             ),
-            icon: const Icon(Icons.menu_book_outlined, size: 17),
+            icon: const Icon(WeroIcons.menu_book_outlined, size: 17),
             label: const Text('Sumber istilah: USGS'),
           ),
         ],

@@ -16,6 +16,10 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Plus Jakarta Sans',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Solar Icon Set by 480 Design',
+    ], 'Artwork converted to font outlines. Licensed under CC BY 4.0: '
+        'https://creativecommons.org/licenses/by/4.0/');
   });
 
   if (AppConfig.isSupabaseConfigured) {

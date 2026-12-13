@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/bmkg_quake.dart';
 import '../../../routing/app_router.dart';
@@ -79,7 +80,7 @@ class BmkgAlertDetailSheet extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(WeroIcons.close_rounded),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -110,8 +111,8 @@ class BmkgAlertDetailSheet extends StatelessWidget {
                   children: [
                     Icon(
                       quake.isTsunamiPotential
-                          ? Icons.warning_rounded
-                          : Icons.check_circle_outline_rounded,
+                          ? WeroIcons.warning_rounded
+                          : WeroIcons.check_circle_outline_rounded,
                       color: quake.isTsunamiPotential
                           ? AppColors.chartRed
                           : AppColors.chartGreen,
@@ -140,7 +141,7 @@ class BmkgAlertDetailSheet extends StatelessWidget {
                     child: _buildInfoItem(
                       'Kedalaman',
                       quake.kedalaman,
-                      Icons.vertical_align_bottom_rounded,
+                      WeroIcons.vertical_align_bottom_rounded,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -148,7 +149,7 @@ class BmkgAlertDetailSheet extends StatelessWidget {
                     child: _buildInfoItem(
                       'Koordinat',
                       quake.coordinates,
-                      Icons.my_location_rounded,
+                      WeroIcons.my_location_rounded,
                     ),
                   ),
                 ],
@@ -198,7 +199,7 @@ class BmkgAlertDetailSheet extends StatelessWidget {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      icon: const Icon(Icons.family_restroom_rounded, size: 16),
+                      icon: const Icon(WeroIcons.family_restroom_rounded, size: 16),
                       label: const Text('Family Check-in'),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -215,7 +216,7 @@ class BmkgAlertDetailSheet extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: ElevatedButton.icon(
-                      icon: const Icon(Icons.near_me_rounded, size: 16),
+                      icon: const Icon(WeroIcons.near_me_rounded, size: 16),
                       label: const Text('Peta Shelter'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.textPrimary,

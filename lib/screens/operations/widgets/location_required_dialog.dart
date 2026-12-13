@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -25,7 +26,7 @@ class LocationRequiredDialog extends StatelessWidget {
       ),
       title: const Row(
         children: [
-          Icon(Icons.location_off_rounded, color: AppColors.chartRed, size: 26),
+          Icon(WeroIcons.location_off_rounded, color: AppColors.chartRed, size: 26),
           SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(

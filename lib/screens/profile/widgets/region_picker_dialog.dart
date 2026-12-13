@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/region.dart';
 import '../../../services/region_detector_service.dart';
@@ -90,7 +91,7 @@ class _RegionPickerDialogState extends State<RegionPickerDialog> {
                     style: AppTextStyles.sectionTitle,
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, size: 20),
+                    icon: const Icon(WeroIcons.close_rounded, size: 20),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -131,7 +132,7 @@ class _RegionPickerDialogState extends State<RegionPickerDialog> {
                                   ),
                                 )
                               : const Icon(
-                                  Icons.my_location_rounded,
+                                  WeroIcons.my_location_rounded,
                                   color: AppColors.chartBlue,
                                   size: 20,
                                 ),
@@ -160,7 +161,7 @@ class _RegionPickerDialogState extends State<RegionPickerDialog> {
                           ),
                         ),
                         const Icon(
-                          Icons.chevron_right_rounded,
+                          WeroIcons.chevron_right_rounded,
                           color: AppColors.chartBlue,
                         ),
                       ],
@@ -216,7 +217,7 @@ class _RegionPickerDialogState extends State<RegionPickerDialog> {
                       ),
                       trailing: isSelected
                           ? const Icon(
-                              Icons.check_circle_rounded,
+                              WeroIcons.check_circle_rounded,
                               color: AppColors.chartBlue,
                               size: 18,
                             )

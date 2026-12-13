@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/bmkg_quake.dart';
 import '../../../routing/app_router.dart';
@@ -101,7 +102,7 @@ class BmkgLiveWarningCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     const Icon(
-                      Icons.chevron_right_rounded,
+                      WeroIcons.chevron_right_rounded,
                       size: 18,
                       color: AppColors.textSecondary,
                     ),
@@ -123,8 +124,8 @@ class BmkgLiveWarningCard extends StatelessWidget {
                   children: [
                     Icon(
                       quake.isTsunamiPotential
-                          ? Icons.warning_rounded
-                          : Icons.check_circle_outline_rounded,
+                          ? WeroIcons.warning_rounded
+                          : WeroIcons.check_circle_outline_rounded,
                       size: 13,
                       color: quake.isTsunamiPotential
                           ? AppColors.chartRed

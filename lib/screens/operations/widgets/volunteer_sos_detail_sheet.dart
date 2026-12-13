@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/auth_providers.dart';
 import '../../../core/providers/supabase_providers.dart';
@@ -137,7 +138,7 @@ class _VolunteerSosDetailSheetState
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.warning_amber_rounded,
+                  WeroIcons.warning_amber_rounded,
                   color: Colors.white,
                   size: 26,
                 ),
@@ -176,7 +177,7 @@ class _VolunteerSosDetailSheetState
             child: Row(
               children: [
                 const Icon(
-                  Icons.near_me_rounded,
+                  WeroIcons.near_me_rounded,
                   size: 16,
                   color: AppColors.accentOrange,
                 ),
@@ -248,7 +249,7 @@ class _VolunteerSosDetailSheetState
                       ),
                     ),
                     icon: const Icon(
-                      Icons.check_circle_rounded,
+                      WeroIcons.check_circle_rounded,
                       color: Colors.white,
                       size: 18,
                     ),
@@ -294,7 +295,7 @@ class _VolunteerSosDetailSheetState
                   ),
                 ),
                 icon: const Icon(
-                  Icons.health_and_safety_rounded,
+                  WeroIcons.health_and_safety_rounded,
                   color: Colors.white,
                   size: 20,
                 ),

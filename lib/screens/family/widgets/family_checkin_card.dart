@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/family_checkin.dart';
 import '../../../theme/app_colors.dart';
@@ -20,10 +21,10 @@ class FamilyCheckinCard extends StatelessWidget {
       _ => AppColors.navy,
     };
     final icon = switch (checkin.status) {
-      'SAFE' => Icons.check_circle_outline,
-      'EVACUATING' => Icons.directions_walk,
-      'NEED_HELP' => Icons.help_outline,
-      _ => Icons.info_outline,
+      'SAFE' => WeroIcons.check_circle_outline,
+      'EVACUATING' => WeroIcons.directions_walk,
+      'NEED_HELP' => WeroIcons.help_outline,
+      _ => WeroIcons.info_outline,
     };
     return AppCard(
       child: Column(
@@ -69,7 +70,7 @@ class FamilyCheckinCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 10),
               child: OutlinedButton.icon(
                 onPressed: onShare,
-                icon: const Icon(Icons.visibility_outlined, size: 18),
+                icon: const Icon(WeroIcons.visibility_outlined, size: 18),
                 label: const Text('Pratinjau & bagikan'),
               ),
             ),

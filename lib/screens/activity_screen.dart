@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/auth_providers.dart';
 import '../core/providers/community_providers.dart';
@@ -73,7 +74,7 @@ class ActivityScreen extends ConsumerWidget {
                   if (user == null)
                     WeroSecondaryButton(
                       label: 'Masuk',
-                      icon: Icons.login_rounded,
+                      icon: WeroIcons.login_rounded,
                       onPressed: () => context.push(AppRoutes.login),
                     ),
                 ],
@@ -96,7 +97,7 @@ class ActivityScreen extends ConsumerWidget {
                     side: const BorderSide(color: AppColors.line),
                   ),
                   icon: const Icon(
-                    Icons.place_outlined,
+                    WeroIcons.place_outlined,
                     size: 17,
                     color: AppColors.orange,
                   ),
@@ -118,10 +119,10 @@ class ActivityScreen extends ConsumerWidget {
                 eyebrow: 'Wero · Merapi Saat Fajar',
                 title: 'Kenali Merapi.\nSiapkan langkah.',
                 description: 'Baca sumber resmi, kenali lingkungan, dan siapkan bantuan bersama di desamu.',
-                icon: Icons.wb_twilight_rounded,
+                icon: WeroIcons.wb_twilight_rounded,
                 trailing: WeroSecondaryButton(
                   label: 'Tur gunung 3D',
-                  icon: Icons.view_in_ar_outlined,
+                  icon: WeroIcons.view_in_ar_outlined,
                   onPressed: () => context.push(AppRoutes.volcanoTour),
                 ),
               ),
@@ -131,7 +132,7 @@ class ActivityScreen extends ConsumerWidget {
               _ActionableRowCard(
                 title: 'Peta bantuan & evakuasi',
                 subtitle: 'Titik kumpul, posko, dan metadata tersimpan',
-                icon: Icons.map_outlined,
+                icon: WeroIcons.map_outlined,
                 featured: true,
                 onTap: () => context.push(AppRoutes.evacuation),
               ),
@@ -139,14 +140,14 @@ class ActivityScreen extends ConsumerWidget {
               _ActionableRowCard(
                 title: 'Pembaruan MAGMA wilayah pantauan',
                 subtitle: 'Inbox laporan resmi gunung yang kamu ikuti',
-                icon: Icons.notifications_outlined,
+                icon: WeroIcons.notifications_outlined,
                 onTap: () => context.push('/magma-notifications'),
               ),
               const SizedBox(height: AppSpacing.md),
               _ActionableRowCard(
                 title: 'Tugas relawan',
                 subtitle: 'Tanggapi permintaan SOS yang ditugaskan posko',
-                icon: Icons.volunteer_activism_outlined,
+                icon: WeroIcons.volunteer_activism_outlined,
                 onTap: () => context.push('/volunteer-tasks'),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -223,7 +224,7 @@ class _ActionableRowCard extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           const Icon(
-            Icons.chevron_right_rounded,
+            WeroIcons.chevron_right_rounded,
             color: AppColors.navy,
             size: 22,
           ),

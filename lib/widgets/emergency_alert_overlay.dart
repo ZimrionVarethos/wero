@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/disaster_event.dart';
 import '../theme/app_colors.dart';
@@ -58,8 +59,8 @@ class EmergencyAlertOverlay extends StatelessWidget {
                               onPressed: onDismiss,
                               icon: Icon(
                                 audible
-                                    ? Icons.volume_off_outlined
-                                    : Icons.check_circle_outline_rounded,
+                                    ? WeroIcons.volume_off_outlined
+                                    : WeroIcons.check_circle_outline_rounded,
                               ),
                               label: Text(
                                 audible
@@ -71,7 +72,7 @@ class EmergencyAlertOverlay extends StatelessWidget {
                             const SizedBox(height: 10),
                             OutlinedButton.icon(
                               onPressed: onOpenMap,
-                              icon: const Icon(Icons.map_outlined),
+                              icon: const Icon(WeroIcons.map_outlined),
                               label: const Text('Buka peta bantuan'),
                             ),
                             const SizedBox(height: 14),

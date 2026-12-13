@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/community_providers.dart';
 import '../../../theme/app_colors.dart';
@@ -99,8 +100,8 @@ class _ReportPostDialogState extends ConsumerState<ReportPostDialog> {
                     children: [
                       Icon(
                         isSelected
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
+                            ? WeroIcons.radio_button_checked
+                            : WeroIcons.radio_button_unchecked,
                         color: isSelected
                             ? AppColors.accentOrange
                             : AppColors.textSecondary,

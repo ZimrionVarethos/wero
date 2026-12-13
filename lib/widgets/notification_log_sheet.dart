@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/emergency_broadcast_provider.dart';
 import '../core/providers/operations_providers.dart';
@@ -231,7 +232,7 @@ class _NotificationLogSheetState extends ConsumerState<NotificationLogSheet> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(
-              Icons.notifications_off_outlined,
+              WeroIcons.notifications_off_outlined,
               size: 48,
               color: AppColors.textSecondary,
             ),

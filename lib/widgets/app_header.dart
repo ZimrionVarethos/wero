@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/emergency_broadcast_provider.dart';
 import '../core/providers/operations_providers.dart';
@@ -203,7 +204,7 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                       onPressed: () => SosManageSheet.show(context, activeSos),
                     ),
                   IconButton(
-                    icon: const Icon(Icons.history_rounded, size: 21),
+                    icon: const Icon(WeroIcons.history_rounded, size: 21),
                     color: AppColors.navy,
                     tooltip: 'Riwayat & Peringatan',
                     onPressed: () => _navigateTo(context, AppRoutes.statistics),

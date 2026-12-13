@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
@@ -72,7 +73,7 @@ class ExecutiveAlertCard extends StatelessWidget {
               Text(quake.jam, style: AppTextStyles.caption),
               const SizedBox(width: 4),
               const Icon(
-                Icons.chevron_right_rounded,
+                WeroIcons.chevron_right_rounded,
                 size: 20,
                 color: AppColors.navy,
               ),
@@ -85,8 +86,8 @@ class ExecutiveAlertCard extends StatelessWidget {
             children: [
               Icon(
                 quake.isTsunamiPotential
-                    ? Icons.warning_amber_rounded
-                    : Icons.check_circle_outline_rounded,
+                    ? WeroIcons.warning_amber_rounded
+                    : WeroIcons.check_circle_outline_rounded,
                 size: 16,
                 color: quake.isTsunamiPotential
                     ? AppColors.awas

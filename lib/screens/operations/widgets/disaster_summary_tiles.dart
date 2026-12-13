@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
@@ -19,7 +20,7 @@ class DisasterSummaryTiles extends StatelessWidget {
           child: _buildMetricTile(
             label: 'Indikator',
             value: quake.severity,
-            icon: Icons.shield_outlined,
+            icon: WeroIcons.shield_outlined,
             color: quake.severityColor,
           ),
         ),
@@ -28,7 +29,7 @@ class DisasterSummaryTiles extends StatelessWidget {
           child: _buildMetricTile(
             label: 'Magnitudo',
             value: quake.formattedMagnitude,
-            icon: Icons.waves_rounded,
+            icon: WeroIcons.waves_rounded,
             color: AppColors.orange,
           ),
         ),
@@ -37,7 +38,7 @@ class DisasterSummaryTiles extends StatelessWidget {
           child: _buildMetricTile(
             label: 'Tsunami',
             value: quake.isTsunamiPotential ? 'AWAS' : 'NIHIL',
-            icon: Icons.tsunami_rounded,
+            icon: WeroIcons.tsunami_rounded,
             color: quake.isTsunamiPotential ? AppColors.awas : AppColors.aman,
           ),
         ),

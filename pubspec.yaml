@@ -48,5 +48,7 @@ flutter:
     - icon.png
     - news_icon.png
     - icondashboard.png
-
-
+  fonts:
+    - family: WeroSolarLinear
+      fonts:
+        - asset: assets/fonts/solar-icons-linear.ttf

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
@@ -107,7 +108,7 @@ class EvacuationFilterTile extends StatelessWidget {
               ),
               if (isSelected)
                 const Icon(
-                  Icons.check_circle_rounded,
+                  WeroIcons.check_circle_rounded,
                   size: 20,
                   color: AppColors.chartBlue,
                 ),

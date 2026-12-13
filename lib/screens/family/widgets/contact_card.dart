@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/emergency_contact.dart';
 import '../../../theme/app_colors.dart';
@@ -30,7 +31,7 @@ class ContactCard extends StatelessWidget {
             CircleAvatar(
               backgroundColor: AppColors.peach,
               foregroundColor: AppColors.navy,
-              child: const Icon(Icons.person_outline),
+              child: const Icon(WeroIcons.person_outline),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -72,12 +73,12 @@ class ContactCard extends StatelessWidget {
           children: [
             OutlinedButton.icon(
               onPressed: onCall,
-              icon: const Icon(Icons.call_outlined, size: 18),
+              icon: const Icon(WeroIcons.call_outlined, size: 18),
               label: const Text('Telepon'),
             ),
             OutlinedButton.icon(
               onPressed: onWhatsApp,
-              icon: const Icon(Icons.chat_bubble_outline, size: 18),
+              icon: const Icon(WeroIcons.chat_bubble_outline, size: 18),
               label: const Text('WhatsApp'),
             ),
           ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 class CheckinStatusSelector extends StatelessWidget {
   const CheckinStatusSelector({
@@ -15,9 +16,9 @@ class CheckinStatusSelector extends StatelessWidget {
     runSpacing: 8,
     children: [
       for (final option in const [
-        ('SAFE', 'Saya Aman', Icons.check_circle_outline),
-        ('EVACUATING', 'Mengungsi', Icons.directions_walk),
-        ('NEED_HELP', 'Butuh Bantuan', Icons.help_outline),
+        ('SAFE', 'Saya Aman', WeroIcons.check_circle_outline),
+        ('EVACUATING', 'Mengungsi', WeroIcons.directions_walk),
+        ('NEED_HELP', 'Butuh Bantuan', WeroIcons.help_outline),
       ])
         ChoiceChip(
           showCheckmark: false,

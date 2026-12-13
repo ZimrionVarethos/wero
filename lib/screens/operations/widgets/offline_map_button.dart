@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_text_styles.dart';
@@ -33,7 +34,7 @@ class OfflineMapButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
-                Icons.download_for_offline_outlined,
+                WeroIcons.download_for_offline_outlined,
                 size: 16,
                 color: AppColors.orange,
               ),

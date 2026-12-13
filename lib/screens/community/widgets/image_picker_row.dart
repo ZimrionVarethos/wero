@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
@@ -31,7 +32,7 @@ class ImagePickerRow extends StatelessWidget {
             if (images.length < 4)
               TextButton.icon(
                 onPressed: onPickImage,
-                icon: const Icon(Icons.add_a_photo_outlined, size: 16),
+                icon: const Icon(WeroIcons.add_a_photo_outlined, size: 16),
                 label: const Text('Tambah'),
               ),
           ],
@@ -72,7 +73,7 @@ class ImagePickerRow extends StatelessWidget {
                           radius: 10,
                           backgroundColor: Colors.black54,
                           child: Icon(
-                            Icons.close,
+                            WeroIcons.close,
                             size: 12,
                             color: Colors.white,
                           ),

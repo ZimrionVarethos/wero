@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/activity.dart';
 import '../theme/app_colors.dart';
@@ -65,7 +66,7 @@ class _ActivityImage extends StatelessWidget {
           color: AppColors.border,
           child: const Center(
             child: Icon(
-              Icons.broken_image_outlined,
+              WeroIcons.broken_image_outlined,
               color: AppColors.textSecondary,
               size: 40,
             ),
@@ -99,7 +100,7 @@ class _ActivityInfo extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           Icon(
-            Icons.local_fire_department_rounded,
+            WeroIcons.local_fire_department_rounded,
             size: 16,
             color: AppColors.accentOrange,
           ),

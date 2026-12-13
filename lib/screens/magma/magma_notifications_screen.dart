@@ -11,6 +11,7 @@ import '../../widgets/atlas_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/supabase_providers.dart';
 
@@ -48,7 +49,7 @@ class MagmaNotificationsScreen extends ConsumerWidget {
           eyebrow: 'Inbox pantauan',
           title: 'Kabar gunung\npilihanmu.',
           description: 'Pembaruan publikasi MAGMA Indonesia/PVMBG. Wero bukan kanal peringatan resmi PVMBG.',
-          icon: Icons.notifications_outlined,
+          icon: WeroIcons.notifications_outlined,
         ),
         const SizedBox(height: 18),
         ref
@@ -102,7 +103,7 @@ class _MagmaNotificationCard extends StatelessWidget {
       children: [
         Row(
           children: [
-            const WeroIconDisc(icon: Icons.volcano_outlined),
+            const WeroIconDisc(icon: WeroIcons.volcano_outlined),
             const SizedBox(width: 12),
             Expanded(
               child: Text('PUBLIKASI MAGMA', style: AppTextStyles.badge),
@@ -138,7 +139,7 @@ class _MagmaNotificationCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Icon(Icons.arrow_forward_rounded, size: 18),
+                const Icon(WeroIcons.arrow_forward_rounded, size: 18),
               ],
             ),
           ],
@@ -150,7 +151,7 @@ class _MagmaNotificationCard extends StatelessWidget {
           leading: IconButton(
             tooltip: 'Kembali ke inbox',
             onPressed: close,
-            icon: const Icon(Icons.arrow_back_rounded),
+            icon: const Icon(WeroIcons.arrow_back_rounded),
           ),
         ),
         body: SingleChildScrollView(
@@ -190,7 +191,7 @@ class _MagmaNotificationCard extends StatelessWidget {
                         '/magma/$code?publication=${Uri.encodeComponent(publication)}',
                       );
                     },
-                    icon: const Icon(Icons.article_outlined),
+                    icon: const Icon(WeroIcons.article_outlined),
                     label: const Text('Buka publikasi MAGMA'),
                   ),
                   const SizedBox(height: 10),

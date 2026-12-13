@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -81,7 +82,7 @@ class VolcanoTourEntry extends StatelessWidget {
                       border: Border.all(color: AppColors.navy, width: 1),
                     ),
                     child: const Icon(
-                      Icons.chevron_right_rounded,
+                      WeroIcons.chevron_right_rounded,
                       color: AppColors.orange,
                       size: 22,
                     ),

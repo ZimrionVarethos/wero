@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/disaster_event.dart';
 import '../routing/app_router.dart';
@@ -33,7 +34,7 @@ class NotificationLogItem extends StatelessWidget {
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.delete_outline_rounded, color: Colors.white),
+            Icon(WeroIcons.delete_outline_rounded, color: Colors.white),
             SizedBox(width: 8),
             Text(
               'Hapus',

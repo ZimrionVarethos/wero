@@ -1,32 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
 enum DisasterStatusLevel {
-  awas('AWAS', Icons.warning_rounded, AppColors.awas, AppColors.awasBg),
+  awas('AWAS', WeroIcons.warning_rounded, AppColors.awas, AppColors.awasBg),
   siaga(
     'SIAGA',
-    Icons.error_outline_rounded,
+    WeroIcons.error_outline_rounded,
     AppColors.siaga,
     AppColors.siagaBg,
   ),
   waspada(
     'WASPADA',
-    Icons.info_outline_rounded,
+    WeroIcons.info_outline_rounded,
     AppColors.waspada,
     AppColors.waspadaBg,
   ),
   aman(
     'AMAN',
-    Icons.check_circle_outline_rounded,
+    WeroIcons.check_circle_outline_rounded,
     AppColors.aman,
     AppColors.amanBg,
   ),
   info(
     'INFO',
-    Icons.notifications_none_rounded,
+    WeroIcons.notifications_none_rounded,
     AppColors.info,
     AppColors.infoBg,
   );

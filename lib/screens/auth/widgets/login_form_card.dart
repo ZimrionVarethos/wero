@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/errors/app_exceptions.dart';
 import '../../../core/providers/auth_providers.dart';
@@ -108,7 +109,7 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const WeroIconDisc(icon: Icons.lock_person_outlined),
+              const WeroIconDisc(icon: WeroIcons.lock_person_outlined),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -145,8 +146,8 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
                   children: [
                     Icon(
                       _messageIsError
-                          ? Icons.error_outline_rounded
-                          : Icons.mark_email_read_outlined,
+                          ? WeroIcons.error_outline_rounded
+                          : WeroIcons.mark_email_read_outlined,
                       size: 20,
                       color: _messageIsError
                           ? AppColors.awas
@@ -174,7 +175,7 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
               textInputAction: TextInputAction.next,
               decoration: _inputDecoration(
                 'Nama lengkap',
-                Icons.person_outline_rounded,
+                WeroIcons.person_outline_rounded,
               ),
               validator: (value) => value == null || value.trim().isEmpty
                   ? 'Isi nama lengkapmu.'
@@ -191,7 +192,7 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
             textInputAction: TextInputAction.next,
             decoration: _inputDecoration(
               'Email',
-              Icons.alternate_email_rounded,
+              WeroIcons.alternate_email_rounded,
             ),
             validator: (value) =>
                 value == null ||
@@ -215,7 +216,7 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
             decoration:
                 _inputDecoration(
                   'Kata sandi',
-                  Icons.lock_outline_rounded,
+                  WeroIcons.lock_outline_rounded,
                 ).copyWith(
                   suffixIcon: IconButton(
                     tooltip: _hidePassword
@@ -226,8 +227,8 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
                         : () => setState(() => _hidePassword = !_hidePassword),
                     icon: Icon(
                       _hidePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
+                          ? WeroIcons.visibility_outlined
+                          : WeroIcons.visibility_off_outlined,
                       size: 20,
                     ),
                   ),
@@ -275,7 +276,7 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Icon(
-                Icons.shield_outlined,
+                WeroIcons.shield_outlined,
                 size: 16,
                 color: AppColors.muted,
               ),

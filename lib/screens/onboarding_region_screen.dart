@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/magma_providers.dart';
 import '../routing/app_router.dart';
@@ -47,7 +48,7 @@ class _OnboardingRegionScreenState
           TextField(
             decoration: const InputDecoration(
               hintText: 'Cari gunung atau kabupaten',
-              prefixIcon: Icon(Icons.search_rounded),
+              prefixIcon: Icon(WeroIcons.search_rounded),
             ),
             onChanged: (value) => setState(() => _search = value.toLowerCase()),
           ),
@@ -128,7 +129,7 @@ class _OnboardingRegionScreenState
                                     border: Border.all(color: AppColors.navy),
                                   ),
                                   child: const Icon(
-                                    Icons.volcano_outlined,
+                                    WeroIcons.volcano_outlined,
                                     color: AppColors.orange,
                                     size: 20,
                                   ),
@@ -162,12 +163,12 @@ class _OnboardingRegionScreenState
                                   )
                                 else if (item['code'] == selected)
                                   const Icon(
-                                    Icons.check_circle_rounded,
+                                    WeroIcons.check_circle_rounded,
                                     color: AppColors.navy,
                                   )
                                 else
                                   const Icon(
-                                    Icons.chevron_right_rounded,
+                                    WeroIcons.chevron_right_rounded,
                                     color: AppColors.navy,
                                   ),
                               ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/emergency_guide.dart';
 import '../../../theme/app_colors.dart';
@@ -15,13 +16,13 @@ class GuideCard extends StatelessWidget {
 
   IconData get _categoryIcon {
     return switch (guide.category) {
-      GuideCategory.earthquake => Icons.landscape_outlined,
-      GuideCategory.flood => Icons.water_outlined,
-      GuideCategory.fire => Icons.local_fire_department_outlined,
-      GuideCategory.tsunami => Icons.waves_outlined,
-      GuideCategory.landslide => Icons.terrain_outlined,
-      GuideCategory.firstAid => Icons.medical_services_outlined,
-      GuideCategory.volcano => Icons.volcano_outlined,
+      GuideCategory.earthquake => WeroIcons.landscape_outlined,
+      GuideCategory.flood => WeroIcons.water_outlined,
+      GuideCategory.fire => WeroIcons.local_fire_department_outlined,
+      GuideCategory.tsunami => WeroIcons.waves_outlined,
+      GuideCategory.landslide => WeroIcons.terrain_outlined,
+      GuideCategory.firstAid => WeroIcons.medical_services_outlined,
+      GuideCategory.volcano => WeroIcons.volcano_outlined,
     };
   }
 
@@ -69,7 +70,7 @@ class GuideCard extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 10),
             child: Icon(
-              Icons.chevron_right_rounded,
+              WeroIcons.chevron_right_rounded,
               color: AppColors.navy,
               size: 22,
             ),

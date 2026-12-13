@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/bmkg_providers.dart';
 import '../models/bmkg_quake.dart';
@@ -70,7 +71,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
               title: 'Catatan gempa\ndan peringatan.',
               description:
                   'Informasi gempa ditampilkan dari BMKG dan terpisah dari level aktivitas gunung api PVMBG.',
-              icon: Icons.waves_outlined,
+              icon: WeroIcons.waves_outlined,
             ),
             const SizedBox(height: AppSpacing.base),
             latestQuakeAsync.maybeWhen(

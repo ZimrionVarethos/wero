@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_spacing.dart';
@@ -24,7 +25,7 @@ class PlaytestScenarioCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.warning_amber_rounded, color: color, size: 20),
+              Icon(WeroIcons.warning_amber_rounded, color: color, size: 20),
               const SizedBox(width: AppSpacing.xs),
               Text(
                 scenario['level'] as String,

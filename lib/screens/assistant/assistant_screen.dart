@@ -2,6 +2,7 @@ import '../../widgets/atlas_scaffold.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../core/providers/ai_assistant_providers.dart';
 import '../../theme/app_colors.dart';
@@ -63,7 +64,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         showBackButton: false,
         prefixActions: [
           IconButton(
-            icon: const Icon(Icons.restart_alt_rounded, size: 22),
+            icon: const Icon(WeroIcons.restart_alt_rounded, size: 22),
             color: AppColors.primaryNavy,
             tooltip: 'Mulai Ulang Percakapan',
             onPressed: () => ref.read(aiChatProvider.notifier).clearChat(),
@@ -122,7 +123,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       child: const Row(
         children: [
           Icon(
-            Icons.offline_bolt_outlined,
+            WeroIcons.offline_bolt_outlined,
             size: 14,
             color: AppColors.chartBlue,
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../core/providers/operations_providers.dart';
 import '../models/sos_event.dart';
@@ -123,7 +124,7 @@ class _SosManageSheetState extends ConsumerState<SosManageSheet> {
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.priority_high_rounded,
+                  WeroIcons.priority_high_rounded,
                   color: Colors.white,
                   size: 26,
                 ),
@@ -201,7 +202,7 @@ class _SosManageSheetState extends ConsumerState<SosManageSheet> {
                       ),
                     ),
                     icon: const Icon(
-                      Icons.check_circle_outline_rounded,
+                      WeroIcons.check_circle_outline_rounded,
                       color: Colors.white,
                       size: 18,
                     ),

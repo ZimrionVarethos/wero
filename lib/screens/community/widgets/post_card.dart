@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/community_post.dart';
 import '../../../theme/app_colors.dart';
@@ -79,7 +80,7 @@ class PostCard extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         const Icon(
-                          Icons.chevron_right_rounded,
+                          WeroIcons.chevron_right_rounded,
                           size: 20,
                           color: AppColors.navy,
                         ),
@@ -165,7 +166,7 @@ class PostCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
-                  Icons.location_on_outlined,
+                  WeroIcons.location_on_outlined,
                   size: 14,
                   color: AppColors.muted,
                 ),

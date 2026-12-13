@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/region.dart';
 import '../../../theme/app_colors.dart';
@@ -37,7 +38,7 @@ class PostRegionSelector extends StatelessWidget {
           Row(
             children: [
               const Icon(
-                Icons.location_on,
+                WeroIcons.location_on,
                 size: 18,
                 color: AppColors.chartBlue,
               ),

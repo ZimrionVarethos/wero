@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../models/chat_message.dart';
 import '../../../theme/app_colors.dart';
@@ -37,8 +38,8 @@ class ChatActionPills extends StatelessWidget {
               children: [
                 Icon(
                   action.phoneNumber != null
-                      ? Icons.phone_in_talk
-                      : Icons.arrow_outward,
+                      ? WeroIcons.phone_in_talk
+                      : WeroIcons.arrow_outward,
                   size: 14,
                   color: AppColors.chartBlue,
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -117,7 +118,7 @@ class WeroSearchField extends StatelessWidget {
         filled: true,
         fillColor: AppColors.surface,
         prefixIcon: const Icon(
-          Icons.search_rounded,
+          WeroIcons.search_rounded,
           size: 20,
           color: AppColors.navy,
         ),
@@ -125,7 +126,7 @@ class WeroSearchField extends StatelessWidget {
             ? IconButton(
                 tooltip: 'Bersihkan pencarian',
                 icon: const Icon(
-                  Icons.close_rounded,
+                  WeroIcons.close_rounded,
                   size: 18,
                   color: AppColors.muted,
                 ),

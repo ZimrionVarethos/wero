@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../../core/providers/family_providers.dart';
 import '../../../core/errors/app_exceptions.dart';
@@ -136,7 +137,7 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
                 Row(
                   children: [
                     const Icon(
-                      Icons.person_add_alt_1_rounded,
+                      WeroIcons.person_add_alt_1_rounded,
                       color: AppColors.chartBlue,
                     ),
                     const SizedBox(width: AppSpacing.xs),
@@ -150,7 +151,7 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(WeroIcons.close),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ],

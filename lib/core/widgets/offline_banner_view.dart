@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -32,7 +33,7 @@ class OfflineBannerView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.cloud_off_rounded, size: 16, color: AppColors.siaga),
+          const Icon(WeroIcons.cloud_off_rounded, size: 16, color: AppColors.siaga),
           const SizedBox(width: AppSpacing.sm),
           Flexible(
             child: Text(

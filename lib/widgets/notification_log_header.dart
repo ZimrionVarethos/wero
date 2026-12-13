@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../models/disaster_event.dart';
 import '../theme/app_colors.dart';
@@ -22,7 +23,7 @@ class NotificationLogHeader extends StatelessWidget {
       children: [
         Row(
           children: [
-            const WeroIconDisc(icon: Icons.notifications_outlined),
+            const WeroIconDisc(icon: WeroIcons.notifications_outlined),
             const SizedBox(width: 12),
             Expanded(
               child: Text('Notifikasi', style: AppTextStyles.sectionTitle),
@@ -30,7 +31,7 @@ class NotificationLogHeader extends StatelessWidget {
             IconButton(
               tooltip: 'Tutup notifikasi',
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.close_rounded),
+              icon: const Icon(WeroIcons.close_rounded),
             ),
           ],
         ),
@@ -47,7 +48,7 @@ class NotificationLogHeader extends StatelessWidget {
             if (visibleEvents.isNotEmpty)
               TextButton.icon(
                 onPressed: onClearAll,
-                icon: const Icon(Icons.delete_outline_rounded, size: 17),
+                icon: const Icon(WeroIcons.delete_outline_rounded, size: 17),
                 label: const Text('Bersihkan daftar'),
               ),
           ],
@@ -68,7 +69,7 @@ class NotificationFcmBanner extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.touch_app_outlined, size: 18, color: AppColors.orange),
+        const Icon(WeroIcons.touch_app_outlined, size: 18, color: AppColors.orange),
         const SizedBox(width: 9),
         Expanded(
           child: Text(

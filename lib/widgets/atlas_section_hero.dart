@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wero/theme/wero_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -11,7 +12,7 @@ class AtlasSectionHero extends StatelessWidget {
     required this.eyebrow,
     required this.title,
     required this.description,
-    this.icon = Icons.landscape_outlined,
+    this.icon = WeroIcons.landscape_outlined,
     this.imageAsset,
     this.imageAlignment = Alignment.topCenter,
     this.trailing,
