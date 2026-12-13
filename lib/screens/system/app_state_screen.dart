@@ -8,6 +8,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/atlas_primary_button.dart';
+import '../../widgets/app_logo.dart';
 
 enum AppSystemState { notFound, connectionLost }
 
@@ -39,11 +40,7 @@ class AppStateScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Image.asset(
-                    'assets/images/atlas/wordmark.webp',
-                    width: 90,
-                    semanticLabel: 'Wero',
-                  ),
+                  const AppLogo(height: 32),
                   const SizedBox(height: AppSpacing.xl),
                   _RecoveryIllustration(state: state),
                   const SizedBox(height: AppSpacing.xl),

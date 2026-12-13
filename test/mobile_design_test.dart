@@ -23,6 +23,8 @@ import 'package:wero/models/magma_data.dart';
 import 'package:wero/models/region.dart';
 import 'package:wero/models/user_profile.dart';
 import 'package:wero/screens/activity_screen.dart';
+import 'package:wero/screens/assistant/assistant_screen.dart';
+import 'package:wero/theme/app_colors.dart';
 import 'package:wero/screens/onboarding_screen.dart';
 import 'package:wero/screens/community/community_feed_screen.dart';
 import 'package:wero/screens/explore_screen.dart';
@@ -61,6 +63,7 @@ void main() {
   final screens = <String, Widget>{
     'onboarding': const OnboardingScreen(),
     'home': const ActivityScreen(),
+    'assistant': const AssistantScreen(),
     'magma': const MagmaScreen(),
     'explore': const ExploreScreen(),
     'community': const CommunityFeedScreen(),
@@ -156,31 +159,28 @@ void main() {
           await tester.pump(const Duration(milliseconds: 300));
           expect(tester.takeException(), isNull);
           if (entry.key == 'home') {
-            final tileFinder = find.descendant(
+            final action = find.descendant(
               of: find.byType(SosButton),
-              matching: find.byType(ListTile),
+              matching: find.byType(IconButton),
             );
-            final tile = tester.widget<ListTile>(tileFinder);
-            final tileContext = tester.element(tileFinder);
-            final surface = tester.widget<Material>(
-              find
-                  .descendant(
-                    of: find.byType(SosButton),
-                    matching: find.byType(Material),
-                  )
-                  .first,
-            );
-            final background =
-                tile.tileColor ??
-                ListTileTheme.of(tileContext).tileColor ??
-                surface.color!;
-            final foreground = (tile.title! as Text).style!.color!;
-            final a = background.computeLuminance(),
-                b = foreground.computeLuminance();
+            final icon = tester.widget<IconButton>(action).icon as Icon;
+            final a = AppColors.surface.computeLuminance(),
+                b = icon.color!.computeLuminance();
             expect(
               (math.max(a, b) + .05) / (math.min(a, b) + .05),
               greaterThanOrEqualTo(4.5),
-              reason: 'SOS text must stay readable after theme changes',
+              reason: 'SOS icon must stay distinguishable in the header',
+            );
+            expect(
+              tester.getSize(action).shortestSide,
+              greaterThanOrEqualTo(44),
+            );
+            expect(
+              tester.getCenter(action).dy,
+              closeTo(
+                tester.getCenter(find.byTooltip('Riwayat & Peringatan')).dy,
+                1,
+              ),
             );
           }
           if (Platform.environment['WERO_DESIGN_PREVIEWS'] == '1' &&

@@ -5,12 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../core/providers/emergency_broadcast_provider.dart';
 import '../core/providers/operations_providers.dart';
 import '../routing/app_router.dart';
+import '../screens/operations/widgets/sos_button.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'app_logo.dart';
 import 'notification_log_sheet.dart';
-import 'sos_manage_sheet.dart';
 
 class AppHeader extends ConsumerStatefulWidget implements PreferredSizeWidget {
   const AppHeader({
@@ -74,7 +74,7 @@ class _AppHeaderState extends ConsumerState<AppHeader>
     final activeSos = ref.watch(activeSosProvider).asData?.value;
     final isSosActive = activeSos != null && activeSos.isActive;
 
-    if (isSosActive) {
+    if (isSosActive && !MediaQuery.disableAnimationsOf(context)) {
       if (!_pulseController.isAnimating) {
         _pulseController.repeat(reverse: true);
       }
@@ -113,163 +113,152 @@ class _AppHeaderState extends ConsumerState<AppHeader>
 
         return Container(
           decoration: headerDecoration,
-          child: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            bottom: widget.bottom,
-            titleSpacing: widget.showBackButton ? 0 : AppSpacing.pagePadding,
-            title:
-                widget.titleWidget ??
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final title = widget.title == null
-                        ? null
-                        : Text(
-                            widget.title!,
-                            style: AppTextStyles.screenTitle.copyWith(
-                              fontSize: 16,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          );
-                    if (constraints.maxWidth < 140 && title != null) {
-                      return title;
-                    }
-                    return Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: AppLogo(height: 25),
-                          ),
-                        ),
-                        if (title != null) ...[
-                          const SizedBox(width: 10),
-                          Container(
-                            width: 1,
-                            height: 16,
-                            color: AppColors.line,
-                          ),
-                          const SizedBox(width: 10),
-                          Flexible(child: title),
-                        ],
-                      ],
-                    );
-                  },
-                ),
-            leading: widget.showBackButton
-                ? IconButton(
-                    icon: const Icon(Icons.arrow_back_rounded, size: 21),
-                    color: AppColors.navy,
-                    tooltip: 'Kembali',
-                    onPressed: () {
-                      if (Navigator.canPop(context)) {
-                        Navigator.pop(context);
-                      }
-                    },
-                  )
-                : null,
-            actions:
-                widget.actions ??
-                [
-                  ...?widget.prefixActions,
-                  if (isSosActive)
-                    IconButton(
-                      tooltip: 'Status SOS Darurat Aktif',
-                      icon: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: AppColors.awas,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.awas.withValues(
-                                alpha: 0.3 + 0.3 * _pulseAnimation.value,
+          child: IconButtonTheme(
+            data: IconButtonThemeData(
+              style: IconButton.styleFrom(
+                minimumSize: const Size(48, 48),
+                visualDensity: VisualDensity.standard,
+              ),
+            ),
+            child: AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              bottom: widget.bottom,
+              titleSpacing: widget.showBackButton ? 0 : AppSpacing.pagePadding,
+              title:
+                  widget.titleWidget ??
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final title = widget.title == null
+                          ? null
+                          : Text(
+                              widget.title!,
+                              style: AppTextStyles.screenTitle.copyWith(
+                                fontSize: 16,
                               ),
-                              blurRadius: 6,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.priority_high_rounded,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                      ),
-                      onPressed: () => SosManageSheet.show(context, activeSos),
-                    ),
-                  IconButton(
-                    icon: const Icon(Icons.history_rounded, size: 21),
-                    color: AppColors.navy,
-                    tooltip: 'Riwayat & Peringatan',
-                    onPressed: () => _navigateTo(context, AppRoutes.statistics),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.map_outlined, size: 21),
-                    color: AppColors.navy,
-                    tooltip: 'Peta Bantuan',
-                    onPressed: () => _navigateTo(context, AppRoutes.evacuation),
-                  ),
-                  Consumer(
-                    builder: (context, ref, _) {
-                      final activeAlert = ref.watch(
-                        activeBroadcastAlertProvider,
-                      );
-                      final eventsCount =
-                          ref
-                              .watch(disasterEventsProvider)
-                              .asData
-                              ?.value
-                              .length ??
-                          0;
-                      final hasAlert = activeAlert != null || eventsCount > 0;
-
-                      return Stack(
-                        alignment: Alignment.center,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            );
+                      if (constraints.maxWidth < 140 && title != null) {
+                        return title;
+                      }
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          IconButton(
-                            icon: Icon(
-                              activeAlert != null
-                                  ? Icons.notifications_active_outlined
-                                  : Icons.notifications_outlined,
-                              size: 22,
+                          const Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: AppLogo(height: 25),
                             ),
-                            color: activeAlert != null
-                                ? AppColors.awas
-                                : AppColors.navy,
-                            tooltip: 'Log Notifikasi & Siaran',
-                            onPressed:
-                                widget.onMenuPressed ??
-                                () => NotificationLogSheet.show(context),
                           ),
-                          if (hasAlert)
-                            Positioned(
-                              top: 10,
-                              right: 10,
-                              child: Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: activeAlert != null
-                                      ? AppColors.awas
-                                      : AppColors.orange,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: AppColors.surface,
-                                    width: 1.5,
+                          if (title != null) ...[
+                            const SizedBox(width: 10),
+                            Container(
+                              width: 1,
+                              height: 16,
+                              color: AppColors.line,
+                            ),
+                            const SizedBox(width: 10),
+                            Flexible(child: title),
+                          ],
+                        ],
+                      );
+                    },
+                  ),
+              leading: widget.showBackButton
+                  ? IconButton(
+                      visualDensity: VisualDensity.standard,
+                      icon: const Icon(Icons.arrow_back_rounded, size: 21),
+                      color: AppColors.navy,
+                      tooltip: 'Kembali',
+                      onPressed: () {
+                        if (Navigator.canPop(context)) {
+                          Navigator.pop(context);
+                        }
+                      },
+                    )
+                  : null,
+              actions:
+                  widget.actions ??
+                  [
+                    ...?widget.prefixActions,
+                    const SosButton(compact: true),
+                    IconButton(
+                      visualDensity: VisualDensity.standard,
+                      icon: const Icon(Icons.history_rounded, size: 21),
+                      color: AppColors.navy,
+                      tooltip: 'Riwayat & Peringatan',
+                      onPressed: () =>
+                          _navigateTo(context, AppRoutes.statistics),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.standard,
+                      icon: const Icon(Icons.map_outlined, size: 21),
+                      color: AppColors.navy,
+                      tooltip: 'Peta Bantuan',
+                      onPressed: () =>
+                          _navigateTo(context, AppRoutes.evacuation),
+                    ),
+                    Consumer(
+                      builder: (context, ref, _) {
+                        final activeAlert = ref.watch(
+                          activeBroadcastAlertProvider,
+                        );
+                        final eventsCount =
+                            ref
+                                .watch(disasterEventsProvider)
+                                .asData
+                                ?.value
+                                .length ??
+                            0;
+                        final hasAlert = activeAlert != null || eventsCount > 0;
+
+                        return Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            IconButton(
+                              visualDensity: VisualDensity.standard,
+                              icon: Icon(
+                                activeAlert != null
+                                    ? Icons.notifications_active_outlined
+                                    : Icons.notifications_outlined,
+                                size: 22,
+                              ),
+                              color: activeAlert != null
+                                  ? AppColors.awas
+                                  : AppColors.navy,
+                              tooltip: 'Log Notifikasi & Siaran',
+                              onPressed:
+                                  widget.onMenuPressed ??
+                                  () => NotificationLogSheet.show(context),
+                            ),
+                            if (hasAlert)
+                              Positioned(
+                                top: 10,
+                                right: 10,
+                                child: Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                    color: activeAlert != null
+                                        ? AppColors.awas
+                                        : AppColors.orange,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: AppColors.surface,
+                                      width: 1.5,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                ],
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                  ],
+            ),
           ),
         );
       },

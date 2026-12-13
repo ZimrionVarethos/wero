@@ -20,38 +20,28 @@ class ChatActionPills extends StatelessWidget {
       spacing: AppSpacing.xs,
       runSpacing: AppSpacing.xs,
       children: actions.map((action) {
-        return InkWell(
-          onTap: () => _handleAction(context, action),
-          borderRadius: BorderRadius.circular(AppRadius.button),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppColors.softBlue,
-              borderRadius: BorderRadius.circular(AppRadius.button),
-              border: Border.all(
-                color: AppColors.chartBlue.withValues(alpha: 0.3),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  action.phoneNumber != null
-                      ? Icons.phone_in_talk
-                      : Icons.arrow_outward,
-                  size: 14,
-                  color: AppColors.chartBlue,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  action.label,
-                  style: AppTextStyles.caption.copyWith(
-                    color: AppColors.chartBlue,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 11.5,
-                  ),
-                ),
-              ],
+        return OutlinedButton.icon(
+          onPressed: () => _handleAction(context, action),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(44, 44),
+            backgroundColor: AppColors.peach,
+            foregroundColor: AppColors.navy,
+            side: const BorderSide(color: AppColors.navy),
+            shape: const StadiumBorder(),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          ),
+          icon: Icon(
+            action.phoneNumber != null
+                ? Icons.phone_outlined
+                : Icons.arrow_outward_rounded,
+            size: 16,
+            color: AppColors.orange,
+          ),
+          label: Text(
+            action.label,
+            style: AppTextStyles.caption.copyWith(
+              color: AppColors.navy,
+              fontWeight: FontWeight.w600,
             ),
           ),
         );

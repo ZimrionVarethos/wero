@@ -1,5 +1,3 @@
-import '../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,13 +7,14 @@ import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_scaffold.dart';
+import '../../widgets/cards/app_card.dart';
 import 'widgets/chat_bubble.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/suggested_prompts.dart';
 
 class AssistantScreen extends ConsumerStatefulWidget {
   const AssistantScreen({super.key});
-
   @override
   ConsumerState<AssistantScreen> createState() => _AssistantScreenState();
 }
@@ -33,11 +32,14 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
+      if (!mounted || !_scrollController.hasClients) return;
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      } else {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
         );
       }
     });
@@ -45,7 +47,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
   void _sendMessage([String? text]) {
     final query = text ?? _inputController.text;
-    if (query.trim().isEmpty) return;
+    if (query.trim().isEmpty || ref.read(aiChatProvider).isGenerating) return;
     _inputController.clear();
     ref.read(aiChatProvider.notifier).sendMessage(query);
     _scrollToBottom();
@@ -54,146 +56,130 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(aiChatProvider);
-
     ref.listen(aiChatProvider, (previous, next) => _scrollToBottom());
-
     return AtlasScaffold(
-      backgroundColor: AppColors.backgroundCream,
-      appBar: AppHeader(
-        showBackButton: false,
-        prefixActions: [
-          IconButton(
-            icon: const Icon(Icons.restart_alt_rounded, size: 22),
-            color: AppColors.primaryNavy,
-            tooltip: 'Mulai Ulang Percakapan',
-            onPressed: () => ref.read(aiChatProvider.notifier).clearChat(),
-          ),
-        ],
-      ),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          SafeArea(
-            child: Column(
-              children: [
-                _buildDisclaimer(),
-                Expanded(
-                  child: ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppSpacing.sm,
-                    ),
-                    itemCount:
-                        state.messages.length + (state.isGenerating ? 1 : 0),
-                    itemBuilder: (context, index) {
-                      if (index == state.messages.length) {
-                        return _buildTypingIndicator();
-                      }
-                      return ChatBubble(message: state.messages[index]);
-                    },
-                  ),
-                ),
-                SuggestedPrompts(
-                  disabled: state.isGenerating,
-                  onSelectPrompt: _sendMessage,
-                ),
-                ChatInputBar(
-                  controller: _inputController,
-                  isGenerating: state.isGenerating,
-                  onSend: _sendMessage,
-                ),
-              ],
+      backgroundColor: AppColors.canvas,
+      appBar: AppHeader(showBackButton: Navigator.canPop(context)),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                controller: _scrollController,
+                padding: const EdgeInsets.only(top: 16, bottom: 8),
+                itemCount:
+                    state.messages.length + 2 + (state.isGenerating ? 1 : 0),
+                itemBuilder: (context, index) {
+                  if (index == 0) return _buildIntroduction();
+                  final messageIndex = index - 1;
+                  if (messageIndex < state.messages.length) {
+                    return ChatBubble(message: state.messages[messageIndex]);
+                  }
+                  if (state.isGenerating &&
+                      messageIndex == state.messages.length) {
+                    return _buildTypingIndicator();
+                  }
+                  return SuggestedPrompts(
+                    disabled: state.isGenerating,
+                    onSelectPrompt: _sendMessage,
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+            ChatInputBar(
+              controller: _inputController,
+              isGenerating: state.isGenerating,
+              onSend: _sendMessage,
+            ),
+          ],
+        ),
       ),
       bottomNavigationBar: const AppBottomNavigation(),
     );
   }
 
-  Widget _buildDisclaimer() {
-    return Container(
-      width: double.infinity,
-      color: AppColors.softBlue.withValues(alpha: 0.3),
-      padding: const EdgeInsets.symmetric(
-        vertical: 4,
-        horizontal: AppSpacing.pagePadding,
-      ),
-      child: const Row(
+  Widget _buildIntroduction() => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.pagePadding,
+      0,
+      AppSpacing.pagePadding,
+      16,
+    ),
+    child: AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.offline_bolt_outlined,
-            size: 14,
-            color: AppColors.chartBlue,
+          Row(
+            children: [
+              const WeroIconDisc(icon: Icons.chat_bubble_outline_rounded),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Ruang tanya siaga',
+                  style: AppTextStyles.sectionTitle,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Mulai ulang percakapan',
+                onPressed: () => ref.read(aiChatProvider.notifier).clearChat(),
+                icon: const Icon(
+                  Icons.restart_alt_rounded,
+                  color: AppColors.navy,
+                ),
+              ),
+            ],
           ),
-          SizedBox(width: 6),
+          const SizedBox(height: 10),
           Text(
-            'Panduan Siaga Darurat Offline BNPB & BMKG',
-            style: TextStyle(
-              fontSize: 11,
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
+            'Panduan edukasi dan navigasi bantuan. Untuk kondisi terkini, lihat sumber resmi dan arahan petugas.',
+            style: AppTextStyles.caption.copyWith(height: 1.6),
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 
-  Widget _buildTypingIndicator() {
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: AppSpacing.pagePadding,
-        bottom: AppSpacing.md,
-      ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceWhite,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(
-            color: AppColors.borderNeutral.withValues(alpha: 0.8),
+  Widget _buildTypingIndicator() => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.pagePadding,
+      0,
+      AppSpacing.pagePadding,
+      16,
+    ),
+    child: AppCard(
+      child: Row(
+        children: [
+          const WeroIconDisc(
+            icon: Icons.more_horiz_rounded,
+            size: 34,
+            iconSize: 18,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primaryNavy.withValues(alpha: 0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Tera sedang menyiapkan jawaban…',
+              style: AppTextStyles.caption,
             ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: Image.asset(
-                'assets/images/icon.png',
-                width: 20,
-                height: 20,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
+          ),
+          const SizedBox(width: 10),
+          if (MediaQuery.disableAnimationsOf(context))
+            const Icon(
+              Icons.hourglass_top_rounded,
+              size: 16,
+              color: AppColors.orange,
+            )
+          else
             const SizedBox(
-              width: 12,
-              height: 12,
+              width: 15,
+              height: 15,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: AppColors.primaryNavy,
+                color: AppColors.orange,
               ),
             ),
-            const SizedBox(width: AppSpacing.xs + 2),
-            Text(
-              'Siaga AI sedang merumuskan langkah...',
-              style: AppTextStyles.caption.copyWith(
-                fontStyle: FontStyle.italic,
-                color: AppColors.mutedText,
-              ),
-            ),
-          ],
-        ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

@@ -40,7 +40,7 @@ class _AuthSpy extends AuthService {
   }
 }
 
-Future<void> form(
+Future<void> _form(
   WidgetTester tester,
   Completer<WebDemoCredentials?> response,
   _AuthSpy auth, {
@@ -157,7 +157,7 @@ void main() {
     (tester) async {
       final response = Completer<WebDemoCredentials?>();
       final auth = _AuthSpy();
-      await form(tester, response, auth);
+      await _form(tester, response, auth);
       response.complete(credentials);
       await tester.pump();
       await tester.pump();
@@ -184,7 +184,7 @@ void main() {
     tester,
   ) async {
     final response = Completer<WebDemoCredentials?>();
-    await form(tester, response, _AuthSpy());
+    await _form(tester, response, _AuthSpy());
     await tester.enterText(
       find.byType(TextFormField).first,
       'own@example.test',
@@ -201,7 +201,7 @@ void main() {
     expect(find.text('Belum punya akun? Daftar'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     final late = Completer<WebDemoCredentials?>();
-    await form(tester, late, _AuthSpy());
+    await _form(tester, late, _AuthSpy());
     await tester.tap(find.text('Gunakan akun sendiri'));
     await tester.pump();
     late.complete(credentials);
@@ -216,7 +216,7 @@ void main() {
     'native and ordinary login stay unfilled; a demo account can be cleared for personal login',
     (tester) async {
       final disabled = Completer<WebDemoCredentials?>();
-      await form(tester, disabled, _AuthSpy(), enabled: false);
+      await _form(tester, disabled, _AuthSpy(), enabled: false);
       disabled.complete(credentials);
       await tester.pump();
       await tester.pump();
@@ -225,7 +225,7 @@ void main() {
       expect(find.text('Gunakan akun sendiri'), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
       final enabled = Completer<WebDemoCredentials?>();
-      await form(tester, enabled, _AuthSpy());
+      await _form(tester, enabled, _AuthSpy());
       enabled.complete(credentials);
       await tester.pump();
       await tester.pump();

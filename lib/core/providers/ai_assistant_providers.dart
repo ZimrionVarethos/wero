@@ -46,9 +46,9 @@ class AiChatNotifier extends Notifier<AiChatState> {
       id: 'init_welcome',
       role: ChatRole.assistant,
       text:
-          'Halo! Saya **Asisten Siaga AI**.\n\n'
-          'Saya siap memberikan instruksi darurat cepat sesuai protokol resmi BNPB & BMKG, baik saat Anda terhubung internet maupun **dalam mode offline** saat sinyal darurat terputus.\n\n'
-          'Ada yang bisa saya bantu untuk keselamatan Anda saat ini?',
+          'Halo! Saya **Tera, asisten siaga Wero**.\n\n'
+          'Saya membantu menemukan panduan kesiapsiagaan dan fitur bantuan. Panduan tersimpan tetap bisa dibaca saat koneksi terputus.\n\n'
+          'Untuk kondisi darurat, ikuti arahan petugas dan sumber resmi. Mau mulai dari mana?',
       timestamp: DateTime.now(),
       isOfflineFallback: true,
       suggestedActions: const [

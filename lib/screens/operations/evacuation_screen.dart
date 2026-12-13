@@ -20,7 +20,6 @@ import 'widgets/evacuation_search_bar.dart';
 import 'widgets/facility_card.dart';
 import 'widgets/facility_detail_sheet.dart';
 import 'widgets/offline_map_download_dialog.dart';
-import 'widgets/sos_button.dart';
 import 'widgets/volunteer_sos_detail_sheet.dart';
 import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_header.dart';
@@ -269,10 +268,6 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
                 ),
               ),
             ),
-          ),
-          const Padding(
-            padding: EdgeInsets.all(AppSpacing.sm),
-            child: SosButton(),
           ),
         ],
       ),

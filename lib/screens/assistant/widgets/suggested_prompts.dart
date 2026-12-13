@@ -26,7 +26,7 @@ class SuggestedPrompts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 38,
+      height: 54,
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pagePadding),
         scrollDirection: Axis.horizontal,
@@ -41,12 +41,12 @@ class SuggestedPrompts extends StatelessWidget {
                 color: disabled
                     ? AppColors.textSecondary.withValues(alpha: 0.5)
                     : AppColors.textPrimary,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
                 fontSize: 12,
               ),
             ),
             backgroundColor: AppColors.surface,
-            side: const BorderSide(color: AppColors.border),
+            side: const BorderSide(color: AppColors.navy),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadius.button),
             ),

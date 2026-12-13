@@ -11,7 +11,9 @@ import '../../../widgets/sos_manage_sheet.dart';
 import 'sos_dialog.dart';
 
 class SosButton extends ConsumerWidget {
-  const SosButton({super.key});
+  const SosButton({super.key, this.compact = false});
+
+  final bool compact;
 
   static Future<void> _confirm(BuildContext context, WidgetRef ref) async {
     final user = ref.read(currentUserProvider);
@@ -91,6 +93,23 @@ class SosButton extends ConsumerWidget {
     final status = ref.watch(activeSosProvider);
     final sos = status.asData?.value;
     final color = sos != null ? AppColors.navy : AppColors.surface;
+
+    if (compact) {
+      return IconButton(
+        visualDensity: VisualDensity.standard,
+        tooltip: sos == null
+            ? 'SOS · Bantuan darurat'
+            : 'SOS · Lihat status bantuan',
+        icon: const Icon(
+          Icons.warning_rounded,
+          color: AppColors.awas,
+          size: 24,
+        ),
+        onPressed: sos != null
+            ? () => _showStatus(context, ref)
+            : () => _confirm(context, ref),
+      );
+    }
 
     return Material(
       color: sos != null ? AppColors.surface : AppColors.awas,

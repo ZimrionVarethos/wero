@@ -12,16 +12,14 @@ import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_navigation.dart';
 import '../widgets/app_header.dart';
-import '../widgets/atlas_primary_button.dart';
 import '../widgets/atlas_scaffold.dart';
-import '../widgets/atlas_section_hero.dart';
 import '../widgets/cards/app_card.dart';
 import '../widgets/tera_assistant_launcher.dart';
 import '../widgets/volcano_tour_entry.dart';
 import 'activity/widgets/condition_summary_banner.dart';
+import 'activity/widgets/greeting_banner.dart';
 import 'activity/widgets/local_community_section.dart';
 import 'activity/widgets/quick_access_bar.dart';
-import 'operations/widgets/sos_button.dart';
 
 class ActivityScreen extends ConsumerWidget {
   const ActivityScreen({super.key});
@@ -61,70 +59,15 @@ class ActivityScreen extends ConsumerWidget {
               96,
             ),
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text('Beranda', style: AppTextStyles.display),
-                    ),
-                  ),
-                  if (user == null)
-                    WeroSecondaryButton(
-                      label: 'Masuk',
-                      icon: Icons.login_rounded,
-                      onPressed: () => context.push(AppRoutes.login),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: OutlinedButton.icon(
-                  onPressed: () => context.push(
-                    user == null
-                        ? AppRoutes.onboardingRegion
-                        : AppRoutes.profile,
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(44, 40),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    side: const BorderSide(color: AppColors.line),
-                  ),
-                  icon: const Icon(
-                    Icons.place_outlined,
-                    size: 17,
-                    color: AppColors.orange,
-                  ),
-                  label: Text(
-                    regionName ??
-                        (user == null
-                            ? 'Pilih gunung pantauan'
-                            : 'Atur wilayah di Profil'),
-                    style: AppTextStyles.label,
-                  ),
+              GreetingBanner(
+                displayName: profile?.displayName,
+                regionName: regionName,
+                onRegionPressed: () => context.push(
+                  user == null ? AppRoutes.onboardingRegion : AppRoutes.profile,
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              const SosButton(),
               const SizedBox(height: AppSpacing.md),
               const ConditionSummaryBanner(),
-              const SizedBox(height: AppSpacing.md),
-              AtlasSectionHero(
-                eyebrow: 'Wero · Merapi Saat Fajar',
-                title: 'Kenali Merapi.\nSiapkan langkah.',
-                description: 'Baca sumber resmi, kenali lingkungan, dan siapkan bantuan bersama di desamu.',
-                icon: Icons.wb_twilight_rounded,
-                trailing: WeroSecondaryButton(
-                  label: 'Tur gunung 3D',
-                  icon: Icons.view_in_ar_outlined,
-                  onPressed: () => context.push(AppRoutes.volcanoTour),
-                ),
-              ),
               const SizedBox(height: AppSpacing.xl),
               Text('Peta dan bantuan', style: AppTextStyles.sectionTitle),
               const SizedBox(height: AppSpacing.md),

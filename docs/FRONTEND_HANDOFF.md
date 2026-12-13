@@ -111,7 +111,11 @@ Setelah mengedit Flutter, rebuild lewat script staging dan ganti APK. Setelah me
 
 ## Sistem desain dan simulasi mobile
 
-Gunakan `AtlasScaffold` untuk halaman konten agar latar bertekstur, jarak, dan permukaan tetap seragam. `AtlasSurfaces.card`/`AppCard` menyediakan radius 22, border lembut, dan bayangan. `AtlasSectionHero` menyediakan judul/intro halaman; `AppFeedbackCard` tetap dipakai untuk loading, kosong, error, dan offline. Warna status resmi dan tindakan SOS tetap dibedakan dari warna dekorasi.
+Beranda memakai `GreetingBanner` dengan sapaan nama depan, pilihan wilayah, dan pemandangan pixel `assets/images/atlas/landscape-banner.webp` (salinan aset landing `merapi-foothills-dense-v1.webp`). SOS tersedia sebagai ikon segitiga merah di `AppHeader`, tepat sebelum riwayat; ikon membuka konfirmasi atau status kasus yang sudah ada. Membuka ikon tidak mengirim permintaan. Hindari menambahkan kembali tombol SOS besar di isi beranda atau peta.
+
+Percakapan Tera memakai kartu putih dengan outline navy dan bayangan tegas, pesan warga serta aksi beraksen peach. Intro dan saran ikut bergulir agar kolom kirim tetap dapat digunakan saat keyboard terbuka. Reset percakapan berada di kartu intro. Logo tetap satu identitas melalui `AppLogo`: varian gelap untuk permukaan terang, varian putih (`light: true`) untuk pemandangan gelap. Jangan memilih varian logo hanya berdasarkan nama layar.
+
+Gunakan `AtlasScaffold` untuk halaman konten agar latar bertekstur, jarak, dan permukaan tetap seragam. `AtlasSurfaces.card`/`AppCard` menyediakan radius dari token tema, outline navy, dan bayangan. `AtlasSectionHero` menyediakan judul/intro halaman; `AppFeedbackCard` tetap dipakai untuk loading, kosong, error, dan offline. Warna status resmi dan tindakan SOS tetap dibedakan dari warna dekorasi.
 
 Tur berada di `lib/screens/simulation/volcano_tour_screen.dart`, dengan data langkah di `lib/models/volcano_tour.dart` serta mesh/proyeksi/painter pada `lib/widgets/volcano/`. Renderer menggambar geometri 3D lokal melalui Canvas Flutter. Terrain dan partikel dipisahkan agar terrain tidak digambar ulang setiap tick animasi. Tidak ada WebView, token API, atau pengambilan data bahaya nyata pada tur.
 
