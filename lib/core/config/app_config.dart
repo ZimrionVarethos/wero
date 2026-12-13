@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 abstract final class AppConfig {
@@ -20,10 +21,29 @@ abstract final class AppConfig {
       supabaseAnonKey.isNotEmpty &&
       supabaseUrl != 'https://placeholder-project.supabase.co';
 
-  static const String webBackendUrl = String.fromEnvironment(
+  static const String _nativeBackendUrl = String.fromEnvironment(
     'BACKEND_URL',
     defaultValue: 'https://wero-mu.vercel.app',
   );
+
+  static String get webBackendUrl => resolveBackendUrl(
+    isWeb: kIsWeb,
+    pageUri: Uri.base,
+    nativeUrl: _nativeBackendUrl,
+  );
+
+  static String resolveBackendUrl({
+    required bool isWeb,
+    required Uri pageUri,
+    required String nativeUrl,
+  }) {
+    if (isWeb &&
+        pageUri.path.startsWith('/app/') &&
+        (pageUri.scheme == 'https' || pageUri.scheme == 'http')) {
+      return pageUri.origin;
+    }
+    return nativeUrl.replaceAll(RegExp(r'/+$'), '');
+  }
 
   static bool get isGeminiConfigured => webBackendUrl.isNotEmpty;
 

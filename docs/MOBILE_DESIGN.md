@@ -19,6 +19,10 @@ Navigasi mempertahankan lima tujuan dan tampilan kapsul Atlas. Layout kini memba
 
 Rute `/volcano-tour` dapat dibuka tanpa login dan tersedia dari Beranda, Explore, serta Pantauan MAGMA.
 
+Demo aktual tersedia melalui `/demo` dan bagian Demo landing page. Tombol tur 3D membukanya langsung tanpa login. Indikator loading baru hilang setelah Flutter merender frame pertama. Iframe menggunakan viewport logis 390 × 844, lalu diskalakan agar proporsi aplikasi tetap sesuai HP. Gunakan Tab penuh untuk memeriksa ukuran layar lain.
+
+Jalankan `powershell -File scripts/update-mobile-demo.ps1` dari root setelah mengubah Flutter. Script menyiapkan konfigurasi publik, membangun staging terisolasi, menyalin ke `web/public/app`, mencatat ID/waktu build, dan memeriksa aset dari kebocoran secret yang terkonfigurasi. Vercel perlu menerima hasil build ini melalui push. Aset demo direvalidasi dan worker Flutter lama pada scope `/app/` dinonaktifkan; cache/session aplikasi lain tidak dihapus.
+
 - Model lokal memiliki vertex 3D, permukaan segitiga, proyeksi perspektif, pengurutan kedalaman, dan peneduhan.
 - Geser untuk berputar/mengubah sudut; cubit atau gunakan tombol untuk zoom. Zoom dibatasi dan dapat di-reset.
 - Enam pilihan: bentang gunung, kawah, kolom abu, awan panas, lahar, dan permukiman.

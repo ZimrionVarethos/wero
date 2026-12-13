@@ -87,7 +87,7 @@ export default function HeroScene() {
       {viewMode === "DEMO" ? (
 
         <div className="absolute inset-0 flex items-center justify-center pt-14 pb-4">
-          <PhoneMockup demoUrl="/app/index.html" />
+          <PhoneMockup />
         </div>
       ) : (
 

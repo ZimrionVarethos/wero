@@ -1,12 +1,37 @@
 {
-  "checkedAt": "2026-12-11T16:14:56.994Z",
-  "hash": "#/volcano-tour",
-  "flutterView": true,
-  "overflow": false,
-  "firstFrame": true,
+  "checkedAt": "2026-12-13T01:10:18.502Z",
+  "build": "708576315ae9",
+  "desktop": {
+    "overflow": false,
+    "frameWidth": 390,
+    "frameHeight": 844,
+    "route": "#/volcano-tour",
+    "buildLabel": true
+  },
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false,
+      "iframeWidth": 390
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "iframeWidth": 390
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "iframeWidth": 390
+    }
+  ],
+  "failedBootstrapHandled": true,
+  "magmaShortcut": true,
+  "applicationShortcut": true,
+  "backendRequestsUsePreviewOrigin": true,
+  "appCacheControl": "no-cache, max-age=0, must-revalidate",
+  "appDirectoryRedirect": true,
   "uncaughtErrors": [],
-  "externalFontRequests": 1,
-  "directMagmaRequests": 0,
   "productionDataBlocked": true,
   "passed": true
 }

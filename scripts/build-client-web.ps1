@@ -18,7 +18,7 @@ Get-ChildItem -LiteralPath $repoPath -Filter '*.png' -File | ForEach-Object {
 }
 $stageWeb = Join-Path $stagePath 'web'
 New-Item -ItemType Directory -Path $stageWeb -Force | Out-Null
-foreach ($name in @('index.html', 'manifest.json', 'favicon.png')) {
+foreach ($name in @('index.html', 'manifest.json', 'favicon.png', 'mobile-shell.js')) {
     Copy-Item -LiteralPath (Join-Path $repoPath ('web\' + $name)) -Destination (Join-Path $stageWeb $name)
 }
 Copy-Item -LiteralPath (Join-Path $repoPath 'web\icons') -Destination (Join-Path $stageWeb 'icons') -Recurse

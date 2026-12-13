@@ -71,6 +71,7 @@ Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database
 ### Halaman
 
 - `/`: landing page dan demo mobile.
+- `/demo`: aplikasi Flutter interaktif, langsung membuka tur gunung 3D tanpa login.
 - `/pantauan`: pantauan MAGMA publik.
 - `/admin/login`: login petugas menggunakan Supabase Auth.
 - `/admin/magma`, `/admin/sos`, `/admin/siaran`: laporan resmi dan operasi petugas.
@@ -97,6 +98,18 @@ Copy-Item build/app/outputs/flutter-apk/app-release.apk web/public/wero.apk
 ```
 
 **Gunakan script staging untuk Flutter web.** Folder `web/` juga menyimpan backend dan environment; `flutter build web` langsung dari root berisiko menyalinnya ke aset publik. Staging menggunakan daftar file yang diizinkan dan menolak direktori backend/environment.
+
+Untuk memperbarui demo browser setelah mengedit Flutter, cukup jalankan dari root:
+
+```powershell
+powershell -File scripts/update-mobile-demo.ps1
+cd web
+npm run dev -- --port 3100
+```
+
+Buka `http://localhost:3100/demo` atau bagian Demo di landing page. Demo memakai build Flutter yang sama dengan aplikasi, dengan viewport 390 × 844, pintasan tur 3D/MAGMA/aplikasi, dan waktu build WIB. Tur berisi enam bagian edukasi, kontrol putar/zoom/reset, serta jeda animasi; model gunung adalah rekaan. Fitur akun tetap memerlukan login. Backend demo yang dihosting di `/app/` mengikuti domain tempat demo dibuka; Android dan server pengembangan Flutter terpisah menggunakan `BACKEND_URL` dari Dart defines.
+
+Hasil pembaruan ada di `web/public/app`; sertakan folder itu dalam commit/push. Build Vercel biasa hanya membangun Next.js, sehingga perubahan `lib/` perlu dibangun melalui script di atas sebelum push. Website publik menampilkan pembaruan setelah deployment selesai. Jika server produksi lokal sudah berjalan dengan `npm start`, restart server setelah mengganti aset demo.
 
 APK demo memakai signing debug. Signing produksi dan uji perangkat nyata tetap diperlukan untuk distribusi produksi. Setelah mengganti kode Flutter, rebuild Flutter web dan APK agar demo yang diunduh sesuai source.
 

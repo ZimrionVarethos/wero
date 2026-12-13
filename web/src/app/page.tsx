@@ -76,7 +76,7 @@ export default function Home() {
               <div className="step" key={title}><strong>{i + 1}</strong><div><h3>{title}</h3><p>{description}</p></div></div>
             ))}
           </div>
-          <div className="device"><PhoneMockup demoUrl="/app/index.html" /></div>
+          <div className="device"><PhoneMockup /><Link href="/demo" className="mt-5 text-sm font-semibold underline underline-offset-4">Buka halaman demo mobile</Link></div>
         </section>
         <section id="tentang" className="split">
           <div><b className="eyebrow">Tentang Wero</b><h2>Warga dan posko, terhubung.</h2></div>

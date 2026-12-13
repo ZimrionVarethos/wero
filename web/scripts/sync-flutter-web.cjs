@@ -1,5 +1,6 @@
 const fs=require('node:fs');
 const path=require('node:path');
+const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'../..');
 const source=path.join(root,'.temp/flutter-client/build/web');
 const destination=path.join(root,'web/public/app');
@@ -14,4 +15,8 @@ if(path.resolve(destination)!==path.join(root,'web/public/app'))throw Error('Une
 fs.rmSync(destination,{recursive:true,force:true});
 fs.mkdirSync(destination,{recursive:true});
 fs.cpSync(source,destination,{recursive:true});
+const digest=crypto.createHash('sha256');
+for(const name of ['main.dart.js','index.html','mobile-shell.js'])digest.update(fs.readFileSync(path.join(destination,name)));
+const build={id:digest.digest('hex').slice(0,12),builtAt:new Date().toISOString()};
+fs.writeFileSync(path.join(destination,'build-info.json'),JSON.stringify(build,null,2)+'\n');
 console.log('Isolated Flutter web build copied; backend directories and environment files excluded.');
