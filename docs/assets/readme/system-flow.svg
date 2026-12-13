@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">Alur Wero: pantau informasi, kirim SOS, koordinasi, dan pantau progres</title>
+  <desc id="desc">Informasi MAGMA diakses melalui backend Wero. Warga mengirim SOS dengan konfirmasi; server mencatatnya. Petugas menawarkan tugas kepada relawan. Status penerimaan, keberangkatan, kedatangan, dan penyelesaian diperbarui secara terpisah kepada warga.</desc>
+  <defs>
+    <g id="card" shape-rendering="crispEdges"><path d="M0 14H14V0H326V14H340V286H326V300H14V286H0Z" fill="#10263d" transform="translate(0 7)"/><path d="M0 14H14V0H326V14H340V286H326V300H14V286H0Z" fill="#fff" stroke="#10263d" stroke-width="3"/></g>
+    <g id="arrow" fill="#bf4305" shape-rendering="crispEdges"><path d="M0 10H16V0H20V6H26V12H32V18H26V24H20V30H16V20H0Z"/></g>
+    <g id="mountain" shape-rendering="crispEdges"><path d="M0 64V48H12V32H24V16H36V0H48V16H60V32H72V48H84V64Z" fill="#10263d"/><path d="M24 32V20H36V8H48V20H60V32H48V24H36V32Z" fill="#ffe1cf"/></g>
+    <g id="phone" shape-rendering="crispEdges"><path d="M8 0H56V8H64V72H56V80H8V72H0V8H8Z" fill="#10263d"/><path d="M8 12H56V62H8Z" fill="#fff"/><path d="M16 20H48V28H16ZM16 34H40V42H16ZM24 68H40V72H24Z" fill="#bf4305"/></g>
+    <g id="posko" shape-rendering="crispEdges"><path d="M0 28H12V16H24V4H60V16H72V28H84V36H0Z" fill="#bf4305"/><path d="M8 36H76V80H8Z" fill="#10263d"/><path d="M32 48H52V80H32ZM16 46H24V58H16ZM60 46H68V58H60Z" fill="#fff"/></g>
+    <g id="check" shape-rendering="crispEdges"><path d="M12 0H68V12H80V68H68V80H12V68H0V12H12Z" fill="#10263d"/><path d="M12 36H24V48H36V36H48V24H60V12H72V36H60V48H48V60H36V72H24V60H12Z" fill="#ffe1cf"/></g>
+  </defs>
+  <path d="M0 20H20V0H1580V20H1600V830H1580V850H20V830H0Z" fill="#f2f5f5"/>
+  <g font-family="Arial,sans-serif" fill="#10263d">
+    <text x="64" y="62" font-size="22" font-family="monospace" font-weight="700" letter-spacing="3" fill="#bf4305">ALUR WERO</text>
+    <text x="64" y="119" font-size="44" font-weight="700">Dari informasi ke bantuan terkoordinasi.</text>
+    <g shape-rendering="crispEdges"><path d="M64 153H1536V233H64Z" fill="#10263d"/><path d="M64 153H76V165H64ZM1524 221H1536V233H1524Z" fill="#ffe1cf"/></g>
+    <text x="92" y="186" font-size="25" font-weight="700" fill="#fff">MAGMA / PVMBG → Backend Wero + cache → Aplikasi warga</text>
+    <text x="92" y="216" font-size="20" fill="#d6eef2">Data, sumber, dan waktu laporan tetap dibedakan. Kredensial API berada di server.</text>
+    <g transform="translate(64 271)">
+      <use href="#card"/>
+      <rect x="20" y="20" width="48" height="34" fill="#ffe1cf"/><text x="29" y="45" font-family="monospace" font-size="24" font-weight="700">01</text>
+      <use href="#mountain" x="28" y="76"/>
+      <text x="24" y="193" font-size="29" font-weight="700">Pantau informasi</text>
+      <text x="24" y="235" font-size="24">Baca laporan MAGMA.</text>
+      <text x="24" y="267" font-size="24">Lihat sumber &amp; waktu.</text>
+    </g>
+    <use href="#arrow" x="407" y="406"/>
+    <g transform="translate(442 271)">
+      <use href="#card"/>
+      <rect x="20" y="20" width="48" height="34" fill="#ffe1cf"/><text x="29" y="45" font-family="monospace" font-size="24" font-weight="700">02</text>
+      <use href="#phone" x="28" y="68"/>
+      <text x="24" y="193" font-size="29" font-weight="700">Kirim SOS privat</text>
+      <text x="24" y="235" font-size="24">Warga mengonfirmasi.</text>
+      <text x="24" y="267" font-size="24">Server mencatat SOS.</text>
+    </g>
+    <use href="#arrow" x="785" y="406"/>
+    <g transform="translate(820 271)">
+      <use href="#card"/>
+      <rect x="20" y="20" width="48" height="34" fill="#ffe1cf"/><text x="29" y="45" font-family="monospace" font-size="24" font-weight="700">03</text>
+      <use href="#posko" x="28" y="66"/>
+      <text x="24" y="193" font-size="29" font-weight="700">Posko koordinasi</text>
+      <text x="24" y="235" font-size="24">Petugas tawarkan tugas.</text>
+      <text x="24" y="267" font-size="24">Relawan menanggapi.</text>
+    </g>
+    <use href="#arrow" x="1163" y="406"/>
+    <g transform="translate(1198 271)">
+      <use href="#card"/>
+      <rect x="20" y="20" width="48" height="34" fill="#ffe1cf"/><text x="29" y="45" font-family="monospace" font-size="24" font-weight="700">04</text>
+      <use href="#check" x="28" y="66"/>
+      <text x="24" y="193" font-size="29" font-weight="700">Pantau progres</text>
+      <text x="24" y="235" font-size="24">Warga melihat status.</text>
+      <text x="24" y="267" font-size="24">Bantuan ditindaklanjuti.</text>
+    </g>
+    <text x="64" y="623" font-size="24" font-weight="700">Status berubah sesuai konfirmasi, bukan perkiraan aplikasi.</text>
+    <g fill="#ffe1cf" stroke="#10263d" stroke-width="2" shape-rendering="crispEdges">
+      <path d="M64 651H330V715H64Z"/><path d="M365 651H631V715H365Z"/><path d="M666 651H932V715H666Z"/><path d="M967 651H1233V715H967Z"/><path d="M1268 651H1534V715H1268Z"/>
+    </g>
+    <g font-size="21" font-weight="700" text-anchor="middle">
+      <text x="197" y="690">Tercatat di posko</text><text x="498" y="690">Tim menerima tugas</text><text x="799" y="690">Relawan berangkat</text><text x="1100" y="690">Relawan tiba</text><text x="1401" y="690">Bantuan selesai</text>
+    </g>
+    <g font-family="monospace" font-size="28" font-weight="700" fill="#bf4305"><text x="337" y="692">→</text><text x="638" y="692">→</text><text x="939" y="692">→</text><text x="1240" y="692">→</text></g>
+    <text x="64" y="762" font-size="22" fill="#42586a">SOS dikirim atas tindakan warga. Membaca laporan tidak otomatis mengirim permintaan bantuan.</text>
+    <text x="64" y="797" font-size="22" fill="#42586a">Lokasi SOS hanya untuk pemilik, petugas berwenang, dan relawan yang ditugaskan.</text>
+    <g shape-rendering="crispEdges" fill="#10263d"><rect x="1462" y="34" width="14" height="14"/><rect x="1487" y="34" width="14" height="14" fill="#bf4305"/><rect x="1512" y="34" width="14" height="14" fill="#c7d2d9"/></g>
+  </g>
+</svg>

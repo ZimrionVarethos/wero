@@ -1,32 +1,104 @@
-﻿# Wero — we are hero
+<div align="center">
 
-Platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia. Wero menghubungkan informasi bersumber, aplikasi warga, SOS, dan dashboard koordinasi petugas. Flutter menyediakan fitur warga dan materi belajar; Next.js menyediakan pengenalan produk, download APK, Cek Update, dashboard, serta backend.
+<a href="docs/assets/readme/showcase.png">
+  <img src="docs/assets/readme/showcase.png" alt="Wero: mockup dashboard web petugas dan aplikasi mobile warga berdampingan, menggunakan data simulasi" width="100%" />
+</a>
 
-Wero bukan kanal peringatan resmi PVMBG. Level aktivitas gunung mengikuti MAGMA. Indikator gempa BMKG yang dihitung Wero, laporan warga, dan siaran petugas harus ditampilkan sebagai informasi dari sumber yang berbeda.
+<h1>Wero — we are hero</h1>
 
-## Mulai di sini
+<p><strong>Platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia.</strong></p>
 
-| Keperluan | Dokumen |
+<p>MAGMA API Hackathon 2026 · Flutter · Next.js · Supabase / PostGIS</p>
+
+<p>
+  <a href="https://wero-mu.vercel.app">Website</a> ·
+  <a href="https://wero-mu.vercel.app/demo">Demo mobile</a> ·
+  <a href="https://wero-mu.vercel.app/wero.apk">Unduh APK</a> ·
+  <a href="#video-demo">Video demo</a> ·
+  <a href="#alur-kerja">Alur kerja</a>
+</p>
+
+</div>
+
+*Preview memakai tangkapan layar aplikasi asli dengan data simulasi. Klik gambar untuk melihat ukuran penuh.*
+
+## Sekilas Wero
+
+Saat menghadapi bencana, warga perlu informasi yang jelas dan akses bantuan. Posko perlu mengetahui siapa yang menunggu, siapa yang ditugaskan, dan bagaimana perkembangan penanganannya.
+
+**Wero menghubungkan keduanya:** aplikasi mobile untuk warga dan relawan, serta dashboard web untuk koordinasi petugas. Informasi MAGMA menjadi rujukan geologi utama, dilengkapi data gempa BMKG, peta bantuan, panduan belajar, dan kabar komunitas yang dimoderasi.
+
+| Kebutuhan | Jawaban Wero |
 | --- | --- |
-| Meneruskan desain dan implementasi frontend | [FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) |
-| Environment, migrasi, dan Vercel | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Batas produk dan arsitektur | [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Kontrol keamanan dan hasil pemeriksaan | [SECURITY.md](SECURITY.md), [docs/security](docs/security) |
-| Pengumpulan lomba, komponen, dan AI | [SUBMISSION.md](SUBMISSION.md), [THIRD_PARTY.md](THIRD_PARTY.md), [AI_USAGE.md](AI_USAGE.md) |
+| Memeriksa informasi bencana yang bersumber | Sorotan MAGMA, laporan gunung api, informasi gempa BMKG, serta sumber dan waktu yang terlihat jelas. |
+| Meminta bantuan dan mengetahui progresnya | SOS privat, konfirmasi server, penugasan posko, dan pembaruan status relawan. |
+| Menyiapkan diri sebelum jaringan terganggu | Panduan belajar, salinan laporan, metadata posko, dan kontak kerabat yang dapat disiapkan lebih awal. |
 
-## Struktur proyek
+Wero bukan kanal peringatan resmi PVMBG. Data resmi, siaran petugas, laporan komunitas, serta materi edukasi dibedakan sumbernya.
 
-| Lokasi | Isi |
+## Coba Wero
+
+1. Buka **[website](https://wero-mu.vercel.app)** untuk mengenal aplikasi, mengecek informasi, atau mengunduh APK.
+2. Buka **[demo mobile](https://wero-mu.vercel.app/demo)**, tekan **Mulai**, lalu **Masuk ke Wero**. Jika akun demo tersedia, kolom login terisi otomatis; pengguna tetap mengonfirmasi login.
+3. Baca slide **MAGMA** pada Sorotan, geser ke gempa **BMKG**, lalu jelajahi peta bantuan, materi belajar, dan Kerabat Siaga.
+
+Akun demo web merupakan akun warga uji bersama. Akses dashboard petugas memakai akun dan peran tersendiri. Alur SOS serta penugasan diperagakan dengan data simulasi sesuai [skenario demo](DEMO_CHECKLIST.md).
+
+## Video demo
+
+[![Video demo Wero](docs/assets/readme/video-demo.svg)][video-demo]
+
+*Demonstrasi alur informasi, SOS, dan koordinasi bantuan.*
+
+## Alur kerja
+
+![Alur Wero: pantau informasi resmi, kirim SOS privat, posko berkoordinasi dengan relawan, lalu warga memantau progres bantuan](docs/assets/readme/system-flow.svg)
+
+**Satu alur yang mudah diikuti:** warga membaca informasi bersumber → mengirim SOS saat membutuhkan bantuan → petugas menawarkan tugas kepada relawan → warga melihat perkembangan hingga bantuan diselesaikan.
+
+SOS baru berstatus tercatat setelah server mengonfirmasi. **Menerima tugas, berangkat, dan tiba merupakan pembaruan terpisah.** Membaca laporan bencana tidak otomatis mengirim SOS.
+
+## Fitur utama
+
+| Fitur | Untuk siapa | Yang dilakukan |
+| --- | --- | --- |
+| **Sorotan & laporan MAGMA** | Warga dan petugas | MAGMA tampil pertama; baca status, tanggal, laporan, dan rekomendasi sumber. Gempa BMKG dimuat ketika slidenya dibuka. |
+| **Peta bantuan** | Warga dan relawan | Temukan posko serta titik kumpul terverifikasi dan simpan metadata titik yang diperlukan. |
+| **SOS privat** | Warga | Konfirmasikan kebutuhan dan lokasi; lihat status penanganan yang dicatat server. |
+| **Dashboard koordinasi** | Petugas dan posko | Pantau antrean SOS, tawarkan tugas, kelola titik bantuan, siaran, moderasi, dan riwayat tindakan sesuai wewenang. |
+| **Belajar & video mitigasi** | Warga | Materi gunung api, gempa, tsunami, dan gerakan tanah, disertai sumber, kuis, bacaan offline, serta video pilihan. |
+| **Kerabat Siaga** | Warga dan keluarga | Simpan kontak, buat check-in, tinjau pesan, lalu pilih penerima melalui WhatsApp atau salin pesan. |
+| **Tera, asisten siaga** | Warga | Temukan panduan edukasi dan navigasi fitur melalui percakapan; bukan sumber penetapan status bahaya. |
+
+## Pemanfaatan API MAGMA
+
+- **Data menjadi bagian utama aplikasi.** Katalog gunung, status aktivitas, laporan, dan rekomendasi MAGMA digunakan pada aplikasi warga serta dashboard petugas.
+- **Akses melalui backend.** Login dan permintaan MAGMA dilakukan server; kredensial serta token tidak disertakan pada aplikasi mobile atau bundle browser.
+- **Token dan cache dipakai bersama.** Backend menggunakan PostgreSQL untuk cache lima menit, penguncian refresh, penggunaan kembali token, dan pengendalian anggaran permintaan.
+- **Makna sumber dipertahankan.** Sorotan tidak menambah klasifikasi bahaya hasil hitungan Wero. Tanggal laporan, waktu sinkronisasi, dan label salinan tersimpan ditampilkan sebagai informasi yang berbeda.
+
+Data gempa BMKG, kabar petugas, dan laporan komunitas tidak disamakan dengan level aktivitas gunung api. Kontrak integrasi tersedia pada [handoff frontend](docs/FRONTEND_HANDOFF.md).
+
+## Teknologi
+
+| Bagian | Teknologi |
 | --- | --- |
-| `lib/screens`, `lib/widgets`, `lib/theme` | Layar, komponen, dan token desain Flutter |
-| `lib/core/providers`, `lib/services`, `lib/models` | State, integrasi data, dan model aplikasi |
-| `web/src/app`, `web/src/components` | Halaman Next.js, dashboard, komponen, dan rute API |
-| `web/src/lib/magma` | Normalisasi, token, cache bersama, budget, dan sinkronisasi MAGMA |
-| `supabase/migrations` | Skema PostgreSQL/PostGIS, fungsi, grant, dan RLS |
-| `web/public/preview-mobile` | Prototipe statis berlabel simulasi; terpisah dari Flutter |
-| `scripts`, `web/scripts` | Build aman, migrasi, inventaris, dan pemeriksaan aset |
+| Aplikasi warga & relawan | Flutter / Dart, Riverpod, GoRouter |
+| Website, dashboard & backend | Next.js 16, React 19, TypeScript |
+| Identitas, data & akses | Supabase Auth, PostgreSQL / PostGIS, RLS |
+| Peta | flutter_map, OpenStreetMap; Mapbox opsional melalui konfigurasi backend |
+| Informasi geologi | API MAGMA Indonesia / PVMBG dan data gempa BMKG |
+| Edukasi & percakapan | Panduan lokal, kuis, video YouTube; Gemini opsional |
+| Desain | Lanskap pixel, panel putih, outline navy, aksen peach, dan ikon Solar terpilih |
 
-## Backend lokal
+Versi dependency, sumber, dan lisensi dicatat di [inventaris Flutter](docs/components-flutter.csv), [inventaris web](docs/components-web.csv), serta [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Instalasi dan pengembangan
+
+<details>
+<summary><strong>Buka panduan backend, database, dan konfigurasi environment</strong></summary>
+
+### Backend lokal
 
 Gunakan Node.js 24.12 atau lebih baru pada jalur 24.x, Flutter/Dart yang kompatibel dengan `pubspec.lock`, serta database Supabase dengan PostGIS.
 
@@ -49,12 +121,13 @@ Isi `web/.env.local` sebelum menjalankan backend. Next.js membaca environment di
 | `CRON_SECRET` | Bearer rahasia untuk sinkronisasi terjadwal |
 | `WERO_BACKEND_URL` | URL backend yang disalin ke konfigurasi build mobile |
 | `YT_URL` | Link video YouTube demo Wero pada landing; opsional, tersedia fallback jika kosong atau tidak valid |
+| `YT_MOBILE_URL` | Link video mitigasi khusus mobile, dibaca dari backend saat berjalan |
 
 Default layanan adalah `NOTIFICATION_PROVIDER=inbox` dan `AI_PROVIDER=offline`. Peta memilih Mapbox saat `NEXT_PUBLIC_MAPBOX_TOKEN` berisi token publik `pk.` yang aktif dan `MAP_PROVIDER` tidak diisi atau bernilai `mapbox`; gunakan `MAP_PROVIDER=osm` untuk memilih OpenStreetMap secara eksplisit. FCM, Mapbox, dan Gemini memerlukan konfigurasi terpisah serta pemeriksaan ketentuan lomba. Kunci server tidak boleh memakai awalan `NEXT_PUBLIC_` atau masuk ke Dart defines.
 
 Untuk video demo di landing, isi `YT_URL` dengan link YouTube pada Environment Variables Vercel, lalu redeploy. Lokal memakai `YT_URL` di `web/.env.local`. Nilai dibaca saat build, tanpa awalan `NEXT_PUBLIC_`. Jika belum diisi atau URL tidak valid, tampil poster “Video demo segera hadir”. Player mengikuti format embed dan domain [Privacy Enhanced Mode YouTube](https://support.google.com/youtube/answer/171780?hl=en), tanpa autoplay.
 
-### Database
+#### Database
 
 Untuk database baru, terapkan migrasi berurutan. Database lama yang telah memiliki migrasi dasar cukup menerima migrasi yang belum terpasang:
 
@@ -74,7 +147,7 @@ node scripts/migrate-family.cjs --apply
 
 Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database di `.temp/migration-backups` dan menguji akses dengan fixture yang seluruhnya dibatalkan. Migrasi ketiga memisahkan wilayah wewenang petugas dalam `public.admin_jurisdictions`, memperketat RLS posko/SOS, serta menyembunyikan seed bencana dan posko simulasi lama yang belum diverifikasi. Tinjau penetapan wilayah awal yang disalin dari profil petugas lama. Penetapan berikutnya harus melalui SQL/server tepercaya, bukan edit profil warga.
 
-### Halaman
+#### Halaman
 
 Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan disimpan pada `wero-theme` di browser; kunjungan tanpa pilihan mengikuti tema perangkat. Ornamen lanskap pixel art memakai WebP teroptimasi yang mengikuti detail gambar hero, dengan gradasi terang/gelap dan potongan yang diselaraskan pada sambungan hero. Panel teks memakai permukaan yang tetap terbaca. Iframe demo Flutter tetap memakai tema aplikasinya sendiri. Prompt dan asal aset ada di `docs/art/merapi-foothills-dense-v1.prompt.txt`.
 
@@ -89,7 +162,12 @@ Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan
 
 Berikan peran melalui `public.user_roles`. `ADMIN_EMAILS` hanya untuk bootstrap akun dengan email terverifikasi; kosongkan setelah peran resmi disiapkan. Demo web dapat memakai akun warga khusus yang dikonfigurasi melalui env; tidak ada password bawaan di source atau hasil build.
 
-## Mobile dan build
+</details>
+
+<details>
+<summary><strong>Buka panduan menjalankan Flutter, membuat APK, dan memperbarui demo browser</strong></summary>
+
+### Mobile dan build
 
 Alur login wajib, konfigurasi Mapbox, dan transisi notifikasi dijelaskan pada [panduan mobile](docs/MOBILE_AUTH_MAP_NOTIFICATIONS.md). Guard Flutter tidak menggantikan pemeriksaan izin di backend/RLS.
 
@@ -130,7 +208,7 @@ Buka `http://localhost:3100/demo` atau bagian Demo di landing page. Demo memakai
 
 Hasil pembaruan ada di `web/public/app`; sertakan folder itu dalam commit/push. Build Vercel biasa hanya membangun Next.js, sehingga perubahan `lib/` perlu dibangun melalui script di atas sebelum push. Website publik menampilkan pembaruan setelah deployment selesai. Jika server produksi lokal sudah berjalan dengan `npm start`, restart server setelah mengganti aset demo.
 
-## Materi belajar
+### Materi belajar
 
 Materi gunung api, gempa, tsunami, dan gerakan tanah disediakan di aplikasi Flutter, termasuk rujukan, pemeriksaan editorial, kuis, dan bacaan offline. Website publik tidak lagi menampilkan katalog belajar, progres, atau kuis. Halaman dan tautan unduhan belajar web yang lama mengarahkan pengunjung ke penjelasan aplikasi pada About.
 
@@ -138,7 +216,24 @@ Sumber materi bersama ada di `web/src/content/learning.json`. Setelah menyunting
 
 APK demo memakai signing debug. Signing produksi dan uji perangkat nyata tetap diperlukan untuk distribusi produksi. Setelah mengganti kode Flutter, rebuild Flutter web dan APK agar demo yang diunduh sesuai source.
 
-## Perilaku yang harus dipertahankan
+</details>
+
+<details>
+<summary><strong>Buka struktur proyek, kontrak data, dan pemeriksaan teknis</strong></summary>
+
+### Struktur proyek
+
+| Lokasi | Isi |
+| --- | --- |
+| `lib/screens`, `lib/widgets`, `lib/theme` | Layar, komponen, dan token desain Flutter |
+| `lib/core/providers`, `lib/services`, `lib/models` | State, integrasi data, dan model aplikasi |
+| `web/src/app`, `web/src/components` | Halaman Next.js, dashboard, komponen, dan rute API |
+| `web/src/lib/magma` | Normalisasi, token, cache bersama, budget, dan sinkronisasi MAGMA |
+| `supabase/migrations` | Skema PostgreSQL/PostGIS, fungsi, grant, dan RLS |
+| `web/public/preview-mobile` | Prototipe statis berlabel simulasi; terpisah dari Flutter |
+| `scripts`, `web/scripts` | Build aman, migrasi, inventaris, dan pemeriksaan aset |
+
+### Perilaku yang harus dipertahankan
 
 Backend MAGMA memakai cache PostgreSQL bersama dengan TTL lima menit, lease untuk mencegah refresh ganda, jeda kegagalan, dan budget internal di bawah kuota panitia. Koneksi database dilepas sebelum menunggu HTTP. Marker percobaan login sudah di-commit sebelum login; hasil yang belum pasti tidak memicu login ulang selama satu jam.
 
@@ -146,14 +241,7 @@ Tampilkan sumber, tanggal publikasi, dan waktu sinkronisasi secara terpisah. Sal
 
 SOS baru dianggap terkirim setelah server mengonfirmasi. Retry memakai ID yang sama. Penawaran, penerimaan, keberangkatan, kedatangan, dan penyelesaian merupakan status terpisah. Kasus privat hanya dapat dibaca pemilik, petugas sesuai wilayah penugasan, dan relawan yang ditugaskan. Alarm aplikasi memeriksa data server, umur laporan, dan wilayah penerima.
 
-## Batas fitur
-
-- Simpan posko menyediakan metadata titik. Tile peta offline, navigasi jalan, dan penentuan jalur evakuasi aman belum tersedia.
-- Inbox dibaca ketika aplikasi berjalan. FCM perlu uji notifikasi pada perangkat terkunci; tidak ada jaminan pengiriman darurat.
-- Kerabat Siaga: kontak pribadi, check-in terkonfirmasi server, pratinjau, pilih penerima, lalu buka WhatsApp atau salin pesan. Pengguna mengirim sendiri; tidak ada klaim pesan sudah diterima atau notifikasi keluarga otomatis. GPS serta pembagian catatan/lokasi mati secara default. Data memakai RLS pemilik dari `20261213000100_family_privacy.sql`. Lihat [FAMILY_STATUS.md](docs/FAMILY_STATUS.md); demo `/demo?route=/family` memerlukan login.
-- Gemini bersifat opsional, membutuhkan login, memiliki batas permintaan, dan tidak menjadi sumber status gunung atau keputusan evakuasi.
-
-## Pemeriksaan
+### Pemeriksaan
 
 ```powershell
 cd web
@@ -170,16 +258,34 @@ Sinkronisasi terjadwal berada di `.github/workflows/magma_sync.yml`. Atur GitHub
 
 Komentar penjelas kode telah dibersihkan untuk handoff. Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.
 
-## Desain mobile dan video mitigasi
+</details>
 
-Beranda menampilkan Sorotan berupa slider manual: MAGMA pada kartu pertama, gempa BMKG pada kartu kedua, dan buletin geologi lain jika tersedia dari sumber resmi. Kartu merangkum nilai sumber tanpa membuat klasifikasi bahaya tambahan. Data BMKG baru dimuat saat slide dibuka. SVG Solar dipaketkan lokal; asal desain, temuan review, dan batas integrasi tercatat di [review PR ClaveAP #1](docs/PR_1_CLAVEAP_REVIEW.md).
+## Batas fitur yang perlu diketahui
 
-Layar konten menggunakan latar Atlas abu muda, kartu putih dengan outline navy dan shadow tegas, serta aksen peach/oranye. Radius, input, dan tipografi mengikuti token bersama. Template splash/onboarding tetap menggunakan desain Atlas yang sudah ada. Komponen utama ada di `lib/widgets/atlas_scaffold.dart`, `atlas_section_hero.dart`, dan `cards/app_card.dart`.
+| Bagian | Batas saat ini |
+| --- | --- |
+| Offline | Salinan laporan, panduan, kontak, dan metadata titik dapat dibaca sesuai data yang tersimpan. Tile peta, navigasi jalan offline, dan penetapan jalur evakuasi aman belum tersedia. |
+| Notifikasi | Inbox tersedia ketika aplikasi berjalan. FCM opsional masih memerlukan pengujian perangkat terkunci; pengiriman darurat tidak dijamin. |
+| Kerabat | Pengguna memilih penerima dan mengirim pesan sendiri. Membuka WhatsApp tidak berarti pesan telah diterima; tidak ada notifikasi keluarga otomatis. |
+| Video | Membutuhkan internet. Link kosong menampilkan poster; tersedia retry dan pilihan membuka YouTube bila pemutar gagal. |
+| Distribusi | APK demo memakai signing debug. Distribusi produksi memerlukan signing dan uji perangkat yang sesuai. |
 
-Video tersedia di `/video-mitigasi` dari Beranda, Explore, dan Pantauan MAGMA, menggantikan renderer 3D. Isi `YT_MOBILE_URL=https://www.youtube.com/watch?v=VIDEO_ID` di environment backend Vercel lalu redeploy. Berbeda dari `YT_URL` untuk video landing, variabel ini dipakai khusus aplikasi mobile dan pratinjau Flutter. `GET /api/mobile/video` memvalidasi host dan ID YouTube, lalu mengembalikan metadata publik atau `video: null`. Respons memakai cache browser 60 detik dan CDN 5 menit. Mengganti video setelah deployment tidak memerlukan rebuild APK.
+## Dokumentasi
 
-Player YouTube baru dibuat setelah pengguna menekan Muat video YouTube dan tidak autoplay. Video memerlukan internet; tersedia tombol Buka di YouTube jika pemutar gagal atau embedding dibatasi pemilik video. Env kosong/tidak valid menampilkan poster pixel dan pesan segera hadir. Koneksi ke backend gagal menampilkan Coba lagi. Panduan teks tetap tersedia offline sesuai cache aplikasi. Renderer, animasi, dan kontrol 3D sudah dihapus.
+| Keperluan | Dokumen |
+| --- | --- |
+| Meneruskan desain dan implementasi frontend | [FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) |
+| Environment, migrasi, dan Vercel | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Batas produk dan arsitektur | [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Kontrol keamanan dan hasil pemeriksaan | [SECURITY.md](SECURITY.md), [docs/security](docs/security) |
+| Pengumpulan lomba, komponen, dan AI | [SUBMISSION.md](SUBMISSION.md), [THIRD_PARTY.md](THIRD_PARTY.md), [AI_USAGE.md](AI_USAGE.md) |
 
-Popup SOS dan filter komunitas mengikuti kartu putih, outline navy, bayangan tegas, dan aksen peach. Batal/tutup filter membuang perubahan draf; Terapkan mengganti cakupan dan kategori sekaligus tanpa menghapus kategori yang tidak berubah.
+Panduan khusus: [desain mobile](docs/MOBILE_DESIGN.md), [login, peta & notifikasi](docs/MOBILE_AUTH_MAP_NOTIFICATIONS.md), [Kerabat Siaga](docs/FAMILY_STATUS.md), dan [materi edukasi](docs/EDUCATION.md).
 
-Font aplikasi dibundel dalam `assets/fonts/` beserta lisensinya. Lihat [catatan desain mobile](docs/MOBILE_DESIGN.md) untuk komponen video, sumber edukasi, dan pemeriksaan layout.
+Source visual README, screenshot simulasi, dan cara memperbaruinya tersedia di [panduan aset README](docs/assets/readme/README.md).
+
+## Komponen dan lisensi
+
+Kredit dependensi serta aset mengikuti [THIRD_PARTY.md](THIRD_PARTY.md). Materi MAGMA dan BMKG tetap mengikuti ketentuan sumbernya. Ketentuan kepemilikan karya, pengalihan hak ekonomi, pengungkapan AI, serta kelengkapan pengumpulan dirujuk pada [SUBMISSION.md](SUBMISSION.md) dan [AI_USAGE.md](AI_USAGE.md).
+
+[video-demo]: #video-demo

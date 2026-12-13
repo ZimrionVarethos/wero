@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wero — pratinjau web dan mobile</title>
+  <style>
+    @font-face{font-family:Wero;src:url('../../../assets/fonts/DMSans-Regular.ttf') format('truetype');font-weight:400}
+    @font-face{font-family:Wero;src:url('../../../assets/fonts/DMSans-Bold.ttf') format('truetype');font-weight:700}
+    *{box-sizing:border-box}html,body{margin:0;background:#071b2b}body{font-family:Wero,Arial,sans-serif}
+    .canvas{position:relative;width:1680px;height:1120px;overflow:hidden;color:#fff;background:#10263d}
+    .canvas::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,27,43,.88),rgba(7,27,43,.6) 47%,rgba(7,27,43,.75)),url('../../../web/public/merapi-foothills-dense-v1.webp') center/cover}
+    .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(#000,transparent 75%)}
+    .logo{position:absolute;top:52px;left:80px;width:180px;height:70px;object-fit:contain}
+    .event{position:absolute;right:80px;top:65px;padding:13px 18px;background:#ffe1cf;color:#10263d;box-shadow:6px 6px 0 #071b2b;font:700 17px/1.4 monospace;letter-spacing:1px}
+    h1{position:absolute;top:135px;left:80px;margin:0;font-size:76px;line-height:1.1;letter-spacing:-2.5px}
+    .tagline{position:absolute;top:229px;left:83px;width:1040px;margin:0;font-size:26px;line-height:1.5;color:#e9f2f4}
+    .label{position:absolute;margin:0;font:700 17px/1.4 monospace;letter-spacing:1.8px;color:#ffe1cf}
+    .desktop-label{top:317px;left:88px}.mobile-label{top:238px;left:1221px}
+    .device{position:absolute;filter:drop-shadow(10px 10px 0 rgba(7,27,43,.7))}
+    .case{padding:8px;background:#10263d;clip-path:polygon(0 18px,18px 18px,18px 0,calc(100% - 18px) 0,calc(100% - 18px) 18px,100% 18px,100% calc(100% - 18px),calc(100% - 18px) calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,18px calc(100% - 18px),0 calc(100% - 18px))}
+    .laptop{left:80px;top:352px;width:1060px}
+    .toolbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#fff;border-bottom:2px solid #c7d2d9;color:#42586a;font:700 12px monospace;letter-spacing:1px}
+    .dot{display:block;width:7px;height:7px;background:#ffe1cf}.dot:nth-child(2){background:#c7d2d9}.dot:nth-child(3){background:#10263d}.toolbar span:last-child{margin-left:12px}
+    .desktop-screen{display:block;width:1044px;height:548px;object-fit:cover;object-position:top;background:#f2f5f5}
+    .base{position:absolute;top:598px;left:-25px;width:1110px;height:30px;background:#ffe1cf;box-shadow:0 8px 0 #10263d;clip-path:polygon(0 0,100% 0,100% 15px,calc(100% - 20px) 15px,calc(100% - 20px) 30px,20px 30px,20px 15px,0 15px)}
+    .base::after{content:"";position:absolute;top:0;left:43%;width:14%;height:9px;background:#10263d}
+    .phone{left:1218px;top:278px;width:340px}
+    .mobile-screen{display:block;width:324px;height:auto;background:#fff}
+    .caption{position:absolute;top:1007px;margin:0;font-size:23px;font-weight:700}
+    .caption-web{left:88px}.caption-mobile{left:1225px}
+    .note{position:absolute;top:1063px;left:84px;margin:0;color:#d6eef2;font:16px/1.4 monospace}
+    .squares{position:absolute;right:76px;bottom:45px;display:flex;gap:10px}.squares i{width:13px;height:13px;background:#ffe1cf}.squares i:nth-child(2){opacity:.55}.squares i:nth-child(3){opacity:.25}
+    .ground{position:absolute;left:0;right:0;bottom:0;height:14px;background:#071b2b;box-shadow:0 -14px 0 #071b2b88}
+    .sprout{position:absolute;width:12px;height:34px;background:#31584b;bottom:24px}.sprout::before,.sprout::after{content:"";position:absolute;width:22px;height:12px;background:#47735b}.sprout::before{top:4px;left:-18px}.sprout::after{top:-4px;left:8px}
+  </style>
+</head>
+<body>
+  <main class="canvas" aria-label="Mockup dashboard web dan aplikasi warga Wero">
+    <div class="grid"></div>
+    <img class="logo" src="../../../web/public/logo-wero-white.png" alt="Wero">
+    <div class="event">MAGMA API HACKATHON 2026</div>
+    <h1>we are hero</h1>
+    <p class="tagline">Platform kesiapsiagaan dan tanggap darurat bencana<br>berbasis spasial dan komunitas untuk Indonesia.</p>
+    <p class="label desktop-label">WEB / PORTAL PETUGAS</p>
+    <p class="label mobile-label">MOBILE / APLIKASI WARGA</p>
+    <div class="device laptop">
+      <div class="case">
+        <div class="toolbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>WERO · KOORDINASI POSKO</span></div>
+        <img class="desktop-screen" src="desktop.png" alt="Dashboard petugas: ringkasan, antrean SOS, dan aktivitas simulasi">
+      </div>
+      <div class="base"></div>
+    </div>
+    <div class="device phone"><div class="case"><img class="mobile-screen" src="mobile.png" alt="Beranda warga: sapaan, Sorotan MAGMA, dan akses bantuan"></div></div>
+    <p class="caption caption-web">Koordinasikan bantuan.</p>
+    <p class="caption caption-mobile">Siapkan langkah.</p>
+    <p class="note">Tangkapan layar aplikasi asli · seluruh data pada preview merupakan simulasi.</p>
+    <div class="squares"><i></i><i></i><i></i></div>
+    <div class="sprout" style="left:19px"></div><div class="sprout" style="right:24px"></div>
+    <div class="ground"></div>
+  </main>
+</body>
+</html>
