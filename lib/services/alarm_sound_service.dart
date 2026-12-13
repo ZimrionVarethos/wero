@@ -30,9 +30,10 @@ class AlarmSoundService {
     final session = ++_playSessionId;
 
     try {
-      unawaited(_vibrationChannel.invokeMethod('vibrateEmergency'));
+      await _vibrationChannel.invokeMethod('vibrateEmergency');
     } catch (_) {}
 
+    if (!_isPlaying || _playSessionId != session) return;
     _triggerHaptic();
     _hapticTimer?.cancel();
     _hapticTimer = Timer.periodic(const Duration(milliseconds: 600), (_) {
@@ -63,7 +64,7 @@ class AlarmSoundService {
 
   void _triggerHaptic() {
     try {
-      HapticFeedback.heavyImpact();
+      unawaited(HapticFeedback.heavyImpact().catchError((_) {}));
     } catch (_) {}
   }
 
@@ -73,7 +74,7 @@ class AlarmSoundService {
     _hapticTimer?.cancel();
     _hapticTimer = null;
     try {
-      unawaited(_vibrationChannel.invokeMethod('stopVibration'));
+      await _vibrationChannel.invokeMethod('stopVibration');
     } catch (_) {}
     try {
       await _player.setReleaseMode(ReleaseMode.release);

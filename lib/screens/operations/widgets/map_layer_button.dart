@@ -1,111 +1,111 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/map_configuration.dart';
 import '../../../theme/app_colors.dart';
-import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_scaffold.dart';
 
-enum EvacuationMapStyle {
-  satellite(
-    'Satelit 3D (Nyata)',
-    'mapbox/satellite-streets-v12',
-    Icons.satellite_alt_rounded,
-  ),
-  streets('Jalanan (Streets)', 'mapbox/streets-v12', Icons.map_outlined),
-  outdoors('Topografi', 'mapbox/outdoors-v12', Icons.terrain_outlined);
+export '../../../models/map_configuration.dart' show EvacuationMapStyle;
 
-  const EvacuationMapStyle(this.label, this.styleId, this.icon);
-
-  final String label;
-  final String styleId;
-  final IconData icon;
-}
+IconData mapStyleIcon(EvacuationMapStyle style) => switch (style) {
+  EvacuationMapStyle.openStreetMap => Icons.public_outlined,
+  EvacuationMapStyle.satellite => Icons.satellite_alt_outlined,
+  EvacuationMapStyle.streets => Icons.map_outlined,
+  EvacuationMapStyle.outdoors => Icons.terrain_outlined,
+};
 
 class MapLayerButton extends StatelessWidget {
   const MapLayerButton({
     super.key,
     required this.selectedStyle,
     required this.onStyleChanged,
+    required this.mapboxAvailable,
+    this.loading = false,
   });
-
   final EvacuationMapStyle selectedStyle;
   final ValueChanged<EvacuationMapStyle> onStyleChanged;
+  final bool mapboxAvailable;
+  final bool loading;
 
   @override
-  Widget build(BuildContext context) {
-    return PopupMenuButton<EvacuationMapStyle>(
-      tooltip: 'Pilih Tampilan Peta',
-      initialValue: selectedStyle,
-      onSelected: onStyleChanged,
-      offset: const Offset(0, 46),
-      color: AppColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        side: const BorderSide(color: AppColors.navy, width: 1.5),
-      ),
-      itemBuilder: (context) => EvacuationMapStyle.values.map((style) {
-        final isSelected = style == selectedStyle;
-        return PopupMenuItem<EvacuationMapStyle>(
-          value: style,
-          child: Row(
-            children: [
-              Icon(
-                style.icon,
-                size: 19,
-                color: isSelected ? AppColors.orange : AppColors.navy,
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  style.label,
-                  style: AppTextStyles.label.copyWith(
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  ),
-                ),
-              ),
-              if (isSelected)
-                const Icon(
-                  Icons.check_circle_rounded,
-                  size: 17,
-                  color: AppColors.navy,
-                ),
-            ],
-          ),
-        );
-      }).toList(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: AppColors.navy, width: 1.5),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColors.navy,
-              offset: Offset(0, 2),
-              blurRadius: 0,
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => PopupMenuButton<EvacuationMapStyle>(
+    tooltip: 'Pilih tampilan peta',
+    initialValue: selectedStyle,
+    onSelected: onStyleChanged,
+    offset: const Offset(0, 50),
+    color: AppColors.surface,
+    surfaceTintColor: Colors.transparent,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(22),
+      side: const BorderSide(color: AppColors.navy),
+    ),
+    itemBuilder: (context) => EvacuationMapStyle.values.map((style) {
+      final enabled = !style.usesMapbox || mapboxAvailable;
+      final selected = style == selectedStyle;
+      return PopupMenuItem<EvacuationMapStyle>(
+        value: style,
+        enabled: enabled,
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(selectedStyle.icon, size: 16, color: AppColors.orange),
-            const SizedBox(width: 6),
-            Text(
-              selectedStyle == EvacuationMapStyle.satellite
-                  ? 'Satelit 3D'
-                  : 'Peta',
-              style: AppTextStyles.label.copyWith(fontSize: 12.5),
+            Icon(
+              mapStyleIcon(style),
+              size: 20,
+              color: enabled ? AppColors.orange : AppColors.muted,
             ),
-            const SizedBox(width: 2),
-            const Icon(
-              Icons.keyboard_arrow_down_rounded,
-              size: 17,
-              color: AppColors.navy,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    style.label,
+                    style: AppTextStyles.label.copyWith(
+                      color: enabled ? AppColors.navy : AppColors.muted,
+                    ),
+                  ),
+                  if (!enabled)
+                    Text('Mapbox belum tersedia', style: AppTextStyles.caption),
+                ],
+              ),
             ),
+            if (selected)
+              const Icon(
+                Icons.check_circle_rounded,
+                size: 18,
+                color: AppColors.navy,
+              ),
           ],
         ),
+      );
+    }).toList(),
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 46),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: AtlasSurfaces.card(interactive: true, radius: 999),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (loading)
+            const SizedBox.square(
+              dimension: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          else
+            Icon(
+              mapStyleIcon(selectedStyle),
+              size: 18,
+              color: AppColors.orange,
+            ),
+          const SizedBox(width: 7),
+          Text(switch (selectedStyle) {
+            EvacuationMapStyle.openStreetMap => 'OpenStreetMap',
+            EvacuationMapStyle.satellite => 'Satelit',
+            EvacuationMapStyle.streets => 'Jalan',
+            EvacuationMapStyle.outdoors => 'Topografi',
+          }, style: AppTextStyles.label.copyWith(fontSize: 12)),
+          const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

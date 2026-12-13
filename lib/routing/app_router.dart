@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers/supabase_providers.dart';
+import 'app_routes.dart';
+import 'auth_redirect.dart';
+
 import '../data/geology_guides_data.dart';
 import '../models/community_post.dart';
 import '../models/emergency_guide.dart';
@@ -29,27 +32,7 @@ import '../screens/statistics_screen.dart';
 import '../screens/system/app_state_screen.dart';
 import '../screens/simulation/volcano_tour_screen.dart';
 
-abstract final class AppRoutes {
-  static const String onboarding = '/';
-  static const String onboardingRegion = '/onboarding/region';
-  static const String activity = '/activity';
-  static const String statistics = '/statistics';
-  static const String explore = '/explore';
-  static const String community = '/community';
-  static const String createPost = '/community/create';
-  static const String postDetail = '/community/detail';
-  static const String profile = '/profile';
-  static const String login = '/login';
-  static const String evacuation = '/evacuation';
-  static const String guides = '/guides';
-  static const String guideDetail = '/guides/detail';
-  static const String assistant = '/assistant';
-  static const String family = '/family';
-  static const String moderation = '/moderation';
-  static const String bmkgQuakes = '/bmkg-quakes';
-  static const String connectionLost = '/connection-lost';
-  static const String volcanoTour = '/volcano-tour';
-}
+export 'app_routes.dart';
 
 class RouterNotifier extends ChangeNotifier {
   final Ref _ref;
@@ -60,51 +43,24 @@ class RouterNotifier extends ChangeNotifier {
 }
 
 final routerNotifierProvider = Provider<RouterNotifier>((ref) {
-  return RouterNotifier(ref);
+  final notifier = RouterNotifier(ref);
+  ref.onDispose(notifier.dispose);
+  return notifier;
 });
 
 final routerProvider = Provider<GoRouter>((ref) {
   final notifier = ref.watch(routerNotifierProvider);
 
-  return GoRouter(
+  final router = GoRouter(
     refreshListenable: notifier,
     initialLocation: ref.read(currentUserProvider) != null
         ? AppRoutes.activity
         : AppRoutes.onboarding,
     debugLogDiagnostics: false,
-    redirect: (context, state) {
-      final user = ref.read(currentUserProvider);
-      final isAuth = user != null;
-      final loc = state.matchedLocation;
-      final isLoginRoute = loc == AppRoutes.login;
-      final isOpeningRoute = loc == AppRoutes.onboarding;
-
-      final publicRoutes =
-          isOpeningRoute ||
-          loc == AppRoutes.onboardingRegion ||
-          loc == AppRoutes.activity ||
-          loc == AppRoutes.evacuation ||
-          loc == AppRoutes.explore ||
-          loc == AppRoutes.guides ||
-          loc == AppRoutes.guideDetail ||
-          loc.startsWith('/belajar/') ||
-          loc == AppRoutes.statistics ||
-          loc == AppRoutes.bmkgQuakes ||
-          loc == AppRoutes.volcanoTour ||
-          loc == AppRoutes.connectionLost ||
-          loc == '/magma' ||
-          loc.startsWith('/magma/');
-
-      if (!isAuth && !isLoginRoute && !publicRoutes) {
-        return AppRoutes.login;
-      }
-
-      if (isAuth && (isLoginRoute || isOpeningRoute)) {
-        return AppRoutes.activity;
-      }
-
-      return null;
-    },
+    redirect: (context, state) => authenticationRedirect(
+      isAuthenticated: ref.read(currentUserProvider) != null,
+      location: state.uri,
+    ),
     routes: [
       for (final guide in geologyEmergencyGuides)
         GoRoute(
@@ -200,7 +156,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) => LoginScreen(
+          returnLocation: safeReturnLocation(state.uri.queryParameters['next']),
+        ),
       ),
       GoRoute(
         path: AppRoutes.family,
@@ -228,4 +186,6 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (context, state) =>
         const AppStateScreen(state: AppSystemState.notFound),
   );
+  ref.onDispose(router.dispose);
+  return router;
 });

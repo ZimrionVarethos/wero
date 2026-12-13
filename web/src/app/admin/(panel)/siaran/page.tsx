@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useAdminData } from '@/lib/admin/use-admin-data';
-import { BellRing, CircleAlert, Search, Send } from 'lucide-react';
+import { BellRing, CircleAlert, Eye, Search, Send } from 'lucide-react';
 import { useAdmin } from '@/components/admin/AdminShell';
 import {
   Alert,
@@ -12,6 +12,7 @@ import {
   ConfirmDialog,
   PageHeader,
   SelectField,
+  Segmented,
   SeverityBadge,
   TextArea,
   TextField,
@@ -19,6 +20,7 @@ import {
 } from '@/components/admin/ui';
 import { BmkgLiveCard, type BmkgQuake } from '@/components/admin/BmkgLiveCard';
 import { BroadcastHistoryCard } from '@/components/admin/BroadcastHistoryCard';
+import { Modal } from '@/components/admin/Modal';
 import { adminFetch, errorMessage } from '@/lib/admin/client';
 import { HAZARD_LABEL } from '@/lib/admin/format';
 import type { BroadcastRow, Region, Severity } from '@/lib/admin/types';
@@ -44,6 +46,9 @@ export default function BroadcastPage() {
   const [regionQuery, setRegionQuery] = useState('');
   const historyQ = useAdminData<BroadcastRow[]>('/api/broadcast');
   const history = historyQ.loading ? null : (historyQ.data ?? []);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [toolsTab, setToolsTab] = useState<'preview' | 'history'>('preview');
+  const [toolsError, setToolsError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -147,139 +152,165 @@ export default function BroadcastPage() {
               : `Siaran tersimpan, tetapi notifikasi push gagal dikirim ke ${result.target}. Periksa konfigurasi FCM di server.`}
           </Alert>
         ) : null}
-
-        {                                               }
         <BmkgLiveCard
           onUseInDraft={handleUseBmkgInDraft}
           onBroadcasted={() => historyQ.reload()}
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <Card>
-          <CardHeader title="Draf siaran manual" description="Kustomisasi judul, instruksi, dan sasaran wilayah" />
-          <form onSubmit={review} className="space-y-5 p-5" noValidate>
-            <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-navy">Tingkat status</legend>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {SEVERITIES.map((s) => (
-                  <label
-                    key={s.value}
-                    className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border p-3 transition-colors ${
-                      severity === s.value
-                        ? 'border-navy bg-surface ring-1 ring-navy'
-                        : 'border-line hover:border-navy/40'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="severity"
-                      value={s.value}
-                      checked={severity === s.value}
-                      onChange={() => setSeverity(s.value)}
-                      className="mt-1 size-4 accent-[#12263F]"
-                    />
-                    <span>
-                      <SeverityBadge level={s.value} />
-                      <span className="mt-1 block text-xs text-muted">{s.hint}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <SelectField label="Jenis bencana" value={hazard} onChange={(e) => setHazard(e.target.value)}>
-              {Object.entries(HAZARD_LABEL).map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </SelectField>
-
-            <TextField
-              label="Judul peringatan"
-              value={headline}
-              maxLength={120}
-              onChange={(e) => setHeadline(e.target.value)}
-              hint={`${headline.length} dari 120 karakter. Tampil sebagai judul notifikasi.`}
-              placeholder="Contoh: Gempa bumi M 6.2 terasa kuat, waspada gempa susulan"
-            />
-            <TextArea
-              label="Instruksi tambahan"
-              rows={3}
-              maxLength={500}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              hint="Satu atau dua kalimat perintah yang jelas untuk warga."
-            />
-
-            <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-navy">Wilayah tujuan</legend>
-              {!me.isSuper ? (
-                <p className="rounded-2xl border border-line bg-surface px-3 py-3 text-sm">
-                  <span className="font-semibold text-navy">{me.regionName ?? 'Wilayah tugas'}</span>
-                  <span className="block text-xs text-muted">Admin wilayah menyiarkan ke wilayah tugasnya.</span>
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm font-semibold ${!targetAll ? 'border-navy ring-1 ring-navy' : 'border-line'}`}>
-                      <input type="radio" name="target" checked={!targetAll} onChange={() => setTargetAll(false)} className="accent-[#12263F]" />
-                      Wilayah tertentu
-                    </label>
-                    <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm font-semibold ${targetAll ? 'border-awas ring-1 ring-awas' : 'border-line'}`}>
-                      <input type="radio" name="target" checked={targetAll} onChange={() => setTargetAll(true)} className="accent-[#C62828]" />
-                      Seluruh pengguna (Nasional)
-                    </label>
-                  </div>
-                  {!targetAll ? (
-                    <div className="rounded-2xl border border-line">
-                      <div className="relative border-b border-line">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-                        <input
-                          id="cari-wilayah"
-                          type="search"
-                          value={regionQuery}
-                          onChange={(e) => setRegionQuery(e.target.value)}
-                          placeholder="Cari kabupaten atau kota"
-                          className="min-h-12 w-full rounded-t-lg bg-surface pl-9 pr-3 text-sm outline-none"
-                        />
-                      </div>
-                      <ul className="max-h-44 overflow-y-auto p-1">
-                        {filteredRegions.map((r) => (
-                          <li key={r.id}>
-                            <label className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-2 text-sm hover:bg-canvas">
-                              <input
-                                type="checkbox"
-                                checked={targets.includes(r.id)}
-                                onChange={(e) => setTargets((cur) => (e.target.checked ? [...cur, r.id] : cur.filter((id) => id !== r.id)))}
-                                className="size-4 accent-[#12263F]"
-                              />
-                              {r.name}
-                            </label>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : (
-                    <p className="flex items-start gap-2 rounded-2xl border border-danger-ink/50 bg-surface px-3 py-2 text-xs font-medium text-awas">
-                      <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-                      Siaran nasional diterima seluruh pengguna aplikasi Wero.
-                    </p>
-                  )}
-                </div>
-              )}
-            </fieldset>
-
-            {fieldError ? <Alert tone="error">{fieldError}</Alert> : null}
-
-            <Button type="submit" variant="accent" icon={Send} className="w-full sm:w-auto">
-              Tinjau sebelum kirim
+      <Card className="admin-broadcast-draft">
+        <CardHeader
+          title="Draf siaran manual"
+          description="Kustomisasi judul, instruksi, dan sasaran wilayah"
+          actions={
+            <Button type="button" variant="secondary" icon={Eye} onClick={() => {
+              setToolsTab('preview');
+              setToolsError(null);
+              setToolsOpen(true);
+            }}>
+              Pratinjau &amp; riwayat
             </Button>
-          </form>
-        </Card>
+          }
+        />
+        <form onSubmit={review} className="space-y-5 p-5" noValidate>
+          <fieldset>
+            <legend className="mb-2 text-sm font-semibold text-navy">Tingkat status</legend>
+            <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+              {SEVERITIES.map((s) => (
+                <label
+                  key={s.value}
+                  className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border p-3 transition-colors ${
+                    severity === s.value
+                      ? 'border-navy bg-surface ring-1 ring-navy'
+                      : 'border-line hover:border-navy/40'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="severity"
+                    value={s.value}
+                    checked={severity === s.value}
+                    onChange={() => setSeverity(s.value)}
+                    className="mt-1 size-4 accent-[#12263F]"
+                  />
+                  <span>
+                    <SeverityBadge level={s.value} />
+                    <span className="mt-1 block text-xs text-muted">{s.hint}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
-        <div className="space-y-6">
+          <SelectField label="Jenis bencana" value={hazard} onChange={(e) => setHazard(e.target.value)}>
+            {Object.entries(HAZARD_LABEL).map(([v, l]) => (
+              <option key={v} value={v}>
+                {l}
+              </option>
+            ))}
+          </SelectField>
+
+          <TextField
+            label="Judul peringatan"
+            value={headline}
+            maxLength={120}
+            onChange={(e) => setHeadline(e.target.value)}
+            hint={`${headline.length} dari 120 karakter. Tampil sebagai judul notifikasi.`}
+            placeholder="Contoh: Gempa bumi M 6.2 terasa kuat, waspada gempa susulan"
+          />
+          <TextArea
+            label="Instruksi tambahan"
+            rows={3}
+            maxLength={500}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            hint="Satu atau dua kalimat perintah yang jelas untuk warga."
+          />
+
+          <fieldset>
+            <legend className="mb-2 text-sm font-semibold text-navy">Wilayah tujuan</legend>
+            {!me.isSuper ? (
+              <p className="rounded-2xl border border-line bg-surface px-3 py-3 text-sm">
+                <span className="font-semibold text-navy">{me.regionName ?? 'Wilayah tugas'}</span>
+                <span className="block text-xs text-muted">Admin wilayah menyiarkan ke wilayah tugasnya.</span>
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm font-semibold ${!targetAll ? 'border-navy ring-1 ring-navy' : 'border-line'}`}>
+                    <input type="radio" name="target" checked={!targetAll} onChange={() => setTargetAll(false)} className="accent-[#12263F]" />
+                    Wilayah tertentu
+                  </label>
+                  <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm font-semibold ${targetAll ? 'border-awas ring-1 ring-awas' : 'border-line'}`}>
+                    <input type="radio" name="target" checked={targetAll} onChange={() => setTargetAll(true)} className="accent-[#C62828]" />
+                    Seluruh pengguna (Nasional)
+                  </label>
+                </div>
+                {!targetAll ? (
+                  <div className="rounded-2xl border border-line">
+                    <div className="relative border-b border-line">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+                      <input
+                        id="cari-wilayah"
+                        type="search"
+                        value={regionQuery}
+                        onChange={(e) => setRegionQuery(e.target.value)}
+                        placeholder="Cari kabupaten atau kota"
+                        className="min-h-12 w-full rounded-t-lg bg-surface pl-9 pr-3 text-sm outline-none"
+                      />
+                    </div>
+                    <ul className="max-h-44 overflow-y-auto p-1">
+                      {filteredRegions.map((r) => (
+                        <li key={r.id}>
+                          <label className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-2 text-sm hover:bg-canvas">
+                            <input
+                              type="checkbox"
+                              checked={targets.includes(r.id)}
+                              onChange={(e) => setTargets((cur) => (e.target.checked ? [...cur, r.id] : cur.filter((id) => id !== r.id)))}
+                              className="size-4 accent-[#12263F]"
+                            />
+                            {r.name}
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <p className="flex items-start gap-2 rounded-2xl border border-danger-ink/50 bg-surface px-3 py-2 text-xs font-medium text-awas">
+                    <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+                    Siaran nasional diterima seluruh pengguna aplikasi Wero.
+                  </p>
+                )}
+              </div>
+            )}
+          </fieldset>
+
+          {fieldError ? <Alert tone="error">{fieldError}</Alert> : null}
+
+          <Button type="submit" variant="accent" icon={Send} className="w-full sm:w-auto">
+            Tinjau sebelum kirim
+          </Button>
+        </form>
+      </Card>
+
+      <Modal
+        open={toolsOpen}
+        title="Pratinjau & riwayat siaran"
+        description="Periksa tampilan draf atau kelola siaran yang sudah dikirim."
+        onClose={() => setToolsOpen(false)}
+      >
+        <div className="admin-broadcast-tabs">
+          <Segmented
+            label="Tampilan alat siaran"
+            value={toolsTab}
+            options={[
+              { value: 'preview', label: 'Pratinjau' },
+              { value: 'history', label: 'Riwayat siaran', count: history?.length },
+            ]}
+            onChange={setToolsTab}
+          />
+        </div>
+        {toolsTab === 'preview' ? (
           <Card>
             <CardHeader title="Pratinjau notifikasi" description="Perkiraan tampilan di ponsel warga" />
             <div className="p-5">
@@ -305,18 +336,20 @@ export default function BroadcastPage() {
               <p className="mt-3 text-xs text-muted">Tujuan: {targetLabel}</p>
             </div>
           </Card>
-
-          {                                             }
-          <BroadcastHistoryCard
-            history={history}
-            loading={historyQ.loading}
-            isSuper={me.isSuper}
-            regionName={me.regionName}
-            onReload={() => historyQ.reload()}
-            onError={(msg) => setError(msg)}
-          />
-        </div>
-      </div>
+        ) : (
+          <div className="space-y-4">
+            {toolsError || historyQ.error ? <Alert tone="error">{toolsError ?? historyQ.error}</Alert> : null}
+            <BroadcastHistoryCard
+              history={history}
+              loading={historyQ.loading}
+              isSuper={me.isSuper}
+              regionName={me.regionName}
+              onReload={() => historyQ.reload()}
+              onError={(msg) => { setError(msg); setToolsError(msg); }}
+            />
+          </div>
+        )}
+      </Modal>
 
       <ConfirmDialog
         open={confirming}

@@ -43,7 +43,7 @@ export default async function MobileDemoPage({
               <p className="text-sm sm:text-base leading-relaxed text-muted">
                 Pratinjau ini menjalankan aplikasi Flutter yang sama dengan
                 versi Android. Tekan <strong>Mulai</strong> pada layar pembuka
-                untuk melihat Beranda, Peta Bantuan, Kabar Gunung MAGMA, dan Tur
+                lalu masuk dengan akun untuk melihat Beranda, Peta Bantuan, Kabar Gunung MAGMA, dan Tur
                 Gunung 3D dengan navigasi bawah kapsul.
               </p>
               <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted">

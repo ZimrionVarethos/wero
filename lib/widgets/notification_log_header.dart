@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/disaster_event.dart';
 import '../theme/app_colors.dart';
-import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
+import 'atlas_scaffold.dart';
 
 class NotificationLogHeader extends StatelessWidget {
   const NotificationLogHeader({
@@ -11,106 +11,72 @@ class NotificationLogHeader extends StatelessWidget {
     required this.visibleEvents,
     required this.onClearAll,
   });
-
   final List<DisasterEvent> visibleEvents;
   final VoidCallback onClearAll;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.pagePadding,
-        vertical: AppSpacing.sm,
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.xs),
-            decoration: BoxDecoration(
-              color: AppColors.softRed,
-              borderRadius: BorderRadius.circular(AppRadius.iconTile),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 12, 12, 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const WeroIconDisc(icon: Icons.notifications_outlined),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text('Notifikasi', style: AppTextStyles.sectionTitle),
             ),
-            child: const Icon(
-              Icons.notifications_active_rounded,
-              color: AppColors.chartRed,
-              size: 20,
+            IconButton(
+              tooltip: 'Tutup notifikasi',
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.close_rounded),
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Log Notifikasi & Siaran',
-                  style: AppTextStyles.sectionTitle,
-                ),
-                Text(
-                  'Riwayat sinyal darurat BMKG & Web Admin',
-                  style: AppTextStyles.caption.copyWith(fontSize: 11),
-                ),
-              ],
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 6,
+          children: [
+            Text(
+              'Siaran petugas dan informasi BMKG',
+              style: AppTextStyles.caption,
             ),
-          ),
-          if (visibleEvents.isNotEmpty)
-            TextButton.icon(
-              icon: const Icon(Icons.delete_sweep_outlined, size: 16),
-              label: const Text(
-                'Hapus Semua',
-                style: TextStyle(fontSize: 11.5),
+            if (visibleEvents.isNotEmpty)
+              TextButton.icon(
+                onPressed: onClearAll,
+                icon: const Icon(Icons.delete_outline_rounded, size: 17),
+                label: const Text('Bersihkan daftar'),
               ),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.chartRed,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-              ),
-              onPressed: onClearAll,
-            ),
-          IconButton(
-            icon: const Icon(Icons.close_rounded, size: 20),
-            color: AppColors.textSecondary,
-            onPressed: () => Navigator.pop(context),
-          ),
-        ],
-      ),
-    );
-  }
+          ],
+        ),
+      ],
+    ),
+  );
 }
 
 class NotificationFcmBanner extends StatelessWidget {
   const NotificationFcmBanner({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.pagePadding,
-        vertical: AppSpacing.xs,
-      ),
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: AppColors.canvasBlue,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.chartBlue.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        children: [
-          const Icon(
-            Icons.cloud_sync_rounded,
-            color: AppColors.chartBlue,
-            size: 20,
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+    padding: const EdgeInsets.all(12),
+    decoration: AtlasSurfaces.card(radius: 16),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.touch_app_outlined, size: 18, color: AppColors.orange),
+        const SizedBox(width: 9),
+        Expanded(
+          child: Text(
+            'Ketuk kartu untuk membuka detail. Geser ke kiri untuk menghapus dari perangkat ini.',
+            style: AppTextStyles.caption,
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              'Geser item ke kiri untuk menghapus atau ketuk untuk melihat detail.',
-              style: AppTextStyles.caption.copyWith(
-                fontSize: 11,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }

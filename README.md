@@ -49,7 +49,7 @@ Isi `web/.env.local` sebelum menjalankan backend. Next.js membaca environment di
 | `CRON_SECRET` | Bearer rahasia untuk sinkronisasi terjadwal |
 | `WERO_BACKEND_URL` | URL backend yang disalin ke konfigurasi build mobile |
 
-Default layanan adalah `NOTIFICATION_PROVIDER=inbox`, `MAP_PROVIDER=osm`, dan `AI_PROVIDER=offline`. FCM, Mapbox, dan Gemini memerlukan konfigurasi terpisah serta pemeriksaan ketentuan lomba. Kunci server tidak boleh memakai awalan `NEXT_PUBLIC_` atau masuk ke Dart defines.
+Default layanan adalah `NOTIFICATION_PROVIDER=inbox` dan `AI_PROVIDER=offline`. Peta memilih Mapbox saat `NEXT_PUBLIC_MAPBOX_TOKEN` berisi token publik `pk.` yang aktif dan `MAP_PROVIDER` tidak diisi atau bernilai `mapbox`; gunakan `MAP_PROVIDER=osm` untuk memilih OpenStreetMap secara eksplisit. FCM, Mapbox, dan Gemini memerlukan konfigurasi terpisah serta pemeriksaan ketentuan lomba. Kunci server tidak boleh memakai awalan `NEXT_PUBLIC_` atau masuk ke Dart defines.
 
 ### Database
 
@@ -76,7 +76,7 @@ Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database
 Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan disimpan pada `wero-theme` di browser; kunjungan tanpa pilihan mengikuti tema perangkat. Ornamen lanskap pixel art memakai WebP teroptimasi yang mengikuti detail gambar hero, dengan gradasi terang/gelap dan potongan yang diselaraskan pada sambungan hero. Panel teks memakai permukaan yang tetap terbaca. Iframe demo Flutter tetap memakai tema aplikasinya sendiri. Prompt dan asal aset ada di `docs/art/merapi-foothills-dense-v1.prompt.txt`.
 
 - `/`: landing page dan demo mobile.
-- `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, MAGMA, peta, tur 3D, dan belajar.
+- `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, login, MAGMA, peta, tur 3D, dan belajar. Seluruh layar aplikasi setelah pembuka memerlukan login, termasuk tautan langsung. Sesi yang masih tersimpan tetap dapat digunakan.
 - `/pantauan`: pantauan MAGMA publik.
 - `/belajar`: empat topik mitigasi geologi, kuis, progres perangkat, dan unduhan HTML offline tanpa login.
 - `/admin/login`: login petugas menggunakan Supabase Auth.
@@ -86,6 +86,8 @@ Berikan peran melalui `public.user_roles`. `ADMIN_EMAILS` hanya untuk bootstrap 
 
 ## Mobile dan build
 
+Alur login wajib, konfigurasi Mapbox, dan transisi notifikasi dijelaskan pada [panduan mobile](docs/MOBILE_AUTH_MAP_NOTIFICATIONS.md). Guard Flutter tidak menggantikan pemeriksaan izin di backend/RLS.
+
 Dari root repo:
 
 ```powershell
@@ -94,7 +96,7 @@ node web/scripts/mobile-config.cjs
 flutter run --dart-define-from-file=.temp/flutter-defines.json
 ```
 
-Script hanya menyalin URL backend, URL Supabase, dan kunci publik. Untuk menghasilkan build publik:
+Script hanya menyalin URL backend, URL Supabase, dan kunci publik Supabase. Token Mapbox tidak masuk Dart defines, bundle demo, maupun APK; aplikasi mengambil token publik `pk.` lewat `/api/config` dari env Vercel saat berjalan. Token rahasia `sk.` tidak boleh dipakai untuk peta klien. Untuk menghasilkan build publik:
 
 ```powershell
 powershell -File scripts/build-client-web.ps1
@@ -104,6 +106,8 @@ Copy-Item build/app/outputs/flutter-apk/app-release.apk web/public/wero.apk
 ```
 
 **Gunakan script staging untuk Flutter web.** Folder `web/` juga menyimpan backend dan environment; `flutter build web` langsung dari root berisiko menyalinnya ke aset publik. Staging menggunakan daftar file yang diizinkan dan menolak direktori backend/environment.
+
+Sebelum commit hasil build, jalankan `node web/scripts/check-public-artifacts.cjs`. Pemeriksaan ini menolak token Mapbox dalam aset publik serta isi APK, dan kredensial server dalam aset publik/Next.js. Sebelum push, `node web/scripts/check-git-mapbox.cjs origin/main` memeriksa seluruh blob baru pada riwayat commit yang akan dikirim, termasuk isi APK. Fetch remote terlebih dahulu agar acuan `origin/main` terkini.
 
 Untuk memperbarui demo browser setelah mengedit Flutter, cukup jalankan dari root:
 

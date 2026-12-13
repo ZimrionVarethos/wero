@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,13 +7,15 @@ import '../../../core/errors/app_exceptions.dart';
 import '../../../core/providers/auth_providers.dart';
 import '../../../core/providers/supabase_providers.dart';
 import '../../../routing/app_router.dart';
+import '../../../routing/auth_redirect.dart';
 import '../../../theme/app_colors.dart';
-import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../../../widgets/atlas_primary_button.dart';
+import '../../../widgets/atlas_scaffold.dart';
 
 class LoginFormCard extends ConsumerStatefulWidget {
-  const LoginFormCard({super.key});
+  const LoginFormCard({super.key, this.returnLocation});
+  final String? returnLocation;
 
   @override
   ConsumerState<LoginFormCard> createState() => _LoginFormCardState();
@@ -23,11 +26,11 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _nameController = TextEditingController();
-
   bool _isSignUp = false;
   bool _isLoading = false;
   bool _hidePassword = true;
-  String? _errorMessage;
+  String? _message;
+  bool _messageIsError = false;
 
   @override
   void dispose() {
@@ -39,45 +42,55 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
 
   Future<void> _submit() async {
     if (_isLoading || !_formKey.currentState!.validate()) return;
+    FocusScope.of(context).unfocus();
     setState(() {
       _isLoading = true;
-      _errorMessage = null;
+      _message = null;
     });
-
     try {
-      final authService = ref.read(authServiceProvider);
-      if (_isSignUp) {
-        final res = await authService.signUp(
-          email: _emailController.text,
-          password: _passwordController.text,
-          displayName: _nameController.text.isNotEmpty
-              ? _nameController.text
-              : 'Warga Siaga',
-        );
-        if (res?.session == null && mounted) {
-          setState(() {
-            _errorMessage = 'Akun terdaftar. Silakan verifikasi email.';
-            _isSignUp = false;
-          });
-          return;
-        }
-      } else {
-        await authService.signIn(
-          email: _emailController.text,
-          password: _passwordController.text,
-        );
+      final service = ref.read(authServiceProvider);
+      final response = _isSignUp
+          ? await service.signUp(
+              email: _emailController.text,
+              password: _passwordController.text,
+              displayName: _nameController.text.trim(),
+            )
+          : await service.signIn(
+              email: _emailController.text,
+              password: _passwordController.text,
+            );
+      if (!mounted) return;
+      if (response?.session == null) {
+        setState(() {
+          _message = _isSignUp
+              ? 'Akun terdaftar. Periksa email untuk verifikasi, lalu masuk.'
+              : 'Sesi belum terbentuk. Silakan masuk kembali.';
+          _messageIsError = !_isSignUp;
+          _isSignUp = false;
+          _passwordController.clear();
+        });
+        return;
       }
-
+      TextInput.finishAutofillContext();
+      ref.invalidate(currentUserProvider);
+      ref.invalidate(userProfileProvider);
+      context.go(
+        safeReturnLocation(widget.returnLocation) ?? AppRoutes.activity,
+      );
+    } on AppException catch (error) {
       if (mounted) {
-        ref.invalidate(currentUserProvider);
-        ref.invalidate(userProfileProvider);
-        context.go(AppRoutes.activity);
+        setState(() {
+          _message = error.message;
+          _messageIsError = true;
+        });
       }
-    } on AppException catch (e) {
-      if (mounted) setState(() => _errorMessage = e.message);
     } catch (_) {
       if (mounted) {
-        setState(() => _errorMessage = 'Akun belum bisa diproses. Coba lagi.');
+        setState(() {
+          _message =
+              'Akun belum bisa diproses. Periksa koneksi lalu coba lagi.';
+          _messageIsError = true;
+        });
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -85,202 +98,206 @@ class _LoginFormCardState extends ConsumerState<LoginFormCard> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Form(
+  Widget build(BuildContext context) => AutofillGroup(
+    child: Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _AtlasAccountCover(isSignUp: _isSignUp),
-          const SizedBox(height: AppSpacing.lg),
-          if (_errorMessage != null) ...[
-            Container(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceWhite,
-                borderRadius: BorderRadius.circular(AppRadius.iconTile),
-                border: Border.all(color: AppColors.borderNeutral),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const WeroIconDisc(icon: Icons.lock_person_outlined),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _isSignUp ? 'Buat akun Wero' : 'Selamat datang kembali',
+                      style: AppTextStyles.cardTitle,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      _isSignUp
+                          ? 'Satu akun untuk langkah siaga bersama.'
+                          : 'Masuk ke ruang siagamu.',
+                      style: AppTextStyles.bodySecondary,
+                    ),
+                  ],
+                ),
               ),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(_errorMessage!, style: AppTextStyles.body),
+            ],
+          ),
+          const SizedBox(height: 24),
+          if (_message != null) ...[
+            Semantics(
+              liveRegion: true,
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: AtlasSurfaces.card(
+                  accent: _messageIsError ? AppColors.awas : AppColors.line,
+                  radius: 16,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      _messageIsError
+                          ? Icons.error_outline_rounded
+                          : Icons.mark_email_read_outlined,
+                      size: 20,
+                      color: _messageIsError
+                          ? AppColors.awas
+                          : AppColors.orange,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _message!,
+                        style: AppTextStyles.bodySecondary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: AppSpacing.base),
+            const SizedBox(height: 18),
           ],
           if (_isSignUp) ...[
             TextFormField(
               controller: _nameController,
+              enabled: !_isLoading,
+              autofillHints: const [AutofillHints.name],
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.next,
               decoration: _inputDecoration(
-                label: 'Nama Lengkap',
-                icon: Icons.person_outline_rounded,
+                'Nama lengkap',
+                Icons.person_outline_rounded,
               ),
-              validator: (v) => v == null || v.trim().isEmpty
-                  ? 'Nama tidak boleh kosong'
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Isi nama lengkapmu.'
                   : null,
             ),
-            const SizedBox(height: AppSpacing.base),
+            const SizedBox(height: 16),
           ],
           TextFormField(
             controller: _emailController,
+            enabled: !_isLoading,
             keyboardType: TextInputType.emailAddress,
+            autofillHints: const [AutofillHints.username, AutofillHints.email],
+            autocorrect: false,
+            textInputAction: TextInputAction.next,
             decoration: _inputDecoration(
-              label: 'Email',
-              icon: Icons.email_outlined,
+              'Email',
+              Icons.alternate_email_rounded,
             ),
-            validator: (v) => v == null || !v.contains('@')
-                ? 'Masukkan email yang valid'
+            validator: (value) =>
+                value == null ||
+                    !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
+                        .hasMatch(value.trim())
+                ? 'Masukkan alamat email yang valid.'
                 : null,
           ),
-          const SizedBox(height: AppSpacing.base),
+          const SizedBox(height: 16),
           TextFormField(
             controller: _passwordController,
+            enabled: !_isLoading,
+            autofillHints: [
+              _isSignUp ? AutofillHints.newPassword : AutofillHints.password,
+            ],
             obscureText: _hidePassword,
+            enableSuggestions: false,
+            autocorrect: false,
+            textInputAction: TextInputAction.done,
+            onFieldSubmitted: (_) => _submit(),
             decoration:
                 _inputDecoration(
-                  label: 'Kata Sandi',
-                  icon: Icons.lock_outline_rounded,
+                  'Kata sandi',
+                  Icons.lock_outline_rounded,
                 ).copyWith(
                   suffixIcon: IconButton(
                     tooltip: _hidePassword
                         ? 'Tampilkan sandi'
                         : 'Sembunyikan sandi',
+                    onPressed: _isLoading
+                        ? null
+                        : () => setState(() => _hidePassword = !_hidePassword),
                     icon: Icon(
                       _hidePassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
+                      size: 20,
                     ),
-                    onPressed: () =>
-                        setState(() => _hidePassword = !_hidePassword),
                   ),
                 ),
-            validator: (v) => v == null || v.length < 6
-                ? 'Kata sandi minimal 6 karakter'
+            validator: (value) => value == null || value.length < 6
+                ? 'Kata sandi minimal 6 karakter.'
                 : null,
           ),
-          const SizedBox(height: AppSpacing.xl),
-          if (_isLoading)
+          const SizedBox(height: 22),
+          if (_isLoading) ...[
             Semantics(
               liveRegion: true,
-              child: Text(
-                'Memproses akun…',
-                style: AppTextStyles.bodySecondary,
-              ),
+              child: Text('Memproses akun…', style: AppTextStyles.caption),
             ),
+            const SizedBox(height: 10),
+          ],
           AtlasPrimaryButton(
-            label: _isSignUp ? 'Daftar' : 'Masuk',
+            label: _isSignUp ? 'Buat akun' : 'Masuk ke Wero',
             onPressed: _isLoading ? null : _submit,
           ),
-          const SizedBox(height: AppSpacing.base),
+          const SizedBox(height: 12),
           TextButton(
             onPressed: _isLoading
                 ? null
-                : () {
-                    setState(() {
-                      _isSignUp = !_isSignUp;
-                      _hidePassword = true;
-                      _errorMessage = null;
-                    });
-                  },
+                : () => setState(() {
+                    _isSignUp = !_isSignUp;
+                    _hidePassword = true;
+                    _message = null;
+                    _passwordController.clear();
+                    _formKey.currentState?.reset();
+                  }),
             child: Text(
               _isSignUp
                   ? 'Sudah punya akun? Masuk'
-                  : 'Belum punya akun? Daftar sekarang',
+                  : 'Belum punya akun? Daftar',
+              textAlign: TextAlign.center,
               style: AppTextStyles.caption.copyWith(
-                color: AppColors.primaryNavy,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
+                color: AppColors.navy,
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  InputDecoration _inputDecoration({
-    required String label,
-    required IconData icon,
-  }) {
-    return InputDecoration(
-      labelText: label,
-      labelStyle: const TextStyle(color: AppColors.mutedText, fontSize: 14),
-      prefixIcon: Icon(icon, size: 20, color: AppColors.primaryNavy),
-      filled: true,
-      fillColor: AppColors.backgroundCream.withValues(alpha: 0.35),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.input),
-        borderSide: const BorderSide(color: AppColors.borderNeutral),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.input),
-        borderSide: const BorderSide(color: AppColors.borderNeutral),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.input),
-        borderSide: const BorderSide(color: AppColors.primaryNavy, width: 1.5),
-      ),
-    );
-  }
-}
-
-class _AtlasAccountCover extends StatelessWidget {
-  const _AtlasAccountCover({required this.isSignUp});
-
-  final bool isSignUp;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.base),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFE0CC),
-        border: Border.all(color: AppColors.primaryNavy),
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: const [
-          BoxShadow(color: AppColors.primaryNavy, offset: Offset(0, 3)),
-        ],
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    isSignUp ? 'Buat akun Wero' : 'Masuk ke Wero',
-                    style: AppTextStyles.screenTitle.copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 26,
-                      height: 1.1,
-                    ),
-                  ),
+          const Divider(height: 28),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.shield_outlined,
+                size: 16,
+                color: AppColors.muted,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Masuk diperlukan untuk membuka aplikasi. Detail SOS dan kerabat mengikuti izin akunmu.',
+                  style: AppTextStyles.caption,
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  isSignUp
-                      ? 'Mulai dari wilayah yang kamu pantau.'
-                      : 'Kabar dan bantuan warga dalam satu tempat.',
-                  style: AppTextStyles.bodySecondary,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Image.asset(
-            isSignUp
-                ? 'assets/images/atlas/tera-pandu.webp'
-                : 'assets/images/atlas/tera-sapa.webp',
-            height: 104,
-            width: 96,
-            fit: BoxFit.contain,
-            excludeFromSemantics: true,
+              ),
+            ],
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+
+  InputDecoration _inputDecoration(String label, IconData icon) =>
+      InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(icon, size: 20, color: AppColors.orange),
+        filled: true,
+        fillColor: AppColors.surface,
+      );
 }

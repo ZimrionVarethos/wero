@@ -105,6 +105,8 @@ final activeSosProvider = AsyncNotifierProvider<ActiveSosNotifier, SosEvent?>(
 );
 
 final disasterEventsProvider = FutureProvider<List<DisasterEvent>>((ref) async {
+  final userId = ref.watch(currentUserProvider.select((user) => user?.id));
+  if (userId == null) return const [];
   final service = ref.watch(operationsServiceProvider);
   return service.fetchDisasterEvents(limit: 20);
 });

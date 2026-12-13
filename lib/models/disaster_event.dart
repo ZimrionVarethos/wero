@@ -12,6 +12,7 @@ final class DisasterEvent {
     this.magnitude,
     this.depthKm,
     required this.headline,
+    this.message,
     this.occurredAt,
     this.sourceUrl,
     this.regionId,
@@ -28,6 +29,7 @@ final class DisasterEvent {
   final double? magnitude;
   final double? depthKm;
   final String headline;
+  final String? message;
   final DateTime? occurredAt;
   final String? sourceUrl;
   final String? regionId;
@@ -86,6 +88,7 @@ final class DisasterEvent {
       'CRITICAL' || 'AWAS' => 'AWAS',
       'WARNING' || 'SIAGA' => 'SIAGA',
       'ADVISORY' || 'WASPADA' => 'WASPADA',
+      'AMAN' => 'AMAN',
       _ => 'INFO',
     };
 
@@ -108,17 +111,18 @@ final class DisasterEvent {
 
     final targetType =
         (payload['target_type'] as String?) ??
+        (json['target_type'] as String?) ??
         (json['region_id'] != null ? 'SPECIFIC' : 'ALL');
 
     final targetRegionIds =
-        (payload['target_region_ids'] as List?)
+        ((payload['target_region_ids'] ?? json['target_region_ids']) as List?)
             ?.map((e) => e.toString().trim())
             .where((s) => s.isNotEmpty)
             .toList() ??
         <String>[];
 
     final targetRegions =
-        (payload['target_regions'] as List?)
+        ((payload['target_regions'] ?? json['target_regions']) as List?)
             ?.map((e) => e.toString().trim())
             .where((s) => s.isNotEmpty)
             .toList() ??
@@ -140,6 +144,7 @@ final class DisasterEvent {
       magnitude: (json['magnitude'] as num?)?.toDouble(),
       depthKm: (json['depth_km'] as num?)?.toDouble(),
       headline: (json['headline'] as String?) ?? '',
+      message: (payload['message'] as String?) ?? (json['message'] as String?),
       occurredAt: json['occurred_at'] != null
           ? DateTime.tryParse(json['occurred_at'] as String)
           : null,
@@ -160,6 +165,7 @@ final class DisasterEvent {
     'magnitude': magnitude,
     'depth_km': depthKm,
     'headline': headline,
+    'message': message,
     'occurred_at': occurredAt?.toIso8601String(),
     'source_url': sourceUrl,
     'region_id': regionId,

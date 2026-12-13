@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../models/map_configuration.dart';
+
 abstract final class AppConfig {
   static const String appName = 'Wero';
 
@@ -47,37 +49,58 @@ abstract final class AppConfig {
 
   static bool get isGeminiConfigured => webBackendUrl.isNotEmpty;
 
-  static String _dynamicMapboxToken = '';
+  static MapConfiguration? _dynamicMaps;
+  static Future<bool>? _pendingConfig;
+  static DateTime? _configFetchedAt;
   static bool useFcm = false;
 
-  static String get mapboxToken {
-    if (_dynamicMapboxToken.isNotEmpty) return _dynamicMapboxToken;
-    return const String.fromEnvironment('MAPBOX_TOKEN', defaultValue: '');
-  }
-
-  static bool get isMapboxConfigured =>
-      mapboxToken.isNotEmpty && mapboxToken.startsWith('pk.');
+  static MapConfiguration get mapConfiguration =>
+      _dynamicMaps ?? const MapConfiguration();
+  static String get mapboxToken => mapConfiguration.mapboxToken;
+  static bool get isMapboxConfigured => mapConfiguration.supportsMapbox;
 
   static const String cachedCommunityPrefix = 'siagaku_community_cache_';
   static const String lastSyncedTimestampKey = 'siagaku_last_synced_at';
   static const String offlineModePrefKey = 'siagaku_offline_mode';
 
-  static Future<void> loadDynamicConfig({http.Client? client}) async {
-    if (webBackendUrl.isEmpty) return;
+  static Future<bool> loadDynamicConfig({
+    http.Client? client,
+    bool force = false,
+  }) {
+    if (_pendingConfig case final pending?) return pending;
+    if (!force &&
+        _configFetchedAt != null &&
+        DateTime.now().difference(_configFetchedAt!) <
+            const Duration(minutes: 5)) {
+      return Future.value(true);
+    }
+    final pending = _fetchDynamicConfig(client);
+    _pendingConfig = pending;
+    return pending.whenComplete(() => _pendingConfig = null);
+  }
+
+  static Future<bool> _fetchDynamicConfig(http.Client? client) async {
+    if (webBackendUrl.isEmpty) return false;
     final httpClient = client ?? http.Client();
     try {
       final response = await httpClient
           .get(Uri.parse('$webBackendUrl/api/config'))
           .timeout(const Duration(seconds: 4));
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body) as Map<String, dynamic>;
-        useFcm = data['notificationProvider'] == 'fcm';
-        final token = data['mapboxToken'] as String?;
-        if (token != null && token.isNotEmpty) {
-          _dynamicMapboxToken = token;
-        }
+      if (response.statusCode != 200) return false;
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      if (data['success'] != true) return false;
+      useFcm = data['notificationProvider'] == 'fcm';
+      final token = data['mapboxToken'];
+      final preference = data['mapProvider'];
+      if (preference == 'osm') {
+        _dynamicMaps = const MapConfiguration(enabled: false);
+      } else if (token is String && token.trim().startsWith('pk.')) {
+        _dynamicMaps = MapConfiguration(mapboxToken: token.trim());
       }
+      _configFetchedAt = DateTime.now();
+      return true;
     } catch (_) {
+      return false;
     } finally {
       if (client == null) httpClient.close();
     }

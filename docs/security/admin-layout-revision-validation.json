@@ -1,0 +1,208 @@
+{
+  "checkedAt": "2026-12-13T08:45:21.459Z",
+  "statChecks": [
+    {
+      "width": 1920,
+      "theme": "light",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "cardHeight": 132,
+      "valueTop": 53,
+      "detailTop": 87,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "cardHeight": 149,
+      "valueTop": 70,
+      "detailTop": 104,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "cardHeight": 149,
+      "valueTop": 70,
+      "detailTop": 104,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "cardHeight": 149,
+      "valueTop": 70,
+      "detailTop": 104,
+      "aligned": true,
+      "icons": 6
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "cardHeight": 149,
+      "valueTop": 70,
+      "detailTop": 104,
+      "aligned": true,
+      "icons": 6
+    }
+  ],
+  "popupChecks": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "draftWidth": 1105,
+      "mainWidth": 1105,
+      "sidebarVisible": false,
+      "previewMatchesDraft": true,
+      "draftPreserved": true,
+      "focusTrapped": true,
+      "escapeRestoresFocus": true,
+      "nestedConfirmationWorks": true,
+      "sendRequiresConfirmation": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "draftWidth": 1105,
+      "mainWidth": 1105,
+      "sidebarVisible": false,
+      "previewMatchesDraft": true,
+      "draftPreserved": true,
+      "focusTrapped": true,
+      "escapeRestoresFocus": true,
+      "nestedConfirmationWorks": true,
+      "sendRequiresConfirmation": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "draftWidth": 343,
+      "mainWidth": 343,
+      "sidebarVisible": false,
+      "previewMatchesDraft": true,
+      "draftPreserved": true,
+      "focusTrapped": true,
+      "escapeRestoresFocus": true,
+      "nestedConfirmationWorks": true,
+      "sendRequiresConfirmation": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "draftWidth": 343,
+      "mainWidth": 343,
+      "sidebarVisible": false,
+      "previewMatchesDraft": true,
+      "draftPreserved": true,
+      "focusTrapped": true,
+      "escapeRestoresFocus": true,
+      "nestedConfirmationWorks": true,
+      "sendRequiresConfirmation": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "draftWidth": 273,
+      "mainWidth": 273,
+      "sidebarVisible": false,
+      "previewMatchesDraft": true,
+      "draftPreserved": true,
+      "focusTrapped": true,
+      "escapeRestoresFocus": true,
+      "nestedConfirmationWorks": true,
+      "sendRequiresConfirmation": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "draftWidth": 273,
+      "mainWidth": 273,
+      "sidebarVisible": false,
+      "previewMatchesDraft": true,
+      "draftPreserved": true,
+      "focusTrapped": true,
+      "escapeRestoresFocus": true,
+      "nestedConfirmationWorks": true,
+      "sendRequiresConfirmation": true
+    }
+  ],
+  "renderChecks": 30,
+  "surfaceMismatches": 0,
+  "documentOverflow": false,
+  "textContrastFailures": 0,
+  "fixtureDataOnly": true,
+  "productionApiRequestsForwarded": 0,
+  "stubbedMutationRequests": 1,
+  "deleteFailureVisibleInConfirmation": true,
+  "uncaughtErrors": [],
+  "passed": true,
+  "validation": {
+    "lint": true,
+    "productionBuild": true,
+    "webTestsPassed": 30
+  }
+}

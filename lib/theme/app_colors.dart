@@ -5,7 +5,7 @@ abstract final class AppColors {
   static const Color navy = Color(0xFF10263D);
   static const Color navyDeep = Color(0xFF071B2B);
   static const Color canvas = Color(0xFFF2F5F5);
-  static const Color surface = Color(0xFFFCFCFA);
+  static const Color surface = Color(0xFFFFFFFF);
   static const Color line = Color(0xFFC7D2D9);
   static const Color muted = Color(0xFF42586A);
   static const Color onHero = Color(0xFFFFFFFF);
@@ -25,7 +25,7 @@ abstract final class AppColors {
 
   // Warna semantik status resmi (tetap terpisah dari dekorasi)
   static const Color awas = Color(0xFFC62828);
-  static const Color siaga = Color(0xFFD84315);
+  static const Color siaga = Color(0xFFCF3D12);
   static const Color waspada = Color(0xFFB26A00);
   static const Color aman = Color(0xFF2E7D32);
   static const Color info = Color(0xFF1565C0);

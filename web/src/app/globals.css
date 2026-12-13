@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./scrollbars.css";
 
 :root {
   /* Token sistem desain "Merapi Saat Fajar" */

@@ -1,3 +1,4 @@
+import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -40,12 +41,42 @@ class WeroApp extends ConsumerWidget {
       builder: (context, child) => Stack(
         children: [
           ?child,
-          if (activeAlert != null)
-            EmergencyAlertOverlay(
-              event: activeAlert,
-              onDismiss: () =>
-                  ref.read(activeBroadcastAlertProvider.notifier).dismiss(),
+          Positioned.fill(
+            child: IgnorePointer(
+              ignoring: activeAlert == null,
+              child: PageTransitionSwitcher(
+                duration: Duration(
+                  milliseconds: MediaQuery.disableAnimationsOf(context)
+                      ? 0
+                      : 320,
+                ),
+                reverse: activeAlert == null,
+                transitionBuilder: (child, animation, secondaryAnimation) =>
+                    SharedAxisTransition(
+                      animation: animation,
+                      secondaryAnimation: secondaryAnimation,
+                      transitionType: SharedAxisTransitionType.scaled,
+                      fillColor: Colors.transparent,
+                      child: child,
+                    ),
+                child: activeAlert == null
+                    ? const SizedBox.expand(key: ValueKey('no-alert'))
+                    : EmergencyAlertOverlay(
+                        key: ValueKey(activeAlert.id),
+                        event: activeAlert,
+                        onDismiss: () => ref
+                            .read(activeBroadcastAlertProvider.notifier)
+                            .dismiss(),
+                        onOpenMap: () {
+                          ref
+                              .read(activeBroadcastAlertProvider.notifier)
+                              .dismiss();
+                          router.go(AppRoutes.evacuation);
+                        },
+                      ),
+              ),
             ),
+          ),
         ],
       ),
     );

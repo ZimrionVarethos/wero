@@ -102,7 +102,7 @@ Gunakan `AtlasScaffold` untuk halaman konten agar latar bertekstur, jarak, dan p
 
 Tur berada di `lib/screens/simulation/volcano_tour_screen.dart`, dengan data langkah di `lib/models/volcano_tour.dart` serta mesh/proyeksi/painter pada `lib/widgets/volcano/`. Renderer menggambar geometri 3D lokal melalui Canvas Flutter. Terrain dan partikel dipisahkan agar terrain tidak digambar ulang setiap tick animasi. Tidak ada WebView, token API, atau pengambilan data bahaya nyata pada tur.
 
-Rute `/volcano-tour` adalah informasi publik. Entry point tersedia pada hero Beranda, kartu Explore, dan hero MAGMA. Simulasi tetap memakai label gunung rekaan. Level aktivitas gunung nyata tetap berasal dari backend MAGMA dan tidak dihitung dari animasi.
+Rute `/volcano-tour` pada aplikasi Flutter memerlukan login, seperti seluruh layar setelah pembuka. Materi pada website publik tetap dapat dibuka tanpa akun. Entry point tersedia pada hero Beranda, kartu Explore, dan hero MAGMA. Simulasi tetap memakai label gunung rekaan. Level aktivitas gunung nyata tetap berasal dari backend MAGMA dan tidak dihitung dari animasi.
 
 Font lokal memiliki nama yang cocok dengan `google_fonts` versi terkunci. Runtime fetching dimatikan. Sertakan lisensi dan seluruh aset font saat mengubah pipeline build. Pemeriksaan UI menggunakan fixture berlabel simulasi di `test/mobile_design_test.dart`; jangan memindahkan fixture tersebut ke source produksi.
 
@@ -115,3 +115,11 @@ Komponen admin bersama berada di `components/admin/ui.tsx`, dengan aturan tata l
 Tombol tema pada topbar admin dan halaman login memakai preferensi yang sama dengan web publik (`wero-theme`). Legenda peta berada di bawah, terpisah dari kontrol layer di kiri atas. Tabel lebar menggulir di dalam kartu, bukan melebarkan halaman pada HP. Dialog tetap meminta konfirmasi dan alasan sesuai aksi semula.
 
 Hasil pemeriksaan browser tercatat di `docs/security/admin-design-validation.json`. Data kasus, relawan, siaran, moderasi, dan MAGMA pada pemeriksaan ini adalah fixture SIMULASI yang dicegat di browser lokal; tidak ada fixture login pada aplikasi produksi dan tidak ada perubahan data operasional selama pemeriksaan.
+
+Kartu angka ringkasan memakai `admin-stats` dan `admin-stat`. Baris judul/ikon, angka, serta keterangan mengikuti grid bersama agar tetap sejajar ketika teks berbeda panjang. Ukuran angka 24 px, keterangan 11 px, dan ikon Lucide 14 px pada dudukan peach; tinggi kartu mengikuti isi tanpa memotong teks.
+
+Pada halaman siaran, draf manual memenuhi lebar konten. Tombol **Pratinjau & riwayat** membuka `components/admin/Modal.tsx`, dengan pilihan pratinjau draf dan riwayat siaran. State formulir berada di halaman sehingga menutup popup tidak menghapus draf. Konfirmasi kirim dan hapus tetap terpisah. Modal hanya menangani event `close` miliknya sendiri agar menutup konfirmasi hapus tidak ikut menutup riwayat; kegagalan hapus tampil pada konfirmasi yang masih terbuka. Pemeriksaan ukuran, mode tema, fokus keyboard, serta popup bertingkat ada di `docs/security/admin-layout-revision-validation.json`.
+
+Scrollbar halaman dan seluruh area gulir di dokumen Next.js mengikuti `web/src/app/scrollbars.css`, yang diimpor oleh CSS global. Track memakai warna canvas, handle berupa kapsul biru abu, dengan warna hover/aktif dari token tema. Aturan yang sama berlaku untuk sidebar, daftar, tabel horizontal, textarea, dan popup. Tombol panah scrollbar disembunyikan melalui pseudo-element WebKit; properti standar menjadi fallback pada browser lain. Pengaturan forced colors mengikuti warna sistem. Kontrol tur gunung tetap bisa digulir horizontal dan kini memakai scrollbar bersama.
+
+Jangan menggabungkan properti standar non-`auto` dengan gaya pseudo-element pada browser yang mendukung keduanya: properti standar dapat mengalahkan gaya handle/panah. Referensi: [MDN scrollbar](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::-webkit-scrollbar), [Chrome scrollbar styling](https://developer.chrome.com/docs/css-ui/scrollbar-styling). CSS global ini tidak mengubah scrollbar yang digambar Canvas Flutter di dalam iframe demo.

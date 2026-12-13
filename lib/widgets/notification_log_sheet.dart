@@ -175,7 +175,7 @@ class _NotificationLogSheetState extends ConsumerState<NotificationLogSheet> {
                       ),
                       error: (e, _) => Center(
                         child: Text(
-                          'Gagal memuat log notifikasi: $e',
+                          'Notifikasi belum dapat dimuat. Periksa koneksi lalu buka kembali.',
                           style: AppTextStyles.caption,
                         ),
                       ),

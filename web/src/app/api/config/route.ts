@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { publicMapConfig } from '@/lib/public-map-config';
 
 export async function OPTIONS() {
   return new NextResponse(null, {
@@ -12,12 +13,11 @@ export async function OPTIONS() {
 }
 
 export async function GET() {
-  const configuredToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
-  const mapboxToken = process.env.MAP_PROVIDER === 'mapbox' && configuredToken.startsWith('pk.') ? configuredToken : '';
+  const maps = publicMapConfig(process.env);
   return NextResponse.json(
     {
       success: true,
-      mapboxToken,
+      ...maps,
       notificationProvider: process.env.NOTIFICATION_PROVIDER === 'fcm' ? 'fcm' : 'inbox',
       environment: process.env.NODE_ENV || 'production',
       version: '1.0.0',
@@ -25,7 +25,7 @@ export async function GET() {
     {
       headers: {
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=60',
       },
     }
   );

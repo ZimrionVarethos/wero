@@ -16,6 +16,7 @@ interface MobileBuild {
 
 const destinations = [
   { label: "Layar Pembuka", path: "/" },
+  { label: "Masuk", path: "/login" },
   { label: "Kabar MAGMA", path: "/magma" },
   { label: "Peta Bantuan", path: "/evacuation" },
   { label: "Tur 3D", path: "/volcano-tour" },
@@ -196,9 +197,8 @@ export default function PhoneMockup({
         </a>
       </div>
       <p className={styles.note}>
-        Tekan <strong>Mulai</strong> pada layar pembuka untuk masuk ke Beranda.
-        Fitur publik dapat dicoba langsung; pengiriman SOS dan komunitas
-        memerlukan login.
+        Tekan <strong>Mulai</strong> pada layar pembuka, lalu masuk dengan akun untuk membuka aplikasi.
+        Pintasan fitur juga meminta login. Gunakan akun uji milikmu untuk mencoba alurnya.
       </p>
       {buildLabel && (
         <small className={styles.version}>

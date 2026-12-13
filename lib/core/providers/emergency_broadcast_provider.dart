@@ -20,11 +20,22 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   RealtimeChannel? _realtimeChannel;
   Timer? _pollingTimer;
   bool _checking = false;
+  int _generation = 0;
+  bool _acceptingEvents = false;
   StreamSubscription<RemoteMessage>? _fcmSubscription;
 
   @override
   DisasterEvent? build() {
+    final user = ref.watch(currentUserProvider);
+    _generation++;
+    _checking = false;
+    _acceptingEvents = user != null;
+    if (user == null) return null;
+    final sound = ref.read(alarmSoundServiceProvider);
     ref.onDispose(() {
+      _acceptingEvents = false;
+      _generation++;
+      unawaited(sound.stopEmergencyAlarm());
       _realtimeChannel?.unsubscribe();
       _pollingTimer?.cancel();
       _fcmSubscription?.cancel();
@@ -38,8 +49,10 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   }
 
   Future<void> _loadPersistedIds() async {
+    final generation = _generation;
     final dismissed = await _dismissService.getDismissedIds();
     final handled = await _dismissService.getHandledAlertIds();
+    if (generation != _generation) return;
     _dismissedIds.addAll(dismissed);
     _handledAlertIds.addAll(handled);
     await _checkRecentBroadcasts();
@@ -55,6 +68,7 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   }
 
   Future<void> _onFcmMessageReceived(RemoteMessage msg) async {
+    if (!_acceptingEvents) return;
     final data = msg.data;
     if (data['kind'] == 'magma') return;
     final eventId = data['event_id'];
@@ -94,8 +108,12 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
   }
 
   Future<void> _checkRecentBroadcasts() async {
+    if (!_acceptingEvents) return;
     final client = ref.read(supabaseClientProvider);
-    if (client == null || _checking) return;
+    if (client == null || _checking || ref.read(currentUserProvider) == null) {
+      return;
+    }
+    final generation = _generation;
     _checking = true;
     try {
       final res = await client
@@ -112,6 +130,7 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
           .order('occurred_at', ascending: false)
           .limit(30);
 
+      if (generation != _generation) return;
       for (final record in res) {
         final latest = DisasterEvent.fromJson(record);
         if (_dismissedIds.contains(latest.id)) {
@@ -131,11 +150,15 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
       }
     } catch (_) {
     } finally {
-      _checking = false;
+      if (generation == _generation) _checking = false;
     }
   }
 
   Future<void> _onNewBroadcastReceived(DisasterEvent event) async {
+    if (!_acceptingEvents) return;
+    final generation = _generation;
+    final userId = ref.read(currentUserProvider)?.id;
+    if (userId == null) return;
     final published = event.occurredAt;
     if (published == null) return;
     final age = DateTime.now().difference(published);
@@ -150,6 +173,10 @@ class ActiveBroadcastNotifier extends Notifier<DisasterEvent?> {
       } catch (_) {}
     }
 
+    if (generation != _generation ||
+        ref.read(currentUserProvider)?.id != userId) {
+      return;
+    }
     if (!event.isTargetedFor(profile)) {
       return;
     }

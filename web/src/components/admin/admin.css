@@ -10,6 +10,12 @@
 .admin-theme-control .theme-toggle { position: static; box-shadow: none; }
 .admin-card { min-width: 0; overflow: hidden; }
 .admin-card-header { min-height: 76px; }
+.admin-stat { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 6px; }
+.admin-stat-heading { display: grid; grid-template-columns: minmax(0,1fr) 28px; align-items: start; gap: 8px; min-height: 34px; }
+.admin-stat-value { line-height: 28px; }
+.admin-stat-detail { min-height: 32px; }
+.admin-broadcast-tabs > [role="radiogroup"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; border-radius: 16px; box-shadow: none; }
+.admin-broadcast-tabs > [role="radiogroup"] button { justify-content: center; }
 .admin-panel table { width: 100%; border-collapse: collapse; background: var(--surface); color: var(--ink); font-size: 14px; }
 .admin-panel th { background: var(--surface); color: var(--muted); text-align: left; font-size: 11px; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; }
 .admin-panel :is(th,td) { padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -22,6 +28,7 @@
 .admin-panel .maplibregl-ctrl-group { background: var(--surface); }
 :root[data-theme="dark"] .admin-panel .maplibregl-ctrl-icon { filter: invert(1); }
 @media(max-width:639px) {
+  .admin-stat-heading { min-height: 51px; }
   .admin-topbar { min-height: 64px; gap: 8px; }
   .admin-panel :is(th,td) { padding: 12px 14px; }
   .admin-page-header { align-items: stretch; }

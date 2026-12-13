@@ -1,0 +1,288 @@
+{
+  "checkedAt": "2026-12-13T06:49:21.082Z",
+  "build": "a1910ac7e618",
+  "guestChecks": [
+    {
+      "requested": "/evacuation",
+      "result": "#/login?next=/evacuation"
+    },
+    {
+      "requested": "/magma/MER?publication=simulation-version",
+      "result": "#/login?next=/magma/MER?publication=simulation-version"
+    },
+    {
+      "requested": "/family",
+      "result": "#/login?next=/family"
+    },
+    {
+      "requested": "/volcano-tour",
+      "result": "#/login?next=/volcano-tour"
+    },
+    {
+      "requested": "/belajar/gunung-api",
+      "result": "#/login?next=/belajar/gunung-api"
+    },
+    {
+      "requested": "/community",
+      "result": "#/login?next=/community"
+    },
+    {
+      "requested": "/magma-notifications",
+      "result": "#/login?next=/magma-notifications"
+    }
+  ],
+  "privateGuestRequests": 0,
+  "fixtureSessionIsolated": true,
+  "productionDatabaseMutations": 0,
+  "localConfigUsesMapbox": true,
+  "selectedLayers": [
+    {
+      "label": "Jalan Mapbox",
+      "style": "streets-v12",
+      "loaded": true
+    },
+    {
+      "label": "Topografi Mapbox",
+      "style": "outdoors-v12",
+      "loaded": true
+    },
+    {
+      "label": "Satelit Mapbox",
+      "style": "satellite-streets-v12",
+      "loaded": true
+    }
+  ],
+  "semanticsEnabled": true,
+  "tileResponses": [
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "streets-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "outdoors-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    },
+    {
+      "style": "satellite-streets-v12",
+      "status": 200
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    }
+  ],
+  "uncaughtErrors": [],
+  "flutterTestsPassed": 63,
+  "webTestsPassed": 30,
+  "apkSha256": "7f0eccfad110194151e944e63c44ae23e9114eb42ca59a0a654ab83da71bb4b6",
+  "passed": true,
+  "embeddedDemo": {
+    "initial": {
+      "hash": "#/login?next=/evacuation",
+      "logicalWidth": 390,
+      "selected": "Peta Bantuan"
+    },
+    "loginShortcut": true,
+    "responsive": [
+      {
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "overflow": false
+      }
+    ],
+    "privateRequests": 0,
+    "uncaughtErrors": []
+  },
+  "finalChecks": {
+    "flutterAnalyze": "No issues found",
+    "flutterTests": 63,
+    "webTests": 30,
+    "productionBuild": true,
+    "physicalAndroidDeviceTested": false
+  }
+}

@@ -84,7 +84,7 @@ class OnboardingScreen extends StatelessWidget {
                           const SizedBox(height: AppSpacing.xl),
                           WeroMulaiButton(
                             label: 'Mulai',
-                            onPressed: () => context.go(AppRoutes.activity),
+                            onPressed: () => context.go(AppRoutes.login),
                           ),
                         ],
                       ),

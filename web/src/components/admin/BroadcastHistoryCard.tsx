@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Megaphone, Trash2 } from 'lucide-react';
-import { Button, Card, CardHeader, ConfirmDialog, EmptyState, SeverityBadge, SkeletonRows } from '@/components/admin/ui';
+import { Alert, Button, Card, CardHeader, ConfirmDialog, EmptyState, SeverityBadge, SkeletonRows } from '@/components/admin/ui';
 import { adminFetch, errorMessage } from '@/lib/admin/client';
 import { formatDateTime, HAZARD_LABEL } from '@/lib/admin/format';
 import type { BroadcastRow } from '@/lib/admin/types';
@@ -27,14 +27,17 @@ export function BroadcastHistoryCard({
   const [selectedItemToDelete, setSelectedItemToDelete] = useState<BroadcastRow | null>(null);
   const [deletingAll, setDeletingAll] = useState(false);
   const [deletingBusy, setDeletingBusy] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const deleteBroadcast = async (id: string) => {
     setDeletingBusy(true);
+    setDeleteError(null);
     try {
       await adminFetch(`/api/broadcast?id=${id}`, { method: 'DELETE' });
       setSelectedItemToDelete(null);
       onReload();
     } catch (e) {
+      setDeleteError(errorMessage(e));
       onError(errorMessage(e));
     } finally {
       setDeletingBusy(false);
@@ -43,11 +46,13 @@ export function BroadcastHistoryCard({
 
   const clearAllBroadcasts = async () => {
     setDeletingBusy(true);
+    setDeleteError(null);
     try {
       await adminFetch('/api/broadcast?all=true', { method: 'DELETE' });
       setDeletingAll(false);
       onReload();
     } catch (e) {
+      setDeleteError(errorMessage(e));
       onError(errorMessage(e));
     } finally {
       setDeletingBusy(false);
@@ -67,7 +72,7 @@ export function BroadcastHistoryCard({
                 variant="danger"
                 size="sm"
                 icon={Trash2}
-                onClick={() => setDeletingAll(true)}
+                onClick={() => { setDeleteError(null); setDeletingAll(true); }}
               >
                 Hapus Semua Log
               </Button>
@@ -111,7 +116,7 @@ export function BroadcastHistoryCard({
                 <button
                   type="button"
                   title="Hapus siaran ini"
-                  onClick={() => setSelectedItemToDelete(b)}
+                  onClick={() => { setDeleteError(null); setSelectedItemToDelete(b); }}
                   className="mt-1 rounded-lg p-2 text-muted hover:bg-awas/10 hover:text-awas transition-colors shrink-0"
                 >
                   <Trash2 className="size-4" aria-hidden />
@@ -131,6 +136,7 @@ export function BroadcastHistoryCard({
         onClose={() => setSelectedItemToDelete(null)}
         onConfirm={() => selectedItemToDelete && void deleteBroadcast(selectedItemToDelete.id)}
       >
+        {deleteError ? <div className="mb-3"><Alert tone="error">{deleteError}</Alert></div> : null}
         <p className="text-sm">
           Apakah Anda yakin ingin menghapus log siaran{' '}
           <strong className="text-navy font-bold">{selectedItemToDelete?.headline}</strong>? Tindakan
@@ -147,6 +153,7 @@ export function BroadcastHistoryCard({
         onClose={() => setDeletingAll(false)}
         onConfirm={() => void clearAllBroadcasts()}
       >
+        {deleteError ? <div className="mb-3"><Alert tone="error">{deleteError}</Alert></div> : null}
         <p className="text-sm">
           Apakah Anda yakin ingin menghapus semua riwayat siaran{' '}
           {isSuper ? 'di seluruh sistem' : `di wilayah ${regionName ?? ''}`}? Semua entri log siaran
