@@ -84,6 +84,7 @@ async function main() {
     await client.query('RELEASE SAVEPOINT family_fixtures');
     await client.query(apply ? 'COMMIT' : 'ROLLBACK');
     const report = { checkedAt: new Date().toISOString(), mode: apply ? 'applied' : 'dry-run-rolled-back', migration: '20261213000100_family_privacy.sql', checks, relatedDatabaseRoutines: routines, fixtureRecordsPersisted: 0, existingFamilyRecordsRead: 0, credentialsPrinted: false };
+    fs.mkdirSync(path.join(root, 'docs/security'), { recursive: true });
     fs.writeFileSync(path.join(root, 'docs/security', apply ? 'family-migration-apply.json' : 'family-migration-validation.json'), JSON.stringify(report, null, 2) + '\n');
     console.log(JSON.stringify(report));
   } catch (error) {

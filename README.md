@@ -42,7 +42,7 @@ Wero bukan kanal peringatan resmi PVMBG. Data resmi, siaran petugas, laporan kom
 2. Buka **[demo mobile](https://wero-mu.vercel.app/demo)**, tekan **Mulai**, lalu **Masuk ke Wero**. Jika akun demo tersedia, kolom login terisi otomatis; pengguna tetap mengonfirmasi login.
 3. Baca slide **MAGMA** pada Sorotan, geser ke gempa **BMKG**, lalu jelajahi peta bantuan, materi belajar, dan Kerabat Siaga.
 
-Akun demo web merupakan akun warga uji bersama. Akses dashboard petugas memakai akun dan peran tersendiri. Alur SOS serta penugasan diperagakan dengan data simulasi sesuai [skenario demo](DEMO_CHECKLIST.md).
+Akun demo web merupakan akun warga uji bersama. Akses dashboard petugas memakai akun dan peran tersendiri. Gunakan data simulasi saat memperagakan SOS serta penugasan.
 
 ## Video demo
 
@@ -77,7 +77,7 @@ SOS baru berstatus tercatat setelah server mengonfirmasi. **Menerima tugas, bera
 - **Token dan cache dipakai bersama.** Backend menggunakan PostgreSQL untuk cache lima menit, penguncian refresh, penggunaan kembali token, dan pengendalian anggaran permintaan.
 - **Makna sumber dipertahankan.** Sorotan tidak menambah klasifikasi bahaya hasil hitungan Wero. Tanggal laporan, waktu sinkronisasi, dan label salinan tersimpan ditampilkan sebagai informasi yang berbeda.
 
-Data gempa BMKG, kabar petugas, dan laporan komunitas tidak disamakan dengan level aktivitas gunung api. Kontrak integrasi tersedia pada [handoff frontend](docs/FRONTEND_HANDOFF.md).
+Data gempa BMKG, kabar petugas, dan laporan komunitas tidak disamakan dengan level aktivitas gunung api. Perilaku cache, sumber informasi, dan akses privat dijelaskan pada panduan teknis di bawah.
 
 ## Teknologi
 
@@ -169,7 +169,7 @@ Berikan peran melalui `public.user_roles`. `ADMIN_EMAILS` hanya untuk bootstrap 
 
 ### Mobile dan build
 
-Alur login wajib, konfigurasi Mapbox, dan transisi notifikasi dijelaskan pada [panduan mobile](docs/MOBILE_AUTH_MAP_NOTIFICATIONS.md). Guard Flutter tidak menggantikan pemeriksaan izin di backend/RLS.
+Layar aplikasi setelah pembuka memerlukan login. Guard Flutter tidak menggantikan pemeriksaan izin di backend/RLS. Transisi notifikasi memakai shared axis dan OpenContainer dari paket `animations`.
 
 Pratinjau `/demo` dan HP pada landing menandai iframe dengan `demo=1`. Setelah Mulai membuka login, aplikasi mengambil akun dari `GET /api/demo/credentials` untuk mengisi email/kata sandi; pengguna tetap menekan Masuk ke Wero dan melalui Supabase Auth biasa. Android dan Flutter web tanpa penanda demo tidak memakai autofill ini. Input yang sudah diketik tidak ditimpa, dan Gunakan akun sendiri membersihkan isian demo serta mengembalikan pendaftaran biasa.
 
@@ -212,7 +212,7 @@ Hasil pembaruan ada di `web/public/app`; sertakan folder itu dalam commit/push. 
 
 Materi gunung api, gempa, tsunami, dan gerakan tanah disediakan di aplikasi Flutter, termasuk rujukan, pemeriksaan editorial, kuis, dan bacaan offline. Website publik tidak lagi menampilkan katalog belajar, progres, atau kuis. Halaman dan tautan unduhan belajar web yang lama mengarahkan pengunjung ke penjelasan aplikasi pada About.
 
-Sumber materi bersama ada di `web/src/content/learning.json`. Setelah menyuntingnya, naikkan versi/tanggal dan jalankan `node web/scripts/sync-learning-content.cjs`; script build demo juga menyinkronkan otomatis. File `lib/data/geology_guides_data.dart` merupakan hasil generator, lalu dipakai panduan Flutter offline. Proses peninjauan dan skenario uji pengguna ada di [EDUCATION.md](docs/EDUCATION.md).
+Sumber materi bersama ada di `web/src/content/learning.json`. Cocokkan setiap perubahan dengan rujukan resminya, naikkan versi/tanggal setelah peninjauan, lalu jalankan `node web/scripts/sync-learning-content.cjs`; script build demo juga menyinkronkan otomatis. File `lib/data/geology_guides_data.dart` merupakan hasil generator, lalu dipakai panduan Flutter offline.
 
 APK demo memakai signing debug. Signing produksi dan uji perangkat nyata tetap diperlukan untuk distribusi produksi. Setelah mengganti kode Flutter, rebuild Flutter web dan APK agar demo yang diunduh sesuai source.
 
@@ -230,7 +230,6 @@ APK demo memakai signing debug. Signing produksi dan uji perangkat nyata tetap d
 | `web/src/app`, `web/src/components` | Halaman Next.js, dashboard, komponen, dan rute API |
 | `web/src/lib/magma` | Normalisasi, token, cache bersama, budget, dan sinkronisasi MAGMA |
 | `supabase/migrations` | Skema PostgreSQL/PostGIS, fungsi, grant, dan RLS |
-| `web/public/preview-mobile` | Prototipe statis berlabel simulasi; terpisah dari Flutter |
 | `scripts`, `web/scripts` | Build aman, migrasi, inventaris, dan pemeriksaan aset |
 
 ### Perilaku yang harus dipertahankan
@@ -256,7 +255,9 @@ flutter test
 
 Sinkronisasi terjadwal berada di `.github/workflows/magma_sync.yml`. Atur GitHub Actions secrets `WERO_BACKEND_URL` dan `WERO_CRON_SECRET` sesuai deployment. Uji timeout, retry, dan kuota dengan stub lokal; jangan membebani API panitia.
 
-Komentar penjelas kode telah dibersihkan untuk handoff. Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.
+Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.
+
+Catatan perencanaan, instruksi agen, review internal, laporan diagnostik `docs/security/`, dan prototipe desain lama tidak disertakan dalam repository publik. File lokal tersebut diabaikan oleh `.gitignore`; kode aplikasi, tes, migrasi, contoh konfigurasi, dan skrip build tetap dilacak. `.gitignore` tidak menghapus file dari commit lama dan tidak mencegah `git add -f`; periksa `git diff --cached --name-only` sebelum commit.
 
 </details>
 
@@ -274,18 +275,14 @@ Komentar penjelas kode telah dibersihkan untuk handoff. Direktif compiler/toolin
 
 | Keperluan | Dokumen |
 | --- | --- |
-| Meneruskan desain dan implementasi frontend | [FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) |
 | Environment, migrasi, dan Vercel | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Batas produk dan arsitektur | [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Kontrol keamanan dan hasil pemeriksaan | [SECURITY.md](SECURITY.md), [docs/security](docs/security) |
-| Pengumpulan lomba, komponen, dan AI | [SUBMISSION.md](SUBMISSION.md), [THIRD_PARTY.md](THIRD_PARTY.md), [AI_USAGE.md](AI_USAGE.md) |
-
-Panduan khusus: [desain mobile](docs/MOBILE_DESIGN.md), [login, peta & notifikasi](docs/MOBILE_AUTH_MAP_NOTIFICATIONS.md), [Kerabat Siaga](docs/FAMILY_STATUS.md), dan [materi edukasi](docs/EDUCATION.md).
+| Kontrol keamanan dan cara pemeriksaan | [SECURITY.md](SECURITY.md) |
+| Komponen, lisensi, dan penggunaan AI | [THIRD_PARTY.md](THIRD_PARTY.md), [AI_USAGE.md](AI_USAGE.md) |
 
 Source visual README, screenshot simulasi, dan cara memperbaruinya tersedia di [panduan aset README](docs/assets/readme/README.md).
 
 ## Komponen dan lisensi
 
-Kredit dependensi serta aset mengikuti [THIRD_PARTY.md](THIRD_PARTY.md). Materi MAGMA dan BMKG tetap mengikuti ketentuan sumbernya. Ketentuan kepemilikan karya, pengalihan hak ekonomi, pengungkapan AI, serta kelengkapan pengumpulan dirujuk pada [SUBMISSION.md](SUBMISSION.md) dan [AI_USAGE.md](AI_USAGE.md).
+Kredit dependensi serta aset mengikuti [THIRD_PARTY.md](THIRD_PARTY.md). Materi MAGMA dan BMKG tetap mengikuti ketentuan sumbernya. Penggunaan asisten AI dicatat pada [AI_USAGE.md](AI_USAGE.md). Tim bertanggung jawab melengkapi lisensi karya, dokumen pengalihan hak ekonomi, dan berkas pengumpulan sesuai ketentuan lomba.
 
 [video-demo]: #video-demo

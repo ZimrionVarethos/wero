@@ -12,25 +12,32 @@
 .swiftpm/
 migrate_working_dir/
 
-# Markdown drafts: allow repository guides and README files
+# Markdown: publish only maintained repository documentation
 *.md
-!README.md
-!readme.md
-**/*.md
-!**/README.md
-!**/readme.md
-!/AGENTS.md
-!/ARCHITECTURE.md
-!/PRODUCT.md
-!/DEVELOPMENT.md
-!/DEMO_CHECKLIST.md
-!/IMPLEMENTATION_PLAN.md
+!/README.md
+!/web/README.md
+!/docs/DEPLOYMENT.md
+!/docs/assets/readme/README.md
+!/SECURITY.md
+!/THIRD_PARTY.md
+!/AI_USAGE.md
+!**/LICENSE.md
+!**/NOTICE.md
 
 # Environment and sensitive keys
 .env*
 *.env
 *.env.local
 **/google-services.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+**/*firebase-adminsdk*.json
+**/*service-account*.json
 
 # Web dependencies and build cache
 web/node_modules/
@@ -72,15 +79,26 @@ app.*.map.json
 # Internal testing and scratch
 /scratch/
 .temp/
+.agents/
+.codex/
+.claude/
+.cursor/
+.vscode/
 supabase/.temp/
+/internal/
+/notes/
+/plans/
+/reports/
+/docs/internal/
+/docs/notes/
+/docs/plans/
+/docs/reviews/
+/docs/security/
+/docs/sos-staging-check.sql
+/web/public/preview-mobile/
+/web/scripts/preview.py
 
-# Submission documents and safe configuration templates
+# Safe configuration templates
 !**/.env.example
-!/SECURITY.md
-!/SUBMISSION.md
-!/THIRD_PARTY.md
-!/AI_USAGE.md
-!docs/
-!docs/**
 /.vercel/
 

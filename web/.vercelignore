@@ -3,3 +3,7 @@
 node_modules
 .next
 .vercel
+.temp
+AGENTS.md
+public/preview-mobile
+scripts/preview.py

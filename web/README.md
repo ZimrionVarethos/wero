@@ -1,6 +1,6 @@
 ﻿# Backend dan website Wero
 
-Direktori ini menjalankan Next.js untuk landing page, pantauan MAGMA, dashboard petugas, serta API. Panduan utama ada di [README root](../README.md); kontrak UI dan API ada di [handoff frontend](../docs/FRONTEND_HANDOFF.md).
+Direktori ini menjalankan Next.js untuk landing page, pantauan MAGMA, dashboard petugas, serta API. Panduan fitur, kontrak data, dan build tersedia di [README root](../README.md).
 
 Gunakan Node.js 24.x, minimal 24.12.
 
