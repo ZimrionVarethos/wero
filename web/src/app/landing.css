@@ -182,6 +182,106 @@
   padding-block: clamp(40px, 6.5vw, 80px);
 }
 
+.fajar-demo-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.fajar-demo-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 460px);
+  min-width: 0;
+}
+
+.fajar-demo-device > p,
+.fajar-demo-device > small {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.fajar-demo-guide {
+  width: 100%;
+  min-width: 0;
+}
+
+.fajar-demo-intro {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.fajar-preparation-scroll {
+  margin-top: 24px;
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2px;
+  border-radius: 20px;
+}
+
+.fajar-preparation-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.fajar-preparation-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+.fajar-preparation-step {
+  position: relative;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.fajar-preparation-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.fajar-preparation-title {
+  min-height: 2.75em;
+  margin-bottom: 8px;
+}
+
+.fajar-preparation-connector {
+  position: absolute;
+  top: 34px;
+  right: -21px;
+  width: 16px;
+  height: 16px;
+  color: var(--orange);
+}
+
+.fajar-preparation-hint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .fajar-preparation-steps {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 85%);
+  }
+
+  .fajar-preparation-hint {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+  }
+}
+
 /* Card informasi (statis) */
 .fajar-card {
   background: var(--surface);

@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronRight,
   Download,
+  FolderDown,
   LifeBuoy,
   Map,
   ShieldCheck,
@@ -54,18 +55,24 @@ const pillars = [
 ] as const;
 
 const steps = [
-  [
-    "Kenali kabar Merapi yang bersumber",
-    "Pilih Gunung Merapi atau gunung pantauan lain dari katalog MAGMA untuk membaca level resmi dan rekomendasi PVMBG.",
-  ],
-  [
-    "Simpan laporan dan metadata posko",
-    "Siapkan salinan laporan terakhir, panduan darurat, serta daftar titik kumpul di perangkat sebelum jaringan terganggu.",
-  ],
-  [
-    "Jangkau bantuan desa saat dibutuhkan",
-    "Periksa label salinan dan waktu sinkronisasi. Saat terhubung, kirim SOS terverifikasi ke posko wilayah setempat.",
-  ],
+  {
+    Icon: BellRing,
+    label: "Pantau kabar",
+    title: "Kenali kabar Merapi yang bersumber",
+    description: "Pilih Gunung Merapi atau gunung pantauan lain dari katalog MAGMA untuk membaca level resmi dan rekomendasi PVMBG.",
+  },
+  {
+    Icon: FolderDown,
+    label: "Siapkan bekal",
+    title: "Simpan laporan dan metadata posko",
+    description: "Siapkan salinan laporan terakhir, panduan darurat, serta daftar titik kumpul di perangkat sebelum jaringan terganggu.",
+  },
+  {
+    Icon: LifeBuoy,
+    label: "Jangkau bantuan",
+    title: "Jangkau bantuan desa saat dibutuhkan",
+    description: "Periksa label salinan dan waktu sinkronisasi. Saat terhubung, kirim SOS terverifikasi ke posko wilayah setempat.",
+  },
 ] as const;
 
 const questions = [
@@ -211,44 +218,63 @@ export default function Home() {
         </section>
 
         {/* Seksi Pratinjau Langsung & Unduhan */}
-        <section id="demo" className="fajar-section pt-0">
-          <div className="fajar-shell grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div className="scenic-copy-surface">
-              <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
-                <Smartphone className="size-3.5 text-orange" aria-hidden="true" />
-                Aplikasi Warga · Pratinjau Langsung
-              </span>
-              <h2 className="mt-3.5 text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Siapkan Wero sebelum dibutuhkan.
-              </h2>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
-                Coba langsung tampilan pembuka, beranda warga, pantauan MAGMA,
-                peta bantuan, hingga tur gunung 3D melalui aplikasi Flutter di
-                samping — sama dengan build yang berjalan di perangkat Android.
-              </p>
+        <section id="demo" className="fajar-section pt-0" aria-labelledby="demo-heading">
+          <div className="fajar-shell fajar-demo-layout">
+            <div className="fajar-demo-stage">
+              <PhoneMockup className="fajar-demo-device" />
+              <Link href="/demo" className="fajar-btn-secondary text-xs">
+                Buka pratinjau layar penuh
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
 
-              <div className="mt-5 space-y-3">
-                {steps.map(([title, description], index) => (
-                  <div
-                    key={title}
-                    className="fajar-card flex items-start gap-3.5"
-                  >
-                    <span className="fajar-icon-disc text-sm font-bold text-orange">
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-[17px] font-semibold leading-snug text-navy">
-                        {title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">
-                        {description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+            <div className="scenic-copy-surface fajar-demo-guide">
+              <div className="fajar-demo-intro">
+                <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
+                  <Smartphone className="size-3.5 text-orange" aria-hidden="true" />
+                  Aplikasi Warga · Pratinjau Langsung
+                </span>
+                <h2 id="demo-heading" className="mt-3.5 text-2xl font-bold tracking-tight text-navy sm:text-4xl">
+                  Siapkan Wero sebelum dibutuhkan.
+                </h2>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
+                  Coba langsung tampilan pembuka, beranda warga, pantauan MAGMA,
+                  peta bantuan, hingga tur gunung 3D melalui pratinjau di atas.
+                  Masuk dengan akun untuk mencoba aplikasi yang sama dengan versi Android.
+                </p>
               </div>
 
-              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="fajar-preparation-scroll" tabIndex={0} role="region" aria-label="Tiga langkah menyiapkan Wero">
+                <ol className="fajar-preparation-steps">
+                  {steps.map(({ Icon, label, title, description }, index) => (
+                    <li
+                      key={title}
+                      className="fajar-card fajar-preparation-step"
+                    >
+                      <div className="fajar-preparation-heading">
+                        <span className="fajar-icon-disc">
+                          <Icon className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-bold uppercase tracking-wide text-orange">
+                          0{index + 1} · {label}
+                        </span>
+                      </div>
+                      <h3 className="fajar-preparation-title text-[17px] font-semibold leading-snug text-navy">
+                        {title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted">
+                        {description}
+                      </p>
+                      {index < steps.length - 1 && (
+                        <ChevronRight className="fajar-preparation-connector" aria-hidden="true" />
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <p className="fajar-preparation-hint text-xs text-muted">Geser untuk melihat langkah berikutnya.</p>
+
+              <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <a className="fajar-btn-primary w-full sm:w-auto" download href={apk}>
                   <Download className="size-4" aria-hidden="true" />
                   Download Android (.apk)
@@ -261,21 +287,10 @@ export default function Home() {
                   Kabar Merapi
                 </Link>
               </div>
-              <p className="mt-3 text-xs font-medium text-muted">
+              <p className="mt-3 text-center text-xs font-medium text-muted">
                 Sumber status gunung api: MAGMA Indonesia, PVMBG. Wero bukan
                 kanal peringatan resmi PVMBG.
               </p>
-            </div>
-
-            <div className="fajar-card-featured flex w-full flex-col items-center !p-3.5 sm:!p-6">
-              <PhoneMockup />
-              <Link
-                href="/demo"
-                className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-navy bg-canvas px-4 py-1.5 text-xs font-bold text-navy hover:bg-peach"
-              >
-                Buka pratinjau layar penuh
-                <ChevronRight className="size-3.5" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </section>
