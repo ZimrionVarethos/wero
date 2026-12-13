@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../models/evacuation_point.dart';
 import '../../../theme/app_colors.dart';
+import '../../../widgets/icons/solar_icon.dart';
 
 class EvacuationMapMarkers {
   const EvacuationMapMarkers._();
@@ -17,12 +18,12 @@ class EvacuationMapMarkers {
     };
   }
 
-  static IconData pinIcon(String kind) {
+  static String pinIcon(String kind) {
     return switch (kind) {
-      'SHELTER' => Icons.night_shelter_rounded,
-      'HEALTH' => Icons.local_hospital_rounded,
-      'ASSEMBLY' => Icons.groups_rounded,
-      _ => Icons.place_rounded,
+      'SHELTER' => 'posko',
+      'HEALTH' => 'health',
+      'ASSEMBLY' => 'family',
+      _ => 'pin',
     };
   }
 
@@ -44,8 +45,8 @@ class EvacuationMapMarkers {
             ),
           ],
         ),
-        child: const Icon(
-          Icons.my_location_rounded,
+        child: const SolarIcon(
+          'distance',
           color: Colors.white,
           size: 16,
         ),
@@ -80,7 +81,7 @@ class EvacuationMapMarkers {
             ],
             border: Border.all(color: Colors.white, width: isSelected ? 3 : 2),
           ),
-          child: Icon(
+          child: SolarIcon(
             pinIcon(point.kind),
             color: Colors.white,
             size: isSelected ? 26 : 22,
@@ -131,8 +132,8 @@ class EvacuationMapMarkers {
                   ),
                 ],
               ),
-              child: const Icon(
-                Icons.warning_amber_rounded,
+              child: const SolarIcon(
+                'alert',
                 color: Colors.white,
                 size: 20,
               ),

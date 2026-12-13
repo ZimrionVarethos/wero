@@ -6,6 +6,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../../../widgets/cards/app_card.dart';
+import '../../../widgets/icons/solar_icon.dart';
 
 class QuickAccessBar extends StatelessWidget {
   const QuickAccessBar({super.key});
@@ -16,7 +17,7 @@ class QuickAccessBar extends StatelessWidget {
       children: [
         Expanded(
           child: _QuickBannerCard(
-            icon: Icons.family_restroom_rounded,
+            icon: 'family',
             accentPeach: true,
             title: 'Kerabat Siaga',
             subtitle: 'Kontak darurat',
@@ -26,7 +27,7 @@ class QuickAccessBar extends StatelessWidget {
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: _QuickBannerCard(
-            icon: Icons.menu_book_rounded,
+            icon: 'guide',
             accentPeach: false,
             title: 'Panduan Siaga',
             subtitle: 'Langkah warga',
@@ -47,7 +48,7 @@ class _QuickBannerCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final String icon;
   final bool accentPeach;
   final String title;
   final String subtitle;
@@ -70,7 +71,7 @@ class _QuickBannerCard extends StatelessWidget {
                 color: accentPeach ? AppColors.navy : AppColors.line,
               ),
             ),
-            child: Icon(
+            child: SolarIcon(
               icon,
               size: 19,
               color: accentPeach ? AppColors.orange : AppColors.navy,

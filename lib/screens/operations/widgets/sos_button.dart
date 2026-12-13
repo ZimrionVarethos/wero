@@ -8,6 +8,7 @@ import '../../../routing/app_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../widgets/sos_manage_sheet.dart';
+import '../../../widgets/icons/solar_icon.dart';
 import 'sos_dialog.dart';
 
 class SosButton extends ConsumerWidget {
@@ -106,13 +107,13 @@ class SosButton extends ConsumerWidget {
         onTap: sos != null
             ? () => _showStatus(context, ref)
             : () => _confirm(context, ref),
-        leading: Icon(Icons.warning_amber_rounded, color: color),
+        leading: SolarIcon('alert', color: color),
         title: Text(
           sos != null ? 'Lihat status bantuan' : 'SOS · Butuh bantuan darurat',
           style: TextStyle(color: color, fontWeight: FontWeight.w700),
         ),
         subtitle: sos != null ? Text(sos.residentStatus) : null,
-        trailing: Icon(Icons.chevron_right_rounded, color: color),
+        trailing: SolarIcon('chevron', color: color),
       ),
     );
   }

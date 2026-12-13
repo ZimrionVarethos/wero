@@ -17,6 +17,7 @@ import '../widgets/atlas_scaffold.dart';
 import '../widgets/atlas_section_hero.dart';
 import '../widgets/cards/app_card.dart';
 import '../widgets/volcano_tour_entry.dart';
+import '../widgets/icons/solar_icon.dart';
 
 class ExploreScreen extends ConsumerWidget {
   const ExploreScreen({super.key});
@@ -55,7 +56,7 @@ class ExploreScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             _LocalAction(
-              icon: Icons.volcano_outlined,
+              icon: 'mountain',
               featured: true,
               title: 'Kabar Gunung · MAGMA',
               subtitle: 'Status dan rekomendasi gunung api dari PVMBG',
@@ -112,14 +113,14 @@ class ExploreScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             _LocalAction(
-              icon: Icons.map_outlined,
+              icon: 'map',
               title: 'Buka peta bantuan',
               subtitle: 'Lihat posko dan titik kumpul',
               onTap: () => context.push(AppRoutes.evacuation),
             ),
             const SizedBox(height: AppSpacing.md),
             _LocalAction(
-              icon: Icons.menu_book_outlined,
+              icon: 'guide',
               title: 'Panduan kesiapsiagaan',
               subtitle: 'Langkah yang bisa disiapkan warga',
               onTap: () => context.push(AppRoutes.guides),
@@ -216,8 +217,8 @@ class _BulletinCard extends StatelessWidget {
                   style: AppTextStyles.caption,
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
+              const SolarIcon(
+                'chevron',
                 size: 20,
                 color: AppColors.navy,
               ),
@@ -292,7 +293,7 @@ class _LocalAction extends StatelessWidget {
     this.featured = false,
   });
 
-  final IconData icon;
+  final String icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -315,7 +316,7 @@ class _LocalAction extends StatelessWidget {
                 color: featured ? AppColors.navy : AppColors.line,
               ),
             ),
-            child: Icon(
+            child: SolarIcon(
               icon,
               size: 20,
               color: featured ? AppColors.orange : AppColors.navy,
@@ -332,8 +333,8 @@ class _LocalAction extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(
-            Icons.chevron_right_rounded,
+          const SolarIcon(
+            'chevron',
             color: AppColors.navy,
             size: 22,
           ),

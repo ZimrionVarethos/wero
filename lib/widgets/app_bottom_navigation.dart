@@ -6,18 +6,19 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'atlas_primary_button.dart';
+import 'icons/solar_icon.dart';
 
 enum AtlasTab {
-  home(AppRoutes.activity, 'Beranda', Icons.home_outlined),
-  map(AppRoutes.evacuation, 'Peta', Icons.map_outlined),
-  explore(AppRoutes.explore, 'Explore', Icons.explore_outlined),
-  community(AppRoutes.community, 'Komunitas', Icons.forum_outlined),
-  profile(AppRoutes.profile, 'Profil', Icons.person_outline_rounded);
+  home(AppRoutes.activity, 'Beranda', 'home'),
+  map(AppRoutes.evacuation, 'Peta', 'map'),
+  explore(AppRoutes.explore, 'Explore', 'compass'),
+  community(AppRoutes.community, 'Komunitas', 'people'),
+  profile(AppRoutes.profile, 'Profil', 'user');
 
-  const AtlasTab(this.route, this.label, this.icon);
+  const AtlasTab(this.route, this.label, this.iconName);
   final String route;
   final String label;
-  final IconData icon;
+  final String iconName;
 }
 
 class AppBottomNavigation extends StatelessWidget {
@@ -122,7 +123,8 @@ class _AtlasDestination extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: AppColors.navy, width: 1.2),
                     ),
-                    child: const WeroCompassIcon(
+                    child: const SolarIcon(
+                      'compass',
                       size: 19,
                       color: AppColors.orange,
                     ),
@@ -136,15 +138,15 @@ class _AtlasDestination extends StatelessWidget {
                       color: AppColors.peach,
                       shape: BoxShape.circle,
                     ),
-                    child: const WeroCompassIcon(
+                    child: const SolarIcon(
+                      'compass',
                       size: 15,
                       color: AppColors.orange,
-                      strokeWidth: 1.6,
                     ),
                   )
                 else
-                  Icon(
-                    tab.icon,
+                  SolarIcon(
+                    tab.iconName,
                     color: selected ? AppColors.onHero : AppColors.navy,
                     size: 20,
                   ),

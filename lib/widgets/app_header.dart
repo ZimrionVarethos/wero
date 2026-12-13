@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'app_logo.dart';
+import 'icons/solar_icon.dart';
 import 'notification_log_sheet.dart';
 import 'sos_manage_sheet.dart';
 
@@ -161,7 +162,7 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                 ),
             leading: widget.showBackButton
                 ? IconButton(
-                    icon: const Icon(Icons.arrow_back_rounded, size: 21),
+                    icon: const SolarIcon('back', size: 21),
                     color: AppColors.navy,
                     tooltip: 'Kembali',
                     onPressed: () {
@@ -193,8 +194,8 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                             ),
                           ],
                         ),
-                        child: const Icon(
-                          Icons.priority_high_rounded,
+                        child: const SolarIcon(
+                          'alert',
                           color: Colors.white,
                           size: 18,
                         ),
@@ -208,7 +209,7 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                     onPressed: () => _navigateTo(context, AppRoutes.statistics),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.map_outlined, size: 21),
+                    icon: const SolarIcon('map', size: 21),
                     color: AppColors.navy,
                     tooltip: 'Peta Bantuan',
                     onPressed: () => _navigateTo(context, AppRoutes.evacuation),
@@ -231,10 +232,8 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                         alignment: Alignment.center,
                         children: [
                           IconButton(
-                            icon: Icon(
-                              activeAlert != null
-                                  ? Icons.notifications_active_outlined
-                                  : Icons.notifications_outlined,
+                            icon: SolarIcon(
+                              activeAlert != null ? 'alert' : 'bell',
                               size: 22,
                             ),
                             color: activeAlert != null
