@@ -54,10 +54,10 @@ export default async function MobileDemoPage({
               </p>
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <Link
-                  href="/pantauan"
+                  href="/cek-update"
                   className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary shadow-[0_2px_0_#071B2B] hover:bg-[var(--primary-hover)]"
                 >
-                  Buka Kabar Merapi
+                  Cek Update
                 </Link>
                 <Link
                   href="/"

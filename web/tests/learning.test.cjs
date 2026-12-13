@@ -75,12 +75,15 @@ test('offline pack contains all lessons and explanations without runtime scripts
   assert.doesNotMatch(offline.renderOfflineLearning(changed), /<script>/i);
 });
 
-test('offline download is an HTML attachment and volcano context cannot inject paths', () => {
-  const route = load('src/app/belajar/offline/route.ts', { '@/lib/learning/content': { learningCatalog: catalog }, '@/lib/learning/offline': offline });
-  const response = route.GET();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-disposition'), /^attachment; filename="wero-belajar-/);
-  assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+test('former web learning download directs visitors to the mobile application information', () => {
+  const route = load('src/app/belajar/offline/route.ts');
+  const response = route.GET(new Request('https://wero.example/belajar/offline'));
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get('location'), 'https://wero.example/about#aplikasi-warga');
+  assert.equal(response.headers.get('content-disposition'), null);
+});
+
+test('volcano context cannot inject paths into shared learning content', () => {
   assert.equal(content.volcanoLearningContext('mer'), 'MER');
   assert.equal(content.volcanoLearningContext('../../admin'), null);
   assert.equal(content.volcanoLearningContext('<script>'), null);

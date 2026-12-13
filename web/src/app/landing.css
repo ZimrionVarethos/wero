@@ -52,11 +52,11 @@
 
 .fajar-hero-copy {
   width: 100%;
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .fajar-hero-title {
-  font-size: clamp(32px, 5vw, 62px);
+  font-size: clamp(48px, 7vw, 88px);
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.028em;
@@ -65,7 +65,7 @@
 
 .fajar-hero-desc {
   margin-top: 16px;
-  max-width: 32ch;
+  max-width: 48ch;
   font-size: clamp(16px, 1.55vw, 21px);
   line-height: 1.48;
   font-weight: 400;
@@ -148,7 +148,7 @@
   }
 
   .fajar-hero-title {
-    font-size: clamp(31px, 8.6vw, 40px);
+    font-size: clamp(40px, 9vw, 52px);
     line-height: 1.12;
   }
 

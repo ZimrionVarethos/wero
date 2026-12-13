@@ -72,9 +72,12 @@ function formatWib(iso: string) {
 
 export default function MagmaMonitor({
   showBroadcast = false,
+  headingLevel = 'h1',
 }: {
   showBroadcast?: boolean;
+  headingLevel?: 'h1' | 'h2';
 }) {
+  const Heading = headingLevel;
   const [catalog, setCatalog] = useState<MagmaEnvelope<Volcano[]> | null>(null);
   const [reports, setReports] = useState<MagmaEnvelope<VolcanoReport[]> | null>(
     null,
@@ -187,9 +190,9 @@ export default function MagmaMonitor({
               <span className="text-xs font-bold tracking-wider text-muted uppercase">
                 Sumber Resmi · PVMBG
               </span>
-              <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-navy">
+              <Heading className="mt-0.5 text-2xl font-bold tracking-tight text-navy">
                 Pantauan Gunung Api MAGMA
-              </h1>
+              </Heading>
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {MAGMA_SOURCE}. {MAGMA_DISCLAIMER}
               </p>
@@ -410,10 +413,10 @@ export default function MagmaMonitor({
                       </a>
                     )}
                     <Link
-                      href={`/belajar/gunung-api?gunung=${encodeURIComponent(code)}`}
+                      href="/demo?route=/belajar/gunung-api"
                       className="inline-flex min-h-[40px] items-center rounded-full border border-navy bg-peach px-4 py-1.5 text-xs font-bold text-navy"
                     >
-                      Pahami bahaya dan cara membaca laporan
+                      Belajar mitigasi di aplikasi
                     </Link>
                     {showBroadcast && (
                       <Link

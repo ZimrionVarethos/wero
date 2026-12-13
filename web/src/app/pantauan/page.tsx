@@ -1,57 +1,7 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import MagmaMonitor from "@/components/MagmaMonitor";
-import PublicNav from "@/components/landing/PublicNav";
-import ScenicBackground from "@/components/landing/ScenicBackground";
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: "Kabar Merapi & Gunung Api · Wero",
-  description:
-    "Pantau status aktivitas dan rekomendasi resmi gunung api dari MAGMA Indonesia/PVMBG. Wero bukan kanal peringatan resmi PVMBG.",
-};
-
-export default function PantauanPage() {
-  return (
-    <div className="public-scenic-page min-h-screen bg-canvas text-navy flex flex-col">
-      <ScenicBackground compact />
-      <PublicNav active="kabar" variant="light" />
-      <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pb-16 pt-2 sm:px-10">
-        <div className="mb-6 overflow-hidden rounded-[20px] border border-outline bg-surface text-ink shadow-[0_2px_0_var(--shadow)]">
-          <div className="relative px-6 py-7 sm:px-8 sm:py-9">
-            <div className="relative max-w-xl">
-              <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-xs font-bold text-navy">
-                Kabar Merapi &amp; Katalog Nasional
-              </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Kenali status gunung dari sumbernya.
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Tanggal laporan dan waktu sinkronisasi ditampilkan terpisah agar
-                warga selalu mengetahui kesegaran informasi.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <MagmaMonitor />
-      </main>
-
-      <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex w-full max-w-[1040px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs font-semibold text-muted sm:px-10">
-          <span>Wero bukan kanal peringatan resmi PVMBG.</span>
-          <div className="flex flex-wrap gap-4 text-navy">
-            <Link href="/" className="hover:text-orange">
-              Beranda
-            </Link>
-            <Link href="/demo" className="hover:text-orange">
-              Demo Mobile
-            </Link>
-            <Link href="/admin/login" className="hover:text-orange">
-              Portal Petugas
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
+export default async function FormerMonitorPage({ searchParams }: { searchParams: Promise<{ gunung?: string }> }) {
+  const query = await searchParams;
+  const code = typeof query.gunung === 'string' && /^[A-Za-z0-9]{2,10}$/.test(query.gunung) ? query.gunung.toUpperCase() : null;
+  redirect('/cek-update' + (code ? '?gunung=' + encodeURIComponent(code) : ''));
 }

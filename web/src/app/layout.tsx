@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wero — Kenali Merapi. Siapkan langkah.",
+  title: "Wero — we are hero",
   description:
-      "Pantau kabar gunung api MAGMA Indonesia/PVMBG, simpan panduan dan metadata posko, serta temukan bantuan di desamu. Wero bukan kanal peringatan resmi PVMBG.",
+      "Platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia",
   icons: {
     icon: [{ url: "/logo.png", type: "image/png" }],
     shortcut: "/logo.png",

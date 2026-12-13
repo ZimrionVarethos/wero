@@ -20,7 +20,7 @@ Referensi:
 8. Buat build mobile baru dengan BACKEND_URL yang sesuai. APK dan Flutter web lama harus diganti oleh hasil build terbaru.
 
 ## Setelah deployment yang disetujui
-Buka /pantauan. Pastikan sumber, status, waktu sinkronisasi, dan laporan terlihat. Uji login petugas, wilayah akses, SOS privat, penawaran/penolakan/penerimaan/keberangkatan, dan pembukaan laporan dari inbox. Uji offline dan 429 menggunakan stub lokal, bukan membebani API MAGMA.
+Buka /cek-update dan pilih Aktivitas gunung api. Pastikan sumber, status, waktu sinkronisasi, dan laporan terlihat. Uji pilihan gempa melalui fixture BMKG, About, serta redirect URL belajar/pantauan lama. Uji login petugas, wilayah akses, SOS privat, penawaran/penolakan/penerimaan/keberangkatan, dan pembukaan laporan dari inbox. Uji offline dan 429 menggunakan stub lokal, bukan membebani API MAGMA.
 
 Kode autentikasi dan token tidak boleh berada di web/public, bundle Flutter, log, atau repository. Setelah akses kompetisi berakhir, tampilkan data tersimpan sebagai arsip; jangan menganggapnya hasil sinkronisasi terkini.
 

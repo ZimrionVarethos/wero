@@ -1,6 +1,6 @@
-﻿# Wero — pantauan geologi dan koordinasi bantuan
+﻿# Wero — we are hero
 
-Wero menghubungkan laporan gunung api MAGMA Indonesia/PVMBG dengan aplikasi warga, inbox pembaruan, SOS, dan dashboard koordinasi relawan. Flutter memakai desain Atlas; Next.js menyediakan website, dashboard, serta backend.
+Platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia. Wero menghubungkan informasi bersumber, aplikasi warga, SOS, dan dashboard koordinasi petugas. Flutter menyediakan fitur warga dan materi belajar; Next.js menyediakan pengenalan produk, download APK, Cek Update, dashboard, serta backend.
 
 Wero bukan kanal peringatan resmi PVMBG. Level aktivitas gunung mengikuti MAGMA. Indikator gempa BMKG yang dihitung Wero, laporan warga, dan siaran petugas harus ditampilkan sebagai informasi dari sumber yang berbeda.
 
@@ -80,8 +80,10 @@ Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan
 
 - `/`: landing page dan demo mobile.
 - `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, login, MAGMA, peta, tur 3D, dan belajar. Seluruh layar aplikasi setelah pembuka memerlukan login, termasuk tautan langsung. Sesi yang masih tersimpan tetap dapat digunakan.
-- `/pantauan`: pantauan MAGMA publik.
-- `/belajar`: empat topik mitigasi geologi, kuis, progres perangkat, dan unduhan HTML offline tanpa login.
+- `/about`: tentang Wero, peran warga/petugas/relawan, dan mekanisme informasi, peta, SOS, akses, serta salinan offline.
+- `/cek-update`: pilihan pemeriksaan gunung api MAGMA, informasi gempa BMKG, dan akses peta bantuan di aplikasi. Data dimuat saat pemeriksaan dipilih; berpindah pilihan mempertahankan hasil tanpa polling.
+- `/pantauan`: pengalihan ke Cek Update dengan pilihan kode gunung yang valid tetap diteruskan.
+- `/belajar` dan subrute lama: pengalihan ke About; materi belajar tersedia melalui aplikasi mobile.
 - `/admin/login`: login petugas menggunakan Supabase Auth.
 - `/admin/magma`, `/admin/sos`, `/admin/siaran`: laporan resmi dan operasi petugas.
 
@@ -126,7 +128,7 @@ Hasil pembaruan ada di `web/public/app`; sertakan folder itu dalam commit/push. 
 
 ## Materi belajar
 
-Halaman `/belajar` berisi gunung api, gempa, tsunami, dan gerakan tanah. Tiap topik memiliki rujukan, tanggal pemeriksaan editorial, tiga pertanyaan dengan pembahasan, serta tautan pantauan MAGMA. Hasil pertama, terakhir, dan terbaik disimpan hanya di browser; bukan ukuran kesiapan menghadapi keadaan darurat. Unduhan HTML memuat semua bacaan dan pembahasan tanpa script atau aset jaringan. Tautan sumber memerlukan internet dan paket tidak memuat laporan MAGMA terkini.
+Materi gunung api, gempa, tsunami, dan gerakan tanah disediakan di aplikasi Flutter, termasuk rujukan, pemeriksaan editorial, kuis, dan bacaan offline. Website publik tidak lagi menampilkan katalog belajar, progres, atau kuis. Halaman dan tautan unduhan belajar web yang lama mengarahkan pengunjung ke penjelasan aplikasi pada About.
 
 Sumber materi bersama ada di `web/src/content/learning.json`. Setelah menyuntingnya, naikkan versi/tanggal dan jalankan `node web/scripts/sync-learning-content.cjs`; script build demo juga menyinkronkan otomatis. File `lib/data/geology_guides_data.dart` merupakan hasil generator, lalu dipakai panduan Flutter offline. Proses peninjauan dan skenario uji pengguna ada di [EDUCATION.md](docs/EDUCATION.md).
 

@@ -26,10 +26,10 @@ const apk = process.env.NEXT_PUBLIC_APK_URL ?? "/wero.apk";
 const pillars = [
   {
     Icon: BellRing,
-    title: "Kabar Gunung · MAGMA",
-    body: "Baca status aktivitas (Level I–IV) dan rekomendasi gunung api dari MAGMA Indonesia/PVMBG lengkap dengan sumber serta tanggal laporan.",
-    href: "/pantauan",
-    cta: "Buka Kabar Merapi",
+    title: "Informasi Bencana Bersumber",
+    body: "Cek laporan gunung api MAGMA Indonesia/PVMBG dan informasi gempa BMKG, masing-masing dengan sumber serta waktu yang jelas.",
+    href: "/cek-update",
+    cta: "Cek Update",
   },
   {
     Icon: Map,
@@ -47,10 +47,10 @@ const pillars = [
   },
   {
     Icon: BookOpenCheck,
-    title: "Belajar & Siaga Bersama",
-    body: "Kenali empat topik bencana geologi melalui materi bersumber, tur gunung 3D, kuis singkat, dan unduhan bacaan offline.",
-    href: "/belajar",
-    cta: "Buka Ruang Belajar",
+    title: "Satu Alur, Saling Terhubung",
+    body: "Kenali bagaimana aplikasi warga, dashboard petugas, dan relawan bekerja bersama untuk kesiapsiagaan serta koordinasi bantuan.",
+    href: "/about",
+    cta: "Kenali Wero",
   },
 ] as const;
 
@@ -58,8 +58,8 @@ const steps = [
   {
     Icon: BellRing,
     label: "Pantau kabar",
-    title: "Kenali kabar Merapi yang bersumber",
-    description: "Pilih Gunung Merapi atau gunung pantauan lain dari katalog MAGMA untuk membaca level resmi dan rekomendasi PVMBG.",
+    title: "Baca informasi bencana yang bersumber",
+    description: "Periksa laporan gunung api dari katalog MAGMA serta informasi gempa BMKG. Cocokkan sumber, wilayah, dan waktu laporannya.",
   },
   {
     Icon: FolderDown,
@@ -81,8 +81,8 @@ const questions = [
     "Salinan laporan MAGMA terakhir, panduan kesiapsiagaan, dan metadata titik posko yang sudah disimpan di perangkat. Tile latar peta, pembaruan laporan terbaru, serta pengiriman SOS memerlukan koneksi internet.",
   ],
   [
-    "Apakah simulasi 3D menggambarkan erupsi Merapi hari ini?",
-    "Tidak. Tur gunung 3D memakai model gunung rekaan untuk edukasi bagian dan bahaya vulkanik. Untuk kondisi resmi bertanggal, buka halaman Kabar Merapi (Pantauan MAGMA). Wero bukan kanal peringatan resmi PVMBG.",
+    "Apakah Wero menerbitkan peringatan resmi?",
+    "Wero menyajikan informasi dari sumber yang disebutkan, bukan menerbitkan peringatan resmi. Laporan MAGMA, informasi BMKG, pesan petugas, dan laporan komunitas dibedakan. Materi mitigasi serta tur gunung rekaan untuk edukasi tersedia di aplikasi mobile.",
   ],
   [
     "Bagaimana privasi lokasi warga pada laporan SOS dijaga?",
@@ -127,12 +127,10 @@ export default function Home() {
         <div className="fajar-hero-body">
           <div className="fajar-hero-copy">
             <h1 id="hero-heading" className="fajar-hero-title">
-              Kenali Merapi.
-              <br />
-              Siapkan langkah.
+              we are hero
             </h1>
             <p className="fajar-hero-desc">
-              Pantau kabar Merapi dan temukan bantuan di desamu.
+              Platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia
             </p>
             <DownloadAndroidCapsuleLink href={apk} label="Download" />
           </div>
@@ -281,10 +279,10 @@ export default function Home() {
                 </a>
                 <IosDownloadModal className="w-full sm:w-auto" />
                 <Link
-                  href="/pantauan"
+                  href="/cek-update"
                   className="fajar-btn-secondary w-full sm:w-auto"
                 >
-                  Kabar Merapi
+                  Cek Update
                 </Link>
               </div>
               <p className="mt-3 text-center text-xs font-medium text-muted">
@@ -319,10 +317,10 @@ export default function Home() {
               </div>
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <Link
-                  href="/pantauan"
+                  href="/cek-update"
                   className="fajar-btn-primary w-full sm:w-auto"
                 >
-                  Pantau Kabar Merapi
+                  Cek Update
                 </Link>
                 <Link
                   href="/admin/login"
@@ -368,8 +366,8 @@ export default function Home() {
             <Link href="/" className="hover:text-orange">
               Beranda
             </Link>
-            <Link href="/pantauan" className="hover:text-orange">
-              Kabar Merapi
+            <Link href="/cek-update" className="hover:text-orange">
+              Cek Update
             </Link>
             <a href="#peta-bantuan" className="hover:text-orange">
               Peta Bantuan

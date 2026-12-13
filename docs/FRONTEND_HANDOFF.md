@@ -10,8 +10,9 @@ Frontend final menggunakan Flutter Atlas di `lib/`. Perubahan pada prototipe `we
 | Navigasi | `lib/routing/app_router.dart` |
 | Pantauan dan inbox MAGMA | `lib/screens/magma/`, `lib/core/providers/magma_providers.dart`, `lib/services/magma_service.dart` |
 | SOS, peta posko, tugas relawan | `lib/screens/operations/`, `lib/core/providers/operations_providers.dart` |
-| Website publik | `web/src/app/page.tsx`, `web/src/app/pantauan/`, `web/src/components/landing/` |
-| Belajar, kuis, dan unduhan offline | `web/src/app/belajar/`, `web/src/components/learning/`, `web/src/lib/learning/` |
+| Website publik | `web/src/app/page.tsx`, `web/src/app/about/`, `web/src/app/cek-update/`, `web/src/components/landing/` |
+| Pemeriksaan informasi publik | `web/src/components/updates/`, `web/src/components/MagmaMonitor.tsx`, `web/src/lib/public-quake.ts` |
+| Materi belajar mobile | `lib/screens/guides/`, `lib/data/geology_guides_data.dart`, katalog bersama `web/src/content/learning.json` |
 | Materi geologi bersama | `web/src/content/learning.json`, `web/scripts/sync-learning-content.cjs`, `lib/data/geology_guides_data.dart` |
 | Dashboard petugas | `web/src/app/admin/(panel)/`, `web/src/components/admin/` |
 | Fetch dashboard | `web/src/lib/admin/client.ts`, `web/src/lib/admin/use-admin-data.ts` |
@@ -23,6 +24,10 @@ Tema web diatur melalui `data-theme` pada elemen html, script tetap sebelum rend
 Bagian pratinjau pada landing menempatkan HP di tengah tanpa panel latar. Panduan “Siapkan Wero sebelum dibutuhkan” berada di bawahnya, dengan tiga kartu berikon berjajar dari kiri ke kanan. Pada layar sempit, daftar langkah digulir horizontal dengan scrollbar tema dan dapat difokuskan memakai keyboard. Bingkai HP, kontrol demo, informasi login, dan label build tetap tersedia.
 
 Landing memakai video demo selebar halaman pada `#video-demo`, menggantikan tur 3D web sebelumnya. `YT_URL` dibaca di server saat build; gunakan URL YouTube watch, youtu.be, Shorts, live, atau embed, lalu redeploy setelah mengubah env Vercel. Host dan ID divalidasi sebelum URL player dibentuk. Jika env kosong/tidak valid, tampil poster Merapi dengan pesan video segera hadir. Caption di bawah video memuat penjelasan singkat tanpa deretan tombol. Tur 3D Flutter tetap tersedia melalui aplikasi dan pratinjau HP.
+
+Menu publik memakai Beranda, Cek Update, Peta Bantuan, dan About. Tagline beranda adalah “we are hero” dengan deskripsi platform spasial dan komunitas untuk Indonesia. About memakai hero pemandangan pixel dan menjelaskan peran serta mekanisme Wero. `/belajar` dan subrute lamanya mengarah ke About; `/pantauan` mengarah ke `/cek-update` dengan kode gunung valid dipertahankan. Belajar tetap merupakan fitur aplikasi mobile.
+
+Cek Update menunggu pilihan pengunjung sebelum memuat data. Gunung api memakai `MagmaMonitor`, gempa memakai proxy `/api/bmkg?type=latest`, dan peta bantuan mengarahkan ke aplikasi. Hasil tetap terpasang saat pindah pilihan sehingga tidak memicu fetch baru. Tidak ada polling; muat ulang gempa bersifat manual, dibatasi saat loading dan minimum tiga detik. Keterangan potensi tsunami ditampilkan sebagai teks sumber untuk kejadian gempa tersebut, tanpa mengubahnya menjadi penilaian keamanan wilayah. Label waktu kejadian, waktu pemeriksaan, error, dan salinan tersimpan tetap terpisah.
 
 ## Kontrak MAGMA
 
@@ -106,7 +111,7 @@ Gunakan `AtlasScaffold` untuk halaman konten agar latar bertekstur, jarak, dan p
 
 Tur berada di `lib/screens/simulation/volcano_tour_screen.dart`, dengan data langkah di `lib/models/volcano_tour.dart` serta mesh/proyeksi/painter pada `lib/widgets/volcano/`. Renderer menggambar geometri 3D lokal melalui Canvas Flutter. Terrain dan partikel dipisahkan agar terrain tidak digambar ulang setiap tick animasi. Tidak ada WebView, token API, atau pengambilan data bahaya nyata pada tur.
 
-Rute `/volcano-tour` pada aplikasi Flutter memerlukan login, seperti seluruh layar setelah pembuka. Materi pada website publik tetap dapat dibuka tanpa akun. Entry point tersedia pada hero Beranda, kartu Explore, dan hero MAGMA. Simulasi tetap memakai label gunung rekaan. Level aktivitas gunung nyata tetap berasal dari backend MAGMA dan tidak dihitung dari animasi.
+Rute `/volcano-tour` pada aplikasi Flutter memerlukan login, seperti seluruh layar setelah pembuka. Materi belajar berada di aplikasi mobile. Entry point tur pada aplikasi tersedia pada hero Beranda, kartu Explore, dan hero MAGMA. Simulasi tetap memakai label gunung rekaan. Level aktivitas gunung nyata tetap berasal dari backend MAGMA dan tidak dihitung dari animasi.
 
 Font lokal memiliki nama yang cocok dengan `google_fonts` versi terkunci. Runtime fetching dimatikan. Sertakan lisensi dan seluruh aset font saat mengubah pipeline build. Pemeriksaan UI menggunakan fixture berlabel simulasi di `test/mobile_design_test.dart`; jangan memindahkan fixture tersebut ke source produksi.
 
@@ -124,6 +129,6 @@ Kartu angka ringkasan memakai `admin-stats` dan `admin-stat`. Baris judul/ikon, 
 
 Pada halaman siaran, draf manual memenuhi lebar konten. Tombol **Pratinjau & riwayat** membuka `components/admin/Modal.tsx`, dengan pilihan pratinjau draf dan riwayat siaran. State formulir berada di halaman sehingga menutup popup tidak menghapus draf. Konfirmasi kirim dan hapus tetap terpisah. Modal hanya menangani event `close` miliknya sendiri agar menutup konfirmasi hapus tidak ikut menutup riwayat; kegagalan hapus tampil pada konfirmasi yang masih terbuka. Pemeriksaan ukuran, mode tema, fokus keyboard, serta popup bertingkat ada di `docs/security/admin-layout-revision-validation.json`.
 
-Scrollbar halaman dan seluruh area gulir di dokumen Next.js mengikuti `web/src/app/scrollbars.css`, yang diimpor oleh CSS global. Track memakai warna canvas, handle berupa kapsul biru abu, dengan warna hover/aktif dari token tema. Aturan yang sama berlaku untuk sidebar, daftar, tabel horizontal, textarea, dan popup. Tombol panah scrollbar disembunyikan melalui pseudo-element WebKit; properti standar menjadi fallback pada browser lain. Pengaturan forced colors mengikuti warna sistem. Kontrol tur gunung tetap bisa digulir horizontal dan kini memakai scrollbar bersama.
+Scrollbar halaman dan seluruh area gulir di dokumen Next.js mengikuti `web/src/app/scrollbars.css`, yang diimpor oleh CSS global. Track memakai warna canvas, handle berupa kapsul biru abu, dengan warna hover/aktif dari token tema. Aturan yang sama berlaku untuk sidebar, daftar, tabel horizontal, textarea, dan popup. Tombol panah scrollbar disembunyikan melalui pseudo-element WebKit; properti standar menjadi fallback pada browser lain. Pengaturan forced colors mengikuti warna sistem. Daftar langkah pada landing dapat digulir horizontal di layar sempit.
 
 Jangan menggabungkan properti standar non-`auto` dengan gaya pseudo-element pada browser yang mendukung keduanya: properti standar dapat mengalahkan gaya handle/panah. Referensi: [MDN scrollbar](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::-webkit-scrollbar), [Chrome scrollbar styling](https://developer.chrome.com/docs/css-ui/scrollbar-styling). CSS global ini tidak mengubah scrollbar yang digambar Canvas Flutter di dalam iframe demo.

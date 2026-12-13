@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 
-export type PublicNavKey = "beranda" | "kabar" | "peta" | "belajar";
+export type PublicNavKey = "beranda" | "update" | "peta" | "about";
 
 export function WeroCompassSvg({
   size = 24,
@@ -110,9 +110,9 @@ export function DownloadAndroidCapsuleLink({
 
 const NAV_ITEMS: { key: PublicNavKey; label: string; href: string }[] = [
   { key: "beranda", label: "Beranda", href: "/" },
-  { key: "kabar", label: "Kabar Merapi", href: "/pantauan" },
+  { key: "update", label: "Cek Update", href: "/cek-update" },
   { key: "peta", label: "Peta Bantuan", href: "/#peta-bantuan" },
-  { key: "belajar", label: "Belajar", href: "/belajar" },
+  { key: "about", label: "About", href: "/about" },
 ];
 
 export default function PublicNav({
