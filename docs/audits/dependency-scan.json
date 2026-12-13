@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-13T15:19:18.855Z",
+  "checkedAt": "2026-12-13T15:19:20.476Z",
+  "node": "v24.24.0",
+  "npm": {
+    "complete": true,
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "passed": true
+  },
+  "pub": {
+    "complete": true,
+    "packagesChecked": 170,
+    "findings": 0,
+    "passed": true
+  },
+  "passed": true
+}

@@ -247,6 +247,7 @@ cd web
 npm test
 npm run lint
 npm run build
+npm run audit:report
 node scripts/check-public-artifacts.cjs
 cd ..
 flutter analyze
@@ -257,7 +258,7 @@ Sinkronisasi terjadwal berada di `.github/workflows/magma_sync.yml`. Atur GitHub
 
 Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.
 
-Catatan perencanaan, instruksi agen, review internal, laporan diagnostik `docs/security/`, dan prototipe desain lama tidak disertakan dalam repository publik. File lokal tersebut diabaikan oleh `.gitignore`; kode aplikasi, tes, migrasi, contoh konfigurasi, dan skrip build tetap dilacak. `.gitignore` tidak menghapus file dari commit lama dan tidak mencegah `git add -f`; periksa `git diff --cached --name-only` sebelum commit.
+Catatan perencanaan, instruksi agen, review internal, laporan diagnostik `docs/security/`, dan prototipe desain lama tidak disertakan dalam repository publik. File lokal tersebut diabaikan oleh `.gitignore`; kode aplikasi, tes, migrasi, contoh konfigurasi, dan skrip build tetap dilacak. Laporan pemindaian dependensi yang diwajibkan lomba disertakan secara terpisah di [docs/audits](docs/audits/README.md). `.gitignore` tidak menghapus file dari commit lama dan tidak mencegah `git add -f`; periksa `git diff --cached --name-only` sebelum commit.
 
 </details>
 
@@ -277,6 +278,7 @@ Catatan perencanaan, instruksi agen, review internal, laporan diagnostik `docs/s
 | --- | --- |
 | Environment, migrasi, dan Vercel | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Kontrol keamanan dan cara pemeriksaan | [SECURITY.md](SECURITY.md) |
+| Lampiran pemindaian kerentanan dependensi | [Laporan audit](docs/audits/README.md) |
 | Komponen, lisensi, dan penggunaan AI | [THIRD_PARTY.md](THIRD_PARTY.md), [AI_USAGE.md](AI_USAGE.md) |
 
 Source visual README, screenshot simulasi, dan cara memperbaruinya tersedia di [panduan aset README](docs/assets/readme/README.md).

@@ -18,6 +18,7 @@ migrate_working_dir/
 !/web/README.md
 !/docs/DEPLOYMENT.md
 !/docs/assets/readme/README.md
+!/docs/audits/README.md
 !/SECURITY.md
 !/THIRD_PARTY.md
 !/AI_USAGE.md

@@ -21,7 +21,9 @@
 
 Jalankan tes, lint, dan build dari `web/`, lalu `node scripts/check-public-artifacts.cjs`. Untuk mobile, jalankan `flutter analyze` dan `flutter test` dari root. Sebelum push, gunakan `node web/scripts/check-git-mapbox.cjs origin/main` setelah fetch remote. Panduan lengkap tersedia di [README](README.md).
 
-Laporan diagnostik yang dihasilkan skrip disimpan secara lokal di `docs/security/` dan diabaikan Git. Direktori tersebut tidak disertakan dalam repository publik. Validasi migrasi menggunakan akun/kasus simulasi dalam savepoint yang di-rollback; hasil pengujian perlu diperiksa sebelum menerapkan migrasi pada lingkungan lain.
+Hasil pemindaian dependensi yang diwajibkan ketentuan teknis kompetisi disertakan pada [docs/audits](docs/audits/README.md). Dari `web/`, jalankan `npm run audit:report` untuk menghasilkan ulang laporan npm dan advisory Pub/Flutter. Kegagalan jaringan atau respons tidak lengkap tidak dianggap hasil bersih.
+
+Laporan diagnostik internal yang dihasilkan skrip lain disimpan secara lokal di `docs/security/` dan diabaikan Git. Direktori internal tersebut tidak disertakan dalam repository publik. Validasi migrasi menggunakan akun/kasus simulasi dalam savepoint yang di-rollback; hasil pengujian perlu diperiksa sebelum menerapkan migrasi pada lingkungan lain.
 
 Pemeriksaan lokal dan advisory dependensi tidak membuktikan bahwa aplikasi bebas seluruh kerentanan. Uji penugasan lintas perangkat, penggunaan produksi, batas layanan cloud, konfigurasi Supabase, dan notifikasi perangkat terkunci tetap diperlukan.
 

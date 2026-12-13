@@ -1,0 +1,124 @@
+{
+  "checkedAt": "2026-12-13T15:18:46.517Z",
+  "node": "v24.24.0",
+  "lockfileSha256": {
+    "npm": "538e1db3a261e49a363ce98ace40924eb286365a08e3630be2503967c49e8e96",
+    "pub": "deffa3f3f0be85cf40a470af1b8044f09ee8e270e4d273f469b7ed5cb7d140a2"
+  },
+  "web": [
+    {
+      "check": "npm-ls",
+      "startedAt": "2026-12-13T15:16:20.026Z",
+      "finishedAt": "2026-12-13T15:16:22.363Z",
+      "exitCode": 0,
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "test",
+      "startedAt": "2026-12-13T15:16:22.443Z",
+      "finishedAt": "2026-12-13T15:16:24.290Z",
+      "exitCode": 0,
+      "passed": true,
+      "summary": [
+        "ℹ tests 45",
+        "ℹ suites 0",
+        "ℹ pass 45",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1429.1699"
+      ]
+    },
+    {
+      "check": "lint",
+      "startedAt": "2026-12-13T15:16:18.555Z",
+      "finishedAt": "2026-12-13T15:17:05.860Z",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "build",
+      "startedAt": "2026-12-13T15:17:05.957Z",
+      "finishedAt": "2026-12-13T15:17:18.847Z",
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "flutter": {
+    "analyzeExitCode": 0,
+    "testExitCode": 0,
+    "testsPassed": 86,
+    "analyzerIssues": 0
+  },
+  "publicArtifacts": {
+    "checkedAt": "2026-12-13T15:17:04.699Z",
+    "filesScanned": 671,
+    "apkEntriesScanned": 454,
+    "passed": true,
+    "unexpectedFiles": [],
+    "valuesPrinted": false
+  },
+  "history": {
+    "checkedAt": "2026-12-13T15:15:04.075Z",
+    "scope": "all locally available refs, textual blobs; excludes binary archives",
+    "commits": 27,
+    "blobsScanned": 1248,
+    "passed": true,
+    "findings": [],
+    "valuesPrinted": false
+  },
+  "https": {
+    "checkedAt": "2026-12-13T15:17:48.420Z",
+    "host": "https://wero-mu.vercel.app",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200,
+        "https": true
+      },
+      {
+        "path": "/demo",
+        "status": 200,
+        "https": true
+      },
+      {
+        "path": "/wero.apk",
+        "status": 200,
+        "https": true
+      },
+      {
+        "path": "/api/stats",
+        "status": 401,
+        "https": true
+      },
+      {
+        "path": "/api/config",
+        "status": 200,
+        "https": true,
+        "mapProvider": "mapbox",
+        "notificationProvider": "inbox",
+        "privateMapboxTokenReturned": false
+      },
+      {
+        "path": "/api/mobile/video",
+        "status": 200,
+        "https": true,
+        "videoConfigured": true
+      }
+    ],
+    "passed": true,
+    "magmaRequestsMade": 0,
+    "authenticationRequestsMade": 0,
+    "credentialsPrinted": false
+  },
+  "limitations": [
+    "Dependency scanning matches published advisories; it is not a penetration test or proof that all vulnerabilities are absent.",
+    "Git history scanning covered textual blobs in locally available refs; historical binary archives were not unpacked.",
+    "Current public APK entries were unpacked and scanned separately; no historical APK coverage is claimed.",
+    "No authentication or scanning requests were sent to MAGMA/PVMBG as part of these checks.",
+    "No physical-device push-notification or field-response validation is claimed."
+  ],
+  "passed": true
+}
