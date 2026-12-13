@@ -32,7 +32,8 @@ import 'package:wero/screens/guides/emergency_guides_screen.dart';
 import 'package:wero/screens/magma/magma_screen.dart';
 import 'package:wero/screens/magma/magma_notifications_screen.dart';
 import 'package:wero/screens/profile/profile_screen.dart';
-import 'package:wero/screens/simulation/volcano_tour_screen.dart';
+import 'package:wero/screens/learning/mitigation_video_screen.dart';
+import 'package:wero/core/providers/mitigation_video_providers.dart';
 import 'package:wero/theme/app_theme.dart';
 
 class _PreviewProfile extends UserProfileNotifier {
@@ -70,7 +71,7 @@ void main() {
     'guides': const EmergencyGuidesScreen(),
     'profile': const ProfileScreen(),
     'inbox': const MagmaNotificationsScreen(),
-    'tour': const VolcanoTourScreen(),
+    'video': const MitigationVideoScreen(),
   };
   for (final width in [320.0, 390.0]) {
     for (final entry in screens.entries) {
@@ -92,6 +93,7 @@ void main() {
             ProviderScope(
               overrides: [
                 supabaseClientProvider.overrideWithValue(null),
+                mitigationVideoProvider.overrideWith((ref) async => null),
                 currentUserProvider.overrideWithValue(
                   User(
                     id: 'simulation-user',
@@ -199,45 +201,6 @@ void main() {
                   .writeAsBytesSync(bytes!.buffer.asUint8List());
               image.dispose();
             });
-          }
-          if (entry.key == 'tour') {
-            for (final stop in [1, 2, 3, 4]) {
-              final chip = find.byType(ChoiceChip).at(stop);
-              await Scrollable.ensureVisible(
-                tester.element(chip),
-                alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-              );
-              await tester.tap(chip);
-              await tester.pump(const Duration(milliseconds: 100));
-              expect(tester.widget<ChoiceChip>(chip).selected, isTrue);
-              if (Platform.environment['WERO_DESIGN_PREVIEWS'] == '1' &&
-                  width == 390) {
-                await tester.runAsync(() async {
-                  final boundary =
-                      capture.currentContext!.findRenderObject()!
-                          as RenderRepaintBoundary;
-                  final image = await boundary.toImage(pixelRatio: 1.5);
-                  final bytes = await image.toByteData(
-                    format: ui.ImageByteFormat.png,
-                  );
-                  File('.temp/mobile-design/tour-stop-$stop.png')
-                      .writeAsBytesSync(bytes!.buffer.asUint8List());
-                  image.dispose();
-                });
-              }
-            }
-            await tester.scrollUntilVisible(
-              find.text('Ilustrasi untuk belajar'),
-              250,
-              scrollable: find
-                  .byWidgetPredicate(
-                    (w) =>
-                        w is Scrollable &&
-                        w.axisDirection == AxisDirection.down,
-                  )
-                  .first,
-            );
-            expect(tester.takeException(), isNull);
           }
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump();

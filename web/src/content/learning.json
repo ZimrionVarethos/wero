@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.1",
+  "version": "2026-12-13.2",
   "reviewedAt": "2026-12-13",
   "reviewNote": "Ringkasan edukasi diperiksa secara editorial oleh Wero berdasarkan rujukan di bawah. Ikuti rekomendasi resmi dan arahan petugas untuk lokasi Anda.",
   "lessons": [
@@ -7,12 +7,12 @@
       "id": "gunung-api",
       "title": "Kenali gunung, baca rekomendasinya",
       "category": "volcano",
-      "summary": "Hubungkan istilah pada tur 3D dengan cara membaca laporan gunung api.",
+      "summary": "Kenali istilah bahaya gunung api dan pahami cara membaca laporan resminya.",
       "minutes": 4,
       "sections": [
         { "title": "Pahami istilah", "bullets": ["Abu vulkanik dapat terbawa angin. Awan panas bergerak dekat permukaan sebagai campuran gas dan material vulkanik.", "Lahar merupakan campuran air dan material vulkanik; alirannya dapat mengikuti lembah sungai."] },
         { "title": "Baca laporan dengan teliti", "bullets": ["Cocokkan nama gunung, tanggal laporan, dan rekomendasi MAGMA Indonesia, PVMBG.", "Level I–IV adalah tingkat aktivitas. Batas wilayah yang harus dihindari mengikuti rekomendasi untuk gunung tersebut."] },
-        { "title": "Siapkan langkah bersama", "bullets": ["Kenali jalur evakuasi dan titik kumpul yang ditetapkan setempat bersama keluarga.", "Ikuti pembatasan aktivitas dari otoritas. Tur 3D Wero memakai gunung rekaan dan tidak menunjukkan zona aman."] }
+        { "title": "Siapkan langkah bersama", "bullets": ["Kenali jalur evakuasi dan titik kumpul yang ditetapkan setempat bersama keluarga.", "Ikuti pembatasan aktivitas dari otoritas. Materi dan video edukasi tidak menetapkan zona aman di lokasi nyata."] }
       ],
       "sources": [
         { "label": "BNPB — Buku Saku Bencana, bagian erupsi gunung api", "url": "https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf#page=28" },
@@ -20,7 +20,7 @@
       ],
       "quiz": [
         { "id": "laporan", "prompt": "Apa yang perlu dicocokkan sebelum memakai rekomendasi?", "options": ["Warna kartu saja", "Nama gunung dan tanggal laporan", "Jumlah pembaca"], "correctIndex": 1, "explanation": "Rekomendasi melekat pada gunung dan laporan yang bersangkutan." },
-        { "id": "model", "prompt": "Rumah pada tur 3D berada di luar jalur animasi. Apa artinya?", "options": ["Ilustrasi rekaan; tidak menentukan keselamatan lokasi nyata", "Semua permukiman pasti aman", "Tidak perlu membaca laporan"], "correctIndex": 0, "explanation": "Posisi pada model edukasi bukan penilaian bahaya untuk permukiman nyata." },
+        { "id": "model", "prompt": "Apakah ilustrasi rumah dalam materi edukasi menentukan keselamatan lokasi nyata?", "options": ["Tidak; ilustrasi edukasi bukan penilaian bahaya lokasi nyata", "Semua permukiman pasti aman", "Tidak perlu membaca laporan"], "correctIndex": 0, "explanation": "Ilustrasi edukasi bukan penilaian bahaya untuk permukiman nyata." },
         { "id": "lahar", "prompt": "Lahar melibatkan campuran apa?", "options": ["Udara dan cahaya", "Air laut saja", "Air dan material vulkanik"], "correctIndex": 2, "explanation": "Lahar melibatkan air dan material vulkanik, berbeda dari lava." }
       ]
     },

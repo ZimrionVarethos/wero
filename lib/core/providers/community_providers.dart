@@ -103,6 +103,16 @@ class CommunityFeedNotifier extends Notifier<CommunityFeedState> {
     loadInitial();
   }
 
+  void applyFilters({required String scope, String? categoryId}) {
+    if (state.scope == scope && state.selectedCategoryId == categoryId) return;
+    state = state.copyWith(
+      scope: scope,
+      selectedCategoryId: categoryId,
+      clearCategory: categoryId == null,
+    );
+    loadInitial();
+  }
+
   void setCategory(String? categoryId) {
     if (state.selectedCategoryId == categoryId) {
       state = state.copyWith(clearCategory: true);

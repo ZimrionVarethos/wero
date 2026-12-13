@@ -1,0 +1,9 @@
+Solar Linear icon assets adapted from the Wero web preview.
+Source: https://solar-icons.dev/
+Creator: 480 Design
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Selected SVG assets copied from ClaveAP PR #1 at 58df798f21f213a815169c8836a2ea564d8b35d6b76c603c663b56a412fcb222.
+Source artwork: https://github.com/480-Design/Solar-Icon-Set
+Wero adds the pulse and waves symbols in a matching stroke style.

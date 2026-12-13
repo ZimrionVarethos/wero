@@ -1,6 +1,6 @@
 import '../models/emergency_guide.dart';
 
-const geologyContentDigest = 'a57f94026d596f6af2eea077742f42d05a767c23ae7d5bc61f9eecd3781e5f19';
+const geologyContentDigest = '61c6282d0dc7811e4bb0427122fa4683151ac646a3bacf4cec0fe68205cd22fe';
 
 const List<EmergencyGuide> geologyEmergencyGuides = [
   EmergencyGuide(
@@ -8,11 +8,11 @@ const List<EmergencyGuide> geologyEmergencyGuides = [
     title: "Kenali gunung, baca rekomendasinya",
     category: GuideCategory.volcano,
     iconName: "volcano",
-    summary: "Hubungkan istilah pada tur 3D dengan cara membaca laporan gunung api.",
+    summary: "Kenali istilah bahaya gunung api dan pahami cara membaca laporan resminya.",
     emergencyNumbers: [],
     learningSlug: "gunung-api",
     reviewedAt: "2026-12-13",
-    revision: "2026-12-13.1",
+    revision: "2026-12-13.2",
     sources: [
       GuideSource(label: "BNPB — Buku Saku Bencana, bagian erupsi gunung api", url: "https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf#page=28"),
       GuideSource(label: "USGS — Volcano Hazards Program Glossary", url: "https://www.usgs.gov/glossary/volcano-hazards-program-glossary"),
@@ -28,7 +28,7 @@ const List<EmergencyGuide> geologyEmergencyGuides = [
       ]),
       GuidePhase(phaseName: "Siapkan langkah bersama", instructions: [
         "Kenali jalur evakuasi dan titik kumpul yang ditetapkan setempat bersama keluarga.",
-        "Ikuti pembatasan aktivitas dari otoritas. Tur 3D Wero memakai gunung rekaan dan tidak menunjukkan zona aman.",
+        "Ikuti pembatasan aktivitas dari otoritas. Materi dan video edukasi tidak menetapkan zona aman di lokasi nyata.",
       ]),
     ],
   ),
@@ -41,7 +41,7 @@ const List<EmergencyGuide> geologyEmergencyGuides = [
     emergencyNumbers: [],
     learningSlug: "gempa-bumi",
     reviewedAt: "2026-12-13",
-    revision: "2026-12-13.1",
+    revision: "2026-12-13.2",
     sources: [
       GuideSource(label: "BMKG — Antisipasi Gempa Bumi", url: "https://www.bmkg.go.id/gempabumi/mitigasi/antisipasi-gempabumi"),
     ],
@@ -69,7 +69,7 @@ const List<EmergencyGuide> geologyEmergencyGuides = [
     emergencyNumbers: [],
     learningSlug: "tsunami",
     reviewedAt: "2026-12-13",
-    revision: "2026-12-13.1",
+    revision: "2026-12-13.2",
     sources: [
       GuideSource(label: "BMKG — Panduan Kesiapsiagaan Gempabumi, Tsunami, dan Sistem Peringatan Dini", url: "https://gaia.bmkg.go.id/edukasi-mkg/panduan-kesiapsiagaan-gempabumi-tsunami-dan-sistem-peringatan-dini-bmkg"),
       GuideSource(label: "BNPB — Tips Berwisata Aman Bencana di Kawasan Pantai", url: "https://www.bnpb.go.id/berita/tips-berwisata-aman-bencana-di-kawasan-pantai"),
@@ -98,7 +98,7 @@ const List<EmergencyGuide> geologyEmergencyGuides = [
     emergencyNumbers: [],
     learningSlug: "gerakan-tanah",
     reviewedAt: "2026-12-13",
-    revision: "2026-12-13.1",
+    revision: "2026-12-13.2",
     sources: [
       GuideSource(label: "BNPB — Buku Saku Bencana, bagian tanah longsor", url: "https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf#page=42"),
       GuideSource(label: "Badan Geologi — Contoh pemeriksaan gerakan tanah dan calon lahan relokasi", url: "https://geologi.esdm.go.id/index.php/media-center/laporan-pemeriksaan-gerakan-tanah-dan-calon-lahan-relokasi-di-kecamatan-purabaya-kabupaten-sukabumi-provinsi-jawa-barat"),

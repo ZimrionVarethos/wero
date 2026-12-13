@@ -8,6 +8,7 @@ import '../../../routing/app_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../widgets/sos_manage_sheet.dart';
+import '../../../widgets/wero_dialog.dart';
 import 'sos_dialog.dart';
 
 class SosButton extends ConsumerWidget {
@@ -43,10 +44,10 @@ class SosButton extends ConsumerWidget {
       builder: (dialogContext) => Consumer(
         builder: (context, ref, _) {
           final sos = ref.watch(activeSosProvider).asData?.value;
-          return AlertDialog(
-            scrollable: true,
-            title: const Text('Bantuan saya'),
-            content: Column(
+          return WeroDialog(
+            title: 'Bantuan saya',
+            icon: Icons.health_and_safety_outlined,
+            body: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -60,17 +61,17 @@ class SosButton extends ConsumerWidget {
               ],
             ),
             actions: [
-              TextButton(
+              OutlinedButton(
                 onPressed: () => Navigator.pop(dialogContext),
                 child: const Text('Tutup'),
               ),
               if (sos?.isActive == true)
-                TextButton(
+                FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
                   child: const Text('Kelola SOS'),
                 ),
               if (sos?.isActive == false)
-                TextButton(
+                FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
                   child: const Text('Buat SOS baru'),
                 ),

@@ -6,8 +6,8 @@ import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'atlas_scaffold.dart';
 
-class VolcanoTourEntry extends StatelessWidget {
-  const VolcanoTourEntry({super.key});
+class MitigationVideoEntry extends StatelessWidget {
+  const MitigationVideoEntry({super.key});
 
   @override
   Widget build(BuildContext context) => Container(
@@ -16,14 +16,14 @@ class VolcanoTourEntry extends StatelessWidget {
     child: Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => context.push('/volcano-tour'),
+        onTap: () => context.push('/video-mitigasi'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Stack(
               children: [
                 Image.asset(
-                  'assets/images/atlas/merapi-fajar-mobile.jpg',
+                  'assets/images/atlas/landscape-banner.webp',
                   height: 136,
                   width: double.infinity,
                   fit: BoxFit.cover,
@@ -43,10 +43,7 @@ class VolcanoTourEntry extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(color: AppColors.navy, width: 1),
                     ),
-                    child: Text(
-                      'SIMULASI · OFFLINE',
-                      style: AppTextStyles.badge,
-                    ),
+                    child: Text('VIDEO · BELAJAR', style: AppTextStyles.badge),
                   ),
                 ),
               ],
@@ -60,12 +57,12 @@ class VolcanoTourEntry extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Jelajahi gunung 3D',
+                          'Tonton video mitigasi',
                           style: AppTextStyles.screenTitle,
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Putar, perbesar, dan kenali bagian serta bahaya gunung rekaan.',
+                          'Materi pilihan untuk melengkapi kesiapsiagaanmu.',
                           style: AppTextStyles.bodySecondary,
                         ),
                       ],
@@ -81,7 +78,7 @@ class VolcanoTourEntry extends StatelessWidget {
                       border: Border.all(color: AppColors.navy, width: 1),
                     ),
                     child: const Icon(
-                      Icons.chevron_right_rounded,
+                      Icons.play_arrow_rounded,
                       color: AppColors.orange,
                       size: 22,
                     ),

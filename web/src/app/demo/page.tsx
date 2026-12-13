@@ -8,7 +8,7 @@ import PublicPageHero from "@/components/landing/PublicPageHero";
 export const metadata: Metadata = {
   title: "Pratinjau Wero Mobile",
   description:
-      "Coba aplikasi Wero Mobile, layar pembuka Merapi Saat Fajar, peta bantuan, dan tur gunung api 3D langsung di browser.",
+      "Coba aplikasi Wero Mobile, layar pembuka Merapi Saat Fajar, peta bantuan, dan video mitigasi langsung di browser.",
 };
 
 export default async function MobileDemoPage({
@@ -33,7 +33,7 @@ export default async function MobileDemoPage({
               id="mobile-demo-heading"
               eyebrow="Wero Mobile · Pratinjau langsung"
               title={<>Coba Wero langsung dari browser.</>}
-              description="Tekan Mulai untuk membuka login. Jika tersedia, akun demo web akan mengisi kolom email dan kata sandi. Tekan Masuk ke Wero untuk mencoba, atau gunakan akunmu sendiri. Tur 3D merupakan ilustrasi edukasi; laporan MAGMA tetap mengikuti sumber PVMBG."
+              description="Tekan Mulai untuk membuka login. Jika tersedia, akun demo web akan mengisi kolom email dan kata sandi. Tekan Masuk ke Wero untuk mencoba, atau gunakan akunmu sendiri. Video mitigasi melengkapi materi belajar; laporan MAGMA tetap mengikuti sumber PVMBG."
               actions={<>
                 <Link href="/cek-update" className="info-button">Cek Update</Link>
                 <Link href="/" className="info-button info-button-outline">Kembali ke Beranda</Link>

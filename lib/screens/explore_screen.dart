@@ -16,7 +16,7 @@ import '../widgets/atlas_primary_button.dart';
 import '../widgets/atlas_scaffold.dart';
 import '../widgets/atlas_section_hero.dart';
 import '../widgets/cards/app_card.dart';
-import '../widgets/volcano_tour_entry.dart';
+import '../widgets/mitigation_video_entry.dart';
 
 class ExploreScreen extends ConsumerWidget {
   const ExploreScreen({super.key});
@@ -104,7 +104,7 @@ class ExploreScreen extends ConsumerWidget {
               },
             ),
             const SizedBox(height: AppSpacing.xl),
-            const VolcanoTourEntry(),
+            const MitigationVideoEntry(),
             const SizedBox(height: AppSpacing.xl),
             _sectionHeading(
               'Bersiap di desa',

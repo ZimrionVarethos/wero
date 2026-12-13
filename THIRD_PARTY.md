@@ -1,4 +1,6 @@
 # Komponen dan lisensi
+
+Sorotan mobile memakai tiga aset SVG Solar Linear (`mountain`, `arrow`, `chevron`) oleh 480 Design, diadaptasi dari PR ClaveAP #1 pada commit `58df798f21f213a815169c8836a2ea564d8b35d6b76c603c663b56a412fcb222`. Lisensi CC BY 4.0 dan asal aset dicatat di `assets/icons/solar/ATTRIBUTION.txt` serta Flutter LicenseRegistry. Sumber: https://github.com/480-Design/Solar-Icon-Set dan https://solar-icons.dev/docs/v1/community/license. Simbol `pulse` dan `waves` dibuat Wero dengan gaya stroke yang serupa. Renderer lokal memakai `flutter_svg` 2.6.0; versi transitif terkunci pada `pubspec.lock`.
 Inventaris versi tepat dependency npm di docs/components-web.csv; dependency Dart di docs/components-flutter.csv. Sumber dan lisensi disalin dari metadata paket terpasang. Nilai UNKNOWN/REVIEW perlu diverifikasi, bukan dianggap berlisensi bebas.
 
 Komponen utama: Flutter/Dart, Next.js/React, PostgreSQL/PostGIS, Supabase Auth/Realtime/Storage, OpenStreetMap, MAGMA/PVMBG, dan BMKG. Runtime layanan/versi database di deployment perlu dicatat berdasarkan lingkungan nyata.

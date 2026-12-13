@@ -74,9 +74,9 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
               imageAsset: 'assets/images/atlas/merapi-fajar-mobile.jpg',
               imageAlignment: const Alignment(0, -0.60),
               trailing: WeroSecondaryButton(
-                label: 'Jelajahi gunung 3D',
-                icon: Icons.view_in_ar_outlined,
-                onPressed: () => context.push('/volcano-tour'),
+                label: 'Tonton video mitigasi',
+                icon: Icons.ondemand_video_rounded,
+                onPressed: () => context.push('/video-mitigasi'),
               ),
             ),
             const SizedBox(height: AppSpacing.lg),

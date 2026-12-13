@@ -22,6 +22,7 @@ String? safeReturnLocation(String? value) {
     AppRoutes.bmkgQuakes,
     AppRoutes.connectionLost,
     AppRoutes.volcanoTour,
+    AppRoutes.mitigationVideo,
     '/magma',
     '/magma-notifications',
     '/volunteer-tasks',

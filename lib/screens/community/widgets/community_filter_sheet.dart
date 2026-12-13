@@ -5,20 +5,21 @@ import '../../../core/providers/auth_providers.dart';
 import '../../../core/providers/community_providers.dart';
 import '../../../models/community_category.dart';
 import '../../../theme/app_colors.dart';
-import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_scaffold.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class CommunityFilterSheet extends ConsumerStatefulWidget {
   const CommunityFilterSheet({super.key});
 
-  static Future<void> show(BuildContext context) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const CommunityFilterSheet(),
-    );
-  }
+  static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: false,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const CommunityFilterSheet(),
+  );
 
   @override
   ConsumerState<CommunityFilterSheet> createState() =>
@@ -26,203 +27,136 @@ class CommunityFilterSheet extends ConsumerStatefulWidget {
 }
 
 class _CommunityFilterSheetState extends ConsumerState<CommunityFilterSheet> {
-  late String _selectedScope;
-  String? _selectedCategoryId;
+  late String _scope;
+  String? _category;
 
   @override
   void initState() {
     super.initState();
-    final feedState = ref.read(communityFeedProvider);
-    _selectedScope = feedState.scope;
-    _selectedCategoryId = feedState.selectedCategoryId;
+    final state = ref.read(communityFeedProvider);
+    _scope = state.scope;
+    _category = state.selectedCategoryId;
   }
 
-  void _applyFilter() {
-    final notifier = ref.read(communityFeedProvider.notifier);
-    notifier.setScope(_selectedScope);
-    notifier.setCategory(_selectedCategoryId);
+  void _apply() {
+    ref
+        .read(communityFeedProvider.notifier)
+        .applyFilters(scope: _scope, categoryId: _category);
     Navigator.pop(context);
-  }
-
-  void _resetFilter() {
-    setState(() {
-      _selectedScope = 'LOCAL';
-      _selectedCategoryId = null;
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final categoriesAsync = ref.watch(communityCategoriesProvider);
-    final profile = ref.watch(userProfileProvider).asData?.value;
-    final regionName = profile?.regionName ?? 'Wilayah Anda';
-
+    final categories = ref.watch(communityCategoriesProvider);
+    final region = ref.watch(userProfileProvider).asData?.value?.regionName;
     return Container(
+      margin: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      padding: const EdgeInsets.all(20),
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+        maxHeight: MediaQuery.sizeOf(context).height * .88,
       ),
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.pagePadding,
-        AppSpacing.md,
-        AppSpacing.pagePadding,
-        AppSpacing.xl,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceWhite,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.card),
-        ),
-      ),
+      decoration: AtlasSurfaces.card(featured: true),
       child: SafeArea(
         top: false,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 44,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: AppSpacing.md),
-                decoration: BoxDecoration(
-                  color: AppColors.borderNeutral,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Filter Berita Komunitas',
-                  style: AppTextStyles.screenTitle.copyWith(
-                    color: AppColors.primaryNavy,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                const WeroIconDisc(icon: Icons.tune_rounded),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Filter Berita Komunitas',
+                    style: AppTextStyles.cardTitle,
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close_rounded, size: 22),
-                  color: AppColors.mutedText,
-                  tooltip: 'Tutup',
+                  tooltip: 'Tutup filter',
+                  style: IconButton.styleFrom(minimumSize: const Size(44, 44)),
                   onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close_rounded),
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const Divider(height: 28, color: AppColors.line),
             Flexible(
               child: SingleChildScrollView(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Text('Cakupan berita', style: AppTextStyles.label),
+                    const SizedBox(height: 6),
                     Text(
-                      'Cakupan Berita',
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.primaryNavy,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      'Pilih laporan dari wilayahmu atau seluruh Indonesia.',
+                      style: AppTextStyles.caption,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 16),
+                    _scopeOption(
+                      'LOCAL',
+                      'Lokal',
+                      region ?? 'Wilayah Anda',
+                      Icons.place_outlined,
+                    ),
+                    const SizedBox(height: 12),
+                    _scopeOption(
+                      'NATIONAL',
+                      'Nasional',
+                      'Seluruh Indonesia',
+                      Icons.public_rounded,
+                    ),
+                    const SizedBox(height: 24),
+                    Text('Kategori topik', style: AppTextStyles.label),
+                    const SizedBox(height: 6),
                     Text(
-                      'Pilih sumber laporan bencana lokal atau nasional',
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.mutedText,
+                      'Pilih jenis informasi yang ingin dibaca.',
+                      style: AppTextStyles.caption,
+                    ),
+                    const SizedBox(height: 12),
+                    categories.when(
+                      data: _categoryChips,
+                      loading: () => const Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Center(child: CircularProgressIndicator()),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildScopeOption(
-                            label: 'Lokal',
-                            description: regionName,
-                            icon: Icons.location_on_rounded,
-                            isSelected: _selectedScope == 'LOCAL',
-                            onTap: () =>
-                                setState(() => _selectedScope = 'LOCAL'),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: _buildScopeOption(
-                            label: 'Nasional',
-                            description: 'Seluruh Indonesia',
-                            icon: Icons.public_rounded,
-                            isSelected: _selectedScope == 'NATIONAL',
-                            onTap: () =>
-                                setState(() => _selectedScope = 'NATIONAL'),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    Text(
-                      'Kategori Topik',
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.primaryNavy,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Saring berdasarkan jenis mitigasi atau informasi bencana',
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.mutedText,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    categoriesAsync.when(
-                      data: (cats) => _buildCategoryChips(cats),
-                      loading: () => const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(AppSpacing.md),
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                      error: (_, _) => AppCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Kategori belum dapat dimuat.'),
+                            TextButton.icon(
+                              onPressed: () =>
+                                  ref.invalidate(communityCategoriesProvider),
+                              icon: const Icon(Icons.refresh_rounded, size: 18),
+                              label: const Text('Coba lagi'),
+                            ),
+                          ],
                         ),
                       ),
-                      error: (_, _) => const Text('Gagal memuat kategori'),
                     ),
+                    const SizedBox(height: 6),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.lg),
-            Row(
+            const SizedBox(height: 20),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 10,
+              runSpacing: 10,
               children: [
                 OutlinedButton(
-                  onPressed: _resetFilter,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.primaryNavy,
-                    side: const BorderSide(color: AppColors.borderNeutral),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.button),
-                    ),
-                  ),
+                  onPressed: () => setState(() {
+                    _scope = 'LOCAL';
+                    _category = null;
+                  }),
                   child: const Text('Reset'),
                 ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _applyFilter,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.accentOrange,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.button),
-                      ),
-                    ),
-                    child: Text(
-                      'Terapkan Filter',
-                      style: AppTextStyles.label.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
+                FilledButton.icon(
+                  onPressed: _apply,
+                  icon: const Icon(Icons.check_rounded, size: 18),
+                  label: const Text('Terapkan Filter'),
                 ),
               ],
             ),
@@ -232,98 +166,66 @@ class _CommunityFilterSheetState extends ConsumerState<CommunityFilterSheet> {
     );
   }
 
-  Widget _buildScopeOption({
-    required String label,
-    required String description,
-    required IconData icon,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    final bg = isSelected ? AppColors.primaryNavy : AppColors.surfaceWhite;
-    final fg = isSelected ? Colors.white : AppColors.primaryNavy;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.card),
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(
-            color: isSelected ? AppColors.primaryNavy : AppColors.borderNeutral,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _scopeOption(
+    String value,
+    String label,
+    String description,
+    IconData icon,
+  ) {
+    final selected = _scope == value;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: AppCard(
+        featured: selected,
+        backgroundColor: selected ? AppColors.peach : AppColors.surface,
+        onTap: () => setState(() => _scope = value),
+        child: Row(
           children: [
-            Icon(icon, size: 22, color: fg),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              label,
-              style: AppTextStyles.label.copyWith(
-                color: fg,
-                fontWeight: FontWeight.w700,
+            WeroIconDisc(icon: icon, peach: selected),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: AppTextStyles.label),
+                  const SizedBox(height: 4),
+                  Text(description, style: AppTextStyles.caption),
+                ],
               ),
             ),
-            const SizedBox(height: 2),
-            Text(
-              description,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.caption.copyWith(
-                color: isSelected ? Colors.white70 : AppColors.mutedText,
-                fontSize: 11,
+            if (selected)
+              const Icon(
+                Icons.check_circle_rounded,
+                color: AppColors.navy,
+                size: 20,
               ),
-            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildCategoryChips(List<CommunityCategory> categories) {
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: [
-        _buildChip(
-          label: 'Semua Kategori',
-          isSelected: _selectedCategoryId == null,
-          onTap: () => setState(() => _selectedCategoryId = null),
-        ),
-        for (final cat in categories)
-          _buildChip(
-            label: cat.name,
-            isSelected: _selectedCategoryId == cat.id,
-            onTap: () => setState(() => _selectedCategoryId = cat.id),
-          ),
-      ],
-    );
-  }
+  Widget _categoryChips(List<CommunityCategory> categories) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      _chip(null, 'Semua Kategori'),
+      for (final category in categories) _chip(category.id, category.name),
+    ],
+  );
 
-  Widget _buildChip({
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return FilterChip(
-      selected: isSelected,
-      label: Text(label),
-      labelStyle: AppTextStyles.caption.copyWith(
-        color: isSelected ? Colors.white : AppColors.primaryNavy,
-        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-      ),
-      backgroundColor: AppColors.surfaceWhite,
-      selectedColor: AppColors.accentOrange,
-      showCheckmark: false,
-      side: BorderSide(
-        color: isSelected ? AppColors.accentOrange : AppColors.borderNeutral,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.button),
-      ),
-      onSelected: (_) => onTap(),
-    );
-  }
+  Widget _chip(String? id, String label) => ChoiceChip(
+    selected: _category == id,
+    label: Text(label),
+    labelStyle: AppTextStyles.caption.copyWith(color: AppColors.navy),
+    selectedColor: AppColors.peach,
+    backgroundColor: AppColors.surface,
+    side: const BorderSide(color: AppColors.navy),
+    shape: const StadiumBorder(),
+    showCheckmark: true,
+    checkmarkColor: AppColors.orange,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+    onSelected: (_) => setState(() => _category = id),
+  );
 }

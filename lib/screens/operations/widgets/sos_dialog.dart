@@ -5,6 +5,8 @@ import '../../../core/errors/app_exceptions.dart';
 import '../../../core/providers/operations_providers.dart';
 import '../../../services/location_service.dart';
 import '../../../theme/app_colors.dart';
+import '../../../theme/app_text_styles.dart';
+import '../../../widgets/wero_dialog.dart';
 
 class SosConfirmationDialog extends ConsumerStatefulWidget {
   const SosConfirmationDialog({super.key});
@@ -79,30 +81,36 @@ class _SosConfirmationDialogState extends ConsumerState<SosConfirmationDialog> {
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: !_sending,
-    child: AlertDialog(
-      scrollable: true,
-      title: const Text('Konfirmasi SOS'),
-      content: Column(
+    child: WeroDialog(
+      title: 'Konfirmasi SOS',
+      icon: Icons.warning_amber_rounded,
+      body: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Wero akan memakai lokasi perangkat saat SOS dikirim.'),
-          const SizedBox(height: 12),
+          Text(
+            'Wero akan memakai lokasi perangkat saat SOS dikirim.',
+            style: AppTextStyles.bodySecondary,
+          ),
+          const SizedBox(height: 20),
+          Text('Patokan penjemputan (opsional)', style: AppTextStyles.label),
+          const SizedBox(height: 8),
           TextField(
             controller: _landmark,
             enabled: !_sending,
             maxLength: 120,
+            minLines: 2,
+            maxLines: 3,
             decoration: const InputDecoration(
-              labelText: 'Patokan penjemputan (opsional)',
               hintText: 'Misalnya di depan balai dusun',
             ),
           ),
+          const SizedBox(height: 12),
+          Text('Jenis bantuan (opsional)', style: AppTextStyles.label),
+          const SizedBox(height: 8),
           DropdownButtonFormField<String>(
             isExpanded: true,
             initialValue: '',
-            decoration: const InputDecoration(
-              labelText: 'Jenis bantuan (opsional)',
-            ),
             items: [
               const DropdownMenuItem(value: '', child: Text('Lewati')),
               for (final need in _needs)
@@ -126,14 +134,15 @@ class _SosConfirmationDialogState extends ConsumerState<SosConfirmationDialog> {
         ],
       ),
       actions: [
-        TextButton(
+        OutlinedButton(
           onPressed: _sending ? null : () => Navigator.pop(context),
           child: const Text('Batal'),
         ),
-        FilledButton(
+        FilledButton.icon(
           onPressed: _sending ? null : _send,
           style: FilledButton.styleFrom(backgroundColor: AppColors.awas),
-          child: Text(_sending ? 'Memproses…' : 'Kirim SOS'),
+          icon: const Icon(Icons.warning_amber_rounded, size: 18),
+          label: Text(_sending ? 'Memproses…' : 'Kirim SOS'),
         ),
       ],
     ),

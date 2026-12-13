@@ -79,7 +79,7 @@ Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database
 Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan disimpan pada `wero-theme` di browser; kunjungan tanpa pilihan mengikuti tema perangkat. Ornamen lanskap pixel art memakai WebP teroptimasi yang mengikuti detail gambar hero, dengan gradasi terang/gelap dan potongan yang diselaraskan pada sambungan hero. Panel teks memakai permukaan yang tetap terbaca. Iframe demo Flutter tetap memakai tema aplikasinya sendiri. Prompt dan asal aset ada di `docs/art/merapi-foothills-dense-v1.prompt.txt`.
 
 - `/`: landing page dan demo mobile.
-- `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, login, MAGMA, peta, tur 3D, dan belajar. Seluruh layar aplikasi setelah pembuka memerlukan login, termasuk tautan langsung. Sesi yang masih tersimpan tetap dapat digunakan.
+- `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, login, MAGMA, peta, video mitigasi, dan belajar. Seluruh layar aplikasi setelah pembuka memerlukan login, termasuk tautan langsung. Sesi yang masih tersimpan tetap dapat digunakan.
 - `/about`: tentang Wero, peran warga/petugas/relawan, dan mekanisme informasi, peta, SOS, akses, serta salinan offline.
 - `/cek-update`: pilihan pemeriksaan gunung api MAGMA, informasi gempa BMKG, dan akses peta bantuan di aplikasi. Data dimuat saat pemeriksaan dipilih; berpindah pilihan mempertahankan hasil tanpa polling.
 - `/pantauan`: pengalihan ke Cek Update dengan pilihan kode gunung yang valid tetap diteruskan.
@@ -126,7 +126,7 @@ cd web
 npm run dev -- --port 3100
 ```
 
-Buka `http://localhost:3100/demo` atau bagian Demo di landing page. Demo memakai build Flutter yang sama dengan aplikasi, dengan viewport 390 × 844, pintasan layar, dan waktu build WIB. `/demo?route=/volcano-tour` membuka tur enam bagian dengan kontrol putar/zoom/reset serta jeda animasi; model gunung adalah rekaan. `/demo?route=/belajar/gunung-api` membuka panduan gunung api native. Fitur akun tetap memerlukan login. Backend demo yang dihosting di `/app/` mengikuti domain tempat demo dibuka; Android dan server pengembangan Flutter terpisah menggunakan `BACKEND_URL` dari Dart defines.
+Buka `http://localhost:3100/demo` atau bagian Demo di landing page. Demo memakai build Flutter yang sama dengan aplikasi, dengan viewport 390 × 844, pintasan layar, dan waktu build WIB. `/demo?route=/video-mitigasi` membuka video mitigasi; tautan lama `/volcano-tour` dialihkan ke layar ini. `/demo?route=/belajar/gunung-api` membuka panduan gunung api native. Fitur akun tetap memerlukan login. Backend demo yang dihosting di `/app/` mengikuti domain tempat demo dibuka; Android dan server pengembangan Flutter terpisah menggunakan `BACKEND_URL` dari Dart defines.
 
 Hasil pembaruan ada di `web/public/app`; sertakan folder itu dalam commit/push. Build Vercel biasa hanya membangun Next.js, sehingga perubahan `lib/` perlu dibangun melalui script di atas sebelum push. Website publik menampilkan pembaruan setelah deployment selesai. Jika server produksi lokal sudah berjalan dengan `npm start`, restart server setelah mengganti aset demo.
 
@@ -170,10 +170,16 @@ Sinkronisasi terjadwal berada di `.github/workflows/magma_sync.yml`. Atur GitHub
 
 Komentar penjelas kode telah dibersihkan untuk handoff. Direktif compiler/tooling, notice lisensi, dan berkas pihak ketiga yang dihasilkan build tetap dipertahankan. Lisensi karya tim dan dokumen pengalihan hak ekonomi tetap perlu ditetapkan pemilik karya.
 
-## Desain mobile dan tur gunung 3D
+## Desain mobile dan video mitigasi
 
-Layar konten menggunakan latar Atlas bersama dengan warna krem, kontur halus, panel navy/oranye, radius kartu, input, dan tipografi yang konsisten. Template splash/onboarding tetap menggunakan desain Atlas yang sudah ada. Komponen utama ada di `lib/widgets/atlas_scaffold.dart`, `atlas_section_hero.dart`, dan `cards/app_card.dart`.
+Beranda menampilkan Sorotan berupa slider manual: MAGMA pada kartu pertama, gempa BMKG pada kartu kedua, dan buletin geologi lain jika tersedia dari sumber resmi. Kartu merangkum nilai sumber tanpa membuat klasifikasi bahaya tambahan. Data BMKG baru dimuat saat slide dibuka. SVG Solar dipaketkan lokal; asal desain, temuan review, dan batas integrasi tercatat di [review PR ClaveAP #1](docs/PR_1_CLAVEAP_REVIEW.md).
 
-Tur native tersedia di `/volcano-tour`, dapat dibuka dari Beranda, Explore, dan Pantauan MAGMA. Pengguna dapat memutar/memperbesar model, mengatur ulang sudut, memilih enam bagian, serta menjeda ilustrasi abu/awan panas/lahar. Model dan font dibundel sehingga tur tidak membutuhkan API atau koneksi setelah aplikasi terpasang. Tur menggunakan gunung rekaan dan bukan prakiraan erupsi, peta kawasan rawan, atau penetapan rute evakuasi.
+Layar konten menggunakan latar Atlas abu muda, kartu putih dengan outline navy dan shadow tegas, serta aksen peach/oranye. Radius, input, dan tipografi mengikuti token bersama. Template splash/onboarding tetap menggunakan desain Atlas yang sudah ada. Komponen utama ada di `lib/widgets/atlas_scaffold.dart`, `atlas_section_hero.dart`, dan `cards/app_card.dart`.
 
-Font Plus Jakarta Sans dibundel dalam `assets/fonts/` dengan lisensi SIL OFL. Lihat [catatan desain mobile](docs/MOBILE_DESIGN.md) untuk struktur renderer, sumber edukasi, dan pemeriksaan layout.
+Video tersedia di `/video-mitigasi` dari Beranda, Explore, dan Pantauan MAGMA, menggantikan renderer 3D. Isi `YT_MOBILE_URL=https://www.youtube.com/watch?v=VIDEO_ID` di environment backend Vercel lalu redeploy. Berbeda dari `YT_URL` untuk video landing, variabel ini dipakai khusus aplikasi mobile dan pratinjau Flutter. `GET /api/mobile/video` memvalidasi host dan ID YouTube, lalu mengembalikan metadata publik atau `video: null`. Respons memakai cache browser 60 detik dan CDN 5 menit. Mengganti video setelah deployment tidak memerlukan rebuild APK.
+
+Player YouTube baru dibuat setelah pengguna menekan Muat video YouTube dan tidak autoplay. Video memerlukan internet; tersedia tombol Buka di YouTube jika pemutar gagal atau embedding dibatasi pemilik video. Env kosong/tidak valid menampilkan poster pixel dan pesan segera hadir. Koneksi ke backend gagal menampilkan Coba lagi. Panduan teks tetap tersedia offline sesuai cache aplikasi. Renderer, animasi, dan kontrol 3D sudah dihapus.
+
+Popup SOS dan filter komunitas mengikuti kartu putih, outline navy, bayangan tegas, dan aksen peach. Batal/tutup filter membuang perubahan draf; Terapkan mengganti cakupan dan kategori sekaligus tanpa menghapus kategori yang tidak berubah.
+
+Font aplikasi dibundel dalam `assets/fonts/` beserta lisensinya. Lihat [catatan desain mobile](docs/MOBILE_DESIGN.md) untuk komponen video, sumber edukasi, dan pemeriksaan layout.

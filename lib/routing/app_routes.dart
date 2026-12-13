@@ -18,4 +18,5 @@ abstract final class AppRoutes {
   static const String bmkgQuakes = '/bmkg-quakes';
   static const String connectionLost = '/connection-lost';
   static const String volcanoTour = '/volcano-tour';
+  static const String mitigationVideo = '/video-mitigasi';
 }

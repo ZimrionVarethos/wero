@@ -82,7 +82,7 @@ const questions = [
   ],
   [
     "Apakah Wero menerbitkan peringatan resmi?",
-    "Wero menyajikan informasi dari sumber yang disebutkan, bukan menerbitkan peringatan resmi. Laporan MAGMA, informasi BMKG, pesan petugas, dan laporan komunitas dibedakan. Materi mitigasi serta tur gunung rekaan untuk edukasi tersedia di aplikasi mobile.",
+    "Wero menyajikan informasi dari sumber yang disebutkan, bukan menerbitkan peringatan resmi. Laporan MAGMA, informasi BMKG, pesan petugas, dan laporan komunitas dibedakan. Materi mitigasi, kuis, dan video belajar tersedia di aplikasi mobile.",
   ],
   [
     "Bagaimana privasi lokasi warga pada laporan SOS dijaga?",
@@ -237,7 +237,7 @@ export default function Home() {
                 </h2>
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
                   Coba langsung tampilan pembuka, beranda warga, pantauan MAGMA,
-                  peta bantuan, hingga tur gunung 3D melalui pratinjau di atas.
+                  peta bantuan, hingga video mitigasi melalui pratinjau di atas.
                   Masuk dengan akun untuk mencoba aplikasi yang sama dengan versi Android.
                 </p>
               </div>

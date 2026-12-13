@@ -21,3 +21,10 @@ export function youtubeEmbedUrl(value: string | undefined): string | null {
     return null;
   }
 }
+
+export function mobileVideoConfig(value: string | undefined) {
+  const embedUrl = youtubeEmbedUrl(value);
+  if (!embedUrl) return null;
+  const id = new URL(embedUrl).pathname.split('/').pop()!;
+  return { id, embedUrl, watchUrl: `https://www.youtube.com/watch?v=${id}` };
+}

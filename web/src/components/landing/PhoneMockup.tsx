@@ -19,7 +19,7 @@ const destinations = [
   { label: "Masuk", path: "/login" },
   { label: "Kabar MAGMA", path: "/magma" },
   { label: "Peta Bantuan", path: "/evacuation" },
-  { label: "Tur 3D", path: "/volcano-tour" },
+  { label: "Video Mitigasi", path: "/video-mitigasi" },
   { label: "Belajar", path: "/belajar/gunung-api" },
   { label: "Kerabat", path: "/family" },
 ] as const;
@@ -28,9 +28,10 @@ export default function PhoneMockup({
   className = "",
   initialRoute,
 }: PhoneMockupProps) {
+  const requestedRoute = initialRoute === "/volcano-tour" ? "/video-mitigasi" : initialRoute;
   const validInitial =
-    initialRoute && destinations.some((d) => d.path === initialRoute)
-      ? initialRoute
+    requestedRoute && destinations.some((d) => d.path === requestedRoute)
+      ? requestedRoute
       : destinations[0].path;
 
   const [route, setRoute] = useState<string>(validInitial);

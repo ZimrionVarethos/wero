@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../core/providers/auth_providers.dart';
 import '../core/providers/community_providers.dart';
 import '../core/providers/magma_providers.dart';
+import '../core/providers/highlight_providers.dart';
 import '../core/providers/supabase_providers.dart';
 import '../routing/app_router.dart';
 import '../theme/app_colors.dart';
@@ -15,8 +16,8 @@ import '../widgets/app_header.dart';
 import '../widgets/atlas_scaffold.dart';
 import '../widgets/cards/app_card.dart';
 import '../widgets/tera_assistant_launcher.dart';
-import '../widgets/volcano_tour_entry.dart';
-import 'activity/widgets/condition_summary_banner.dart';
+import '../widgets/mitigation_video_entry.dart';
+import 'activity/widgets/disaster_highlights.dart';
 import 'activity/widgets/greeting_banner.dart';
 import 'activity/widgets/local_community_section.dart';
 import 'activity/widgets/quick_access_bar.dart';
@@ -49,6 +50,7 @@ class ActivityScreen extends ConsumerWidget {
           onRefresh: () async {
             ref.invalidate(recentLocalPostsProvider);
             ref.invalidate(magmaVolcanoesProvider);
+            ref.invalidate(highlightQuakeProvider);
           },
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -67,7 +69,7 @@ class ActivityScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              const ConditionSummaryBanner(),
+              const DisasterHighlights(),
               const SizedBox(height: AppSpacing.xl),
               Text('Peta dan bantuan', style: AppTextStyles.sectionTitle),
               const SizedBox(height: AppSpacing.md),
@@ -95,7 +97,7 @@ class ActivityScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.lg),
               const QuickAccessBar(),
               const SizedBox(height: AppSpacing.lg),
-              const VolcanoTourEntry(),
+              const MitigationVideoEntry(),
               const SizedBox(height: AppSpacing.xl),
               LocalCommunitySection(
                 cityName: regionName ?? 'Sekitar',

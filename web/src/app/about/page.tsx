@@ -50,7 +50,7 @@ export default function AboutPage() {
       <section id="aplikasi-warga" className="info-section" aria-labelledby="roles-heading">
         <div className="info-section-heading"><span className="info-eyebrow">Satu tujuan, peran yang saling melengkapi</span><h2 id="roles-heading">Aplikasi untuk warga. Dashboard untuk koordinasi.</h2><p>Website menjadi pintu mengenal Wero, mengunduh aplikasi, mengecek informasi, dan mengakses portal petugas.</p></div>
         <div className="info-grid info-grid-three">
-          <article className="info-card"><span className="info-icon"><Smartphone aria-hidden /></span><h3>Warga &amp; kerabat</h3><p>Pantauan, materi belajar, tur 3D edukasi, peta bantuan, komunitas, dan SOS tersedia di aplikasi mobile. Kabar ke kerabat dibagikan oleh pengguna.</p></article>
+          <article className="info-card"><span className="info-icon"><Smartphone aria-hidden /></span><h3>Warga &amp; kerabat</h3><p>Pantauan, materi belajar, video mitigasi, peta bantuan, komunitas, dan SOS tersedia di aplikasi mobile. Kabar ke kerabat dibagikan oleh pengguna.</p></article>
           <article className="info-card"><span className="info-icon"><Layers aria-hidden /></span><h3>Petugas &amp; posko</h3><p>Dashboard web menyediakan antrean SOS, data titik bantuan, siaran petugas, moderasi, serta riwayat tindakan sesuai hak akses.</p></article>
           <article className="info-card"><span className="info-icon"><HeartHandshake aria-hidden /></span><h3>Relawan penugasan</h3><p>Relawan dapat melihat dan menindaklanjuti tugas melalui aplikasi. Akses ke rincian bantuan mengikuti penugasan, bukan terbuka untuk semua akun.</p></article>
         </div>

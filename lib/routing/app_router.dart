@@ -30,7 +30,7 @@ import '../screens/operations/volunteer_tasks_screen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/statistics_screen.dart';
 import '../screens/system/app_state_screen.dart';
-import '../screens/simulation/volcano_tour_screen.dart';
+import '../screens/learning/mitigation_video_screen.dart';
 
 export 'app_routes.dart';
 
@@ -69,7 +69,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       GoRoute(
         path: AppRoutes.volcanoTour,
-        builder: (context, state) => const VolcanoTourScreen(),
+        redirect: (_, _) => AppRoutes.mitigationVideo,
+      ),
+      GoRoute(
+        path: AppRoutes.mitigationVideo,
+        builder: (context, state) => const MitigationVideoScreen(),
       ),
       GoRoute(
         path: '/volunteer-tasks',

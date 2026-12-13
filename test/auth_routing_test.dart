@@ -14,7 +14,8 @@ import 'package:wero/core/providers/supabase_providers.dart';
 import 'package:wero/routing/app_router.dart';
 import 'package:wero/routing/auth_redirect.dart';
 import 'package:wero/screens/auth/login_screen.dart';
-import 'package:wero/screens/simulation/volcano_tour_screen.dart';
+import 'package:wero/screens/learning/mitigation_video_screen.dart';
+import 'package:wero/core/providers/mitigation_video_providers.dart';
 import 'package:wero/theme/app_theme.dart';
 
 final user = User(
@@ -58,6 +59,7 @@ void main() {
       '/moderation',
       '/bmkg-quakes',
       '/volcano-tour',
+      '/video-mitigasi',
       '/magma',
       '/magma/MER?publication=simulation-publication',
       '/magma-notifications',
@@ -127,6 +129,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           supabaseClientProvider.overrideWithValue(null),
+          mitigationVideoProvider.overrideWith((ref) async => null),
           currentUserProvider.overrideWith((ref) => ref.watch(sessionProvider)),
         ],
       );
@@ -160,14 +163,14 @@ void main() {
       await tester.pump();
       expect(
         router.routerDelegate.currentConfiguration.uri.path,
-        '/volcano-tour',
+        '/video-mitigasi',
       );
-      expect(find.byType(VolcanoTourScreen), findsOneWidget);
+      expect(find.byType(MitigationVideoScreen), findsOneWidget);
       container.read(sessionProvider.notifier).signOut();
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump();
       expect(router.routerDelegate.currentConfiguration.uri.path, '/login');
-      expect(find.byType(VolcanoTourScreen), findsNothing);
+      expect(find.byType(MitigationVideoScreen), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     },
