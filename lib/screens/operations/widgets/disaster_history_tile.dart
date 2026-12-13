@@ -4,6 +4,7 @@ import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class DisasterHistoryTile extends StatelessWidget {
   const DisasterHistoryTile({
@@ -15,81 +16,58 @@ class DisasterHistoryTile extends StatelessWidget {
   final BmkgQuake quake;
   final VoidCallback onTap;
 
-  static const _tileSize = 46.0;
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6.0),
-      child: Material(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.sm,
-            ),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.border.withValues(alpha: 0.7),
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: AppCard(
+        onTap: onTap,
+        child: Row(
+          children: [
+            Container(
+              width: 46,
+              height: 46,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.peach,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.navy, width: 1.2),
               ),
-              borderRadius: BorderRadius.circular(AppRadius.card),
+              child: Text(
+                quake.formattedMagnitude,
+                style: AppTextStyles.badge.copyWith(
+                  color: AppColors.orange,
+                  fontSize: 12,
+                ),
+              ),
             ),
-            child: Row(
-              children: [
-                Container(
-                  width: _tileSize,
-                  height: _tileSize,
-                  decoration: BoxDecoration(
-                    color: quake.severityColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(AppRadius.iconTile),
-                    border: Border.all(
-                      color: quake.severityColor.withValues(alpha: 0.25),
-                    ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    quake.wilayah,
+                    style: AppTextStyles.cardTitle.copyWith(fontSize: 15.5),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    quake.formattedMagnitude,
-                    style: TextStyle(
-                      color: quake.severityColor,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                    ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '${quake.tanggal} · ${quake.jam} · ${quake.kedalaman}',
+                    style: AppTextStyles.caption,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        quake.wilayah,
-                        style: AppTextStyles.label.copyWith(fontSize: 13),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        '${quake.tanggal} • ${quake.jam} • ${quake.kedalaman}',
-                        style: AppTextStyles.caption.copyWith(fontSize: 11),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                  color: AppColors.textSecondary,
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 21,
+              color: AppColors.navy,
+            ),
+          ],
         ),
       ),
     );

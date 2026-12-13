@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../widgets/atlas_primary_button.dart';
 
 class MapZoomControls extends StatelessWidget {
   const MapZoomControls({
@@ -19,37 +20,65 @@ class MapZoomControls extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned(
       bottom: AppSpacing.lg,
-      right: AppSpacing.pagePadding,
+      right: AppSpacing.base,
       child: Column(
         children: [
-          FloatingActionButton.small(
-            heroTag: 'map_recenter_user',
-            backgroundColor: AppColors.surface,
-            foregroundColor: AppColors.chartBlue,
+          WeroHighlightIconButton(
+            label: 'Pusatkan ke titik saya',
+            size: 46,
             onPressed: () => mapController.move(targetLocation, 15.0),
-            child: const Icon(Icons.gps_fixed_rounded, size: 20),
           ),
-          const SizedBox(height: AppSpacing.xs),
-          FloatingActionButton.small(
-            heroTag: 'map_zoom_in',
-            backgroundColor: AppColors.surface,
-            foregroundColor: AppColors.textPrimary,
-            onPressed: () {
-              final zoom = mapController.camera.zoom;
-              mapController.move(mapController.camera.center, zoom + 1);
-            },
-            child: const Icon(Icons.add, size: 20),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          FloatingActionButton.small(
-            heroTag: 'map_zoom_out',
-            backgroundColor: AppColors.surface,
-            foregroundColor: AppColors.textPrimary,
-            onPressed: () {
-              final zoom = mapController.camera.zoom;
-              mapController.move(mapController.camera.center, zoom - 1);
-            },
-            child: const Icon(Icons.remove, size: 20),
+          const SizedBox(height: AppSpacing.sm),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.navy, width: 1.5),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColors.navy,
+                  offset: Offset(0, 2.5),
+                  blurRadius: 0,
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                IconButton(
+                  tooltip: 'Perbesar peta',
+                  constraints: const BoxConstraints(
+                    minWidth: 44,
+                    minHeight: 44,
+                  ),
+                  icon: const Icon(
+                    Icons.add_rounded,
+                    color: AppColors.navy,
+                    size: 20,
+                  ),
+                  onPressed: () {
+                    final zoom = mapController.camera.zoom;
+                    mapController.move(mapController.camera.center, zoom + 1);
+                  },
+                ),
+                Container(width: 24, height: 1, color: AppColors.line),
+                IconButton(
+                  tooltip: 'Perkecil peta',
+                  constraints: const BoxConstraints(
+                    minWidth: 44,
+                    minHeight: 44,
+                  ),
+                  icon: const Icon(
+                    Icons.remove_rounded,
+                    color: AppColors.navy,
+                    size: 20,
+                  ),
+                  onPressed: () {
+                    final zoom = mapController.camera.zoom;
+                    mapController.move(mapController.camera.center, zoom - 1);
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),

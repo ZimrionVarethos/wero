@@ -1,5 +1,3 @@
-import '../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,8 +6,11 @@ import '../../models/bmkg_quake.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/app_feedback.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_scaffold.dart';
 import 'widgets/bmkg_alert_detail_sheet.dart';
+import 'widgets/disaster_history_tile.dart';
 
 class BmkgQuakesScreen extends ConsumerStatefulWidget {
   const BmkgQuakesScreen({super.key});
@@ -33,10 +34,9 @@ class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.card),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => BmkgAlertDetailSheet(quake: quake),
     );
@@ -65,21 +65,41 @@ class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
     final quakesAsync = ref.watch(recentBmkgQuakesProvider);
 
     return AtlasScaffold(
-      backgroundColor: AppColors.canvasBlue,
+      backgroundColor: AppColors.canvas,
       appBar: const AppHeader(title: 'Gempa BMKG'),
       body: Column(
         children: [
-          _buildSearchBar(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.pagePadding,
+              AppSpacing.md,
+              AppSpacing.pagePadding,
+              AppSpacing.xs,
+            ),
+            child: WeroSearchField(
+              controller: _searchController,
+              hintText: 'Cari wilayah gempa (cth: Yogyakarta, Maluku)…',
+              showClear: _searchQuery.isNotEmpty,
+              onClear: () {
+                _searchController.clear();
+                setState(() => _searchQuery = '');
+              },
+              onChanged: (val) => setState(() => _searchQuery = val.trim()),
+            ),
+          ),
           _buildFilterChips(),
           Expanded(
             child: quakesAsync.when(
               data: (quakes) {
                 final filtered = _filterQuakes(quakes);
                 if (filtered.isEmpty) {
-                  return Center(
-                    child: Text(
-                      'Tidak ada data gempa sesuai pencarian.',
-                      style: AppTextStyles.caption,
+                  return const Padding(
+                    padding: EdgeInsets.all(AppSpacing.pagePadding),
+                    child: AppFeedbackCard(
+                      kind: AppFeedbackKind.empty,
+                      title: 'Gempa tidak ditemukan',
+                      message: 'Tidak ada catatan gempa yang sesuai pencarian.',
+                      compact: true,
                     ),
                   );
                 }
@@ -89,13 +109,31 @@ class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
                   child: ListView.builder(
                     padding: const EdgeInsets.all(AppSpacing.pagePadding),
                     itemCount: filtered.length,
-                    itemBuilder: (context, i) => _buildQuakeTile(filtered[i]),
+                    itemBuilder: (context, i) => DisasterHistoryTile(
+                      quake: filtered[i],
+                      onTap: () => _openDetail(filtered[i]),
+                    ),
                   ),
                 );
               },
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(
-                child: Text('Gagal memuat: $e', style: AppTextStyles.caption),
+              loading: () => const Padding(
+                padding: EdgeInsets.all(AppSpacing.pagePadding),
+                child: AppFeedbackCard(
+                  kind: AppFeedbackKind.loading,
+                  title: 'Memuat data BMKG',
+                  message: 'Mengambil daftar kejadian gempa terkini.',
+                  compact: true,
+                ),
+              ),
+              error: (_, _) => Padding(
+                padding: const EdgeInsets.all(AppSpacing.pagePadding),
+                child: AppFeedbackCard(
+                  kind: AppFeedbackKind.error,
+                  title: 'Data gempa belum tersedia',
+                  message: 'Periksa koneksi lalu coba lagi.',
+                  onRetry: () => ref.invalidate(recentBmkgQuakesProvider),
+                  compact: true,
+                ),
               ),
             ),
           ),
@@ -104,50 +142,8 @@ class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
     );
   }
 
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.pagePadding,
-        vertical: AppSpacing.xs,
-      ),
-      child: Container(
-        height: 42,
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.button),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: TextField(
-          controller: _searchController,
-          style: AppTextStyles.body.copyWith(fontSize: 13),
-          decoration: InputDecoration(
-            hintText: 'Cari wilayah gempa (cth: Yogyakarta, Maluku)...',
-            hintStyle: AppTextStyles.caption,
-            prefixIcon: const Icon(
-              Icons.search,
-              size: 18,
-              color: AppColors.textSecondary,
-            ),
-            suffixIcon: _searchQuery.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear, size: 16),
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() => _searchQuery = '');
-                    },
-                  )
-                : null,
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(vertical: 10),
-          ),
-          onChanged: (val) => setState(() => _searchQuery = val.trim()),
-        ),
-      ),
-    );
-  }
-
   Widget _buildFilterChips() {
-    final filters = [
+    const filters = [
       ('ALL', 'Semua Gempa'),
       ('M5', 'M ≥ 5.0'),
       ('FELT', 'Gempa Dirasakan'),
@@ -158,63 +154,33 @@ class _BmkgQuakesScreenState extends ConsumerState<BmkgQuakesScreen> {
         horizontal: AppSpacing.pagePadding,
         vertical: AppSpacing.xs,
       ),
-      child: Row(
-        children: filters.map((f) {
-          final isSelected = _selectedFilter == f.$1;
-          return Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.xs),
-            child: ChoiceChip(
-              label: Text(f.$2, style: const TextStyle(fontSize: 11)),
-              selected: isSelected,
-              onSelected: (_) => setState(() => _selectedFilter = f.$1),
-              selectedColor: AppColors.chartBlue.withValues(alpha: 0.15),
-              side: BorderSide(
-                color: isSelected ? AppColors.chartBlue : AppColors.border,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: filters.map((f) {
+            final isSelected = _selectedFilter == f.$1;
+            return Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.xs + 2),
+              child: ChoiceChip(
+                showCheckmark: false,
+                label: Text(
+                  f.$2,
+                  style: AppTextStyles.label.copyWith(
+                    fontSize: 13,
+                    color: isSelected ? AppColors.onHero : AppColors.navy,
+                  ),
+                ),
+                selected: isSelected,
+                selectedColor: AppColors.navy,
+                backgroundColor: AppColors.surface,
+                side: BorderSide(
+                  color: isSelected ? AppColors.navy : AppColors.line,
+                ),
+                onSelected: (_) => setState(() => _selectedFilter = f.$1),
               ),
-            ),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  Widget _buildQuakeTile(BmkgQuake quake) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        leading: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(
-            color: quake.severityColor.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(AppRadius.button),
-          ),
-          child: Text(
-            quake.formattedMagnitude,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: quake.severityColor,
-            ),
-          ),
+            );
+          }).toList(),
         ),
-        title: Text(
-          quake.wilayah,
-          style: AppTextStyles.label.copyWith(fontSize: 13),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        subtitle: Text(
-          '${quake.jam} • Kedalaman: ${quake.kedalaman}',
-          style: AppTextStyles.caption.copyWith(fontSize: 11),
-        ),
-        trailing: const Icon(Icons.chevron_right_rounded, size: 20),
-        onTap: () => _openDetail(quake),
       ),
     );
   }

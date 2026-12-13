@@ -1,5 +1,3 @@
-import '../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,7 +9,10 @@ import '../../services/offline_guide_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/app_feedback.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_scaffold.dart';
+import '../../widgets/cards/app_card.dart';
 import 'widgets/go_bag_dialog.dart';
 import 'widgets/guide_card.dart';
 
@@ -56,8 +57,8 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
     final totalGoBag = OfflineGuideService.defaultGoBagItems.length;
 
     return AtlasScaffold(
-      backgroundColor: AppColors.canvasBlue,
-      appBar: const AppHeader(title: 'Panduan Darurat'),
+      backgroundColor: AppColors.canvas,
+      appBar: const AppHeader(title: 'Panduan Siaga'),
       body: Column(
         children: [
           _buildGoBagBanner(context, goBagState, totalGoBag),
@@ -74,115 +75,72 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
     int totalItems,
   ) {
     final checkedCount = goBagState.value?.length ?? 0;
-    final isComplete = checkedCount == totalItems;
 
-    return Container(
-      margin: const EdgeInsets.fromLTRB(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
         AppSpacing.pagePadding,
-        AppSpacing.sm,
+        AppSpacing.base,
         AppSpacing.pagePadding,
         0,
       ),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(
-          color: isComplete ? AppColors.chartGreen : AppColors.accentOrange,
-          width: 1.5,
-        ),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          onTap: () => GoBagDialog.show(context),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: isComplete
-                        ? AppColors.softGreen
-                        : AppColors.accentOrange.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.backpack_rounded,
-                    color: isComplete
-                        ? AppColors.chartGreen
-                        : AppColors.accentOrange,
-                    size: 24,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Tas Siaga Bencana (Go-Bag)',
-                        style: AppTextStyles.label.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        '$checkedCount dari $totalItems perlengkapan darurat siap',
-                        style: AppTextStyles.caption.copyWith(
-                          color: isComplete
-                              ? AppColors.chartGreen
-                              : AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 14,
-                  color: AppColors.textSecondary,
-                ),
-              ],
+      child: AppCard(
+        featured: true,
+        onTap: () => GoBagDialog.show(context),
+        child: Row(
+          children: [
+            const WeroIconDisc(
+              icon: Icons.backpack_outlined,
+              peach: true,
+              size: 44,
+              iconSize: 21,
             ),
-          ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Tas Siaga Bencana (Go-Bag)',
+                    style: AppTextStyles.cardTitle,
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '$checkedCount dari $totalItems perlengkapan darurat siap',
+                    style: AppTextStyles.caption,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.navy,
+              size: 22,
+            ),
+          ],
         ),
       ),
     );
   }
 
   Widget _buildSearchAndFilters() {
-    return Container(
-      color: AppColors.canvasBlue,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.pagePadding,
-        vertical: AppSpacing.sm,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.pagePadding,
+        AppSpacing.md,
+        AppSpacing.pagePadding,
+        AppSpacing.sm,
       ),
       child: Column(
         children: [
-          Container(
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(AppRadius.button),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: TextField(
-              controller: _searchController,
-              style: AppTextStyles.body.copyWith(fontSize: 13),
-              decoration: InputDecoration(
-                hintText: 'Cari panduan (cth: gempa, pendarahan)...',
-                hintStyle: AppTextStyles.caption,
-                prefixIcon: const Icon(
-                  Icons.search,
-                  size: 20,
-                  color: AppColors.textSecondary,
-                ),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
-              ),
-              onChanged: (val) => setState(() => _searchQuery = val.trim()),
-            ),
+          WeroSearchField(
+            controller: _searchController,
+            hintText: 'Cari panduan (cth: gempa, abu, P3K)…',
+            showClear: _searchQuery.isNotEmpty,
+            onClear: () {
+              _searchController.clear();
+              setState(() => _searchQuery = '');
+            },
+            onChanged: (val) => setState(() => _searchQuery = val.trim()),
           ),
           const SizedBox(height: AppSpacing.sm),
           SingleChildScrollView(
@@ -191,19 +149,22 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
               children: _categories.map((c) {
                 final isSelected = _selectedCategory == c.$1;
                 return Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.xs),
+                  padding: const EdgeInsets.only(right: AppSpacing.xs + 2),
                   child: ChoiceChip(
+                    showCheckmark: false,
                     label: Text(
                       c.$2,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: isSelected
-                            ? Colors.white
-                            : AppColors.textPrimary,
+                      style: AppTextStyles.label.copyWith(
+                        fontSize: 13,
+                        color: isSelected ? AppColors.onHero : AppColors.navy,
                       ),
                     ),
                     selected: isSelected,
-                    selectedColor: AppColors.textPrimary,
+                    selectedColor: AppColors.navy,
+                    backgroundColor: AppColors.surface,
+                    side: BorderSide(
+                      color: isSelected ? AppColors.navy : AppColors.line,
+                    ),
                     onSelected: (_) => setState(() => _selectedCategory = c.$1),
                   ),
                 );
@@ -217,18 +178,26 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
 
   Widget _buildGuideList(List<EmergencyGuide> guides) {
     if (guides.isEmpty) {
-      return Center(
-        child: Text(
-          'Tidak ada panduan darurat yang cocok.',
-          style: AppTextStyles.bodySecondary,
+      return const Padding(
+        padding: EdgeInsets.all(AppSpacing.pagePadding),
+        child: AppFeedbackCard(
+          kind: AppFeedbackKind.empty,
+          title: 'Panduan belum ditemukan',
+          message: 'Coba ubah kata kunci pencarian atau pilih kategori lain.',
+          compact: true,
         ),
       );
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.all(AppSpacing.pagePadding),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.pagePadding,
+        AppSpacing.xs,
+        AppSpacing.pagePadding,
+        AppSpacing.xxl,
+      ),
       itemCount: guides.length,
-      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
       itemBuilder: (context, index) {
         final guide = guides[index];
         return GuideCard(

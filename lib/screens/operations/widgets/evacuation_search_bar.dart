@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
-import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_scaffold.dart';
 
 class EvacuationSearchBar extends StatelessWidget {
   const EvacuationSearchBar({
@@ -19,40 +19,23 @@ class EvacuationSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.surface,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.pagePadding,
-        vertical: 8,
+      decoration: const BoxDecoration(
+        color: AppColors.canvas,
+        border: Border(bottom: BorderSide(color: AppColors.line)),
       ),
-      child: Container(
-        height: 40,
-        decoration: BoxDecoration(
-          color: AppColors.canvasBlue,
-          borderRadius: BorderRadius.circular(AppRadius.button),
-        ),
-        child: TextField(
-          controller: controller,
-          style: AppTextStyles.body.copyWith(fontSize: 13),
-          decoration: InputDecoration(
-            hintText: 'Cari nama posko atau jalan...',
-            hintStyle: AppTextStyles.caption,
-            prefixIcon: const Icon(
-              Icons.search,
-              size: 19,
-              color: AppColors.textSecondary,
-            ),
-            suffixIcon: controller.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear_rounded, size: 16),
-                    onPressed: onClear,
-                  )
-                : null,
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(vertical: 9),
-          ),
-          onChanged: onChanged,
-          onSubmitted: onChanged,
-        ),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.pagePadding,
+        AppSpacing.sm,
+        AppSpacing.pagePadding,
+        AppSpacing.sm,
+      ),
+      child: WeroSearchField(
+        controller: controller,
+        hintText: 'Cari nama posko, titik kumpul, atau jalan…',
+        onChanged: onChanged,
+        onSubmitted: onChanged,
+        onClear: onClear,
+        showClear: controller.text.isNotEmpty,
       ),
     );
   }

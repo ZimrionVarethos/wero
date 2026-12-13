@@ -90,21 +90,26 @@ class _AppHeaderState extends ConsumerState<AppHeader>
       builder: (context, _) {
         final bgColor = isSosActive
             ? Color.lerp(
-                AppColors.surfaceWhite,
-                const Color(0xFFFFF0F0),
+                AppColors.surface,
+                const Color(0xFFFFEFEF),
                 _pulseAnimation.value,
               )!
-            : AppColors.surfaceWhite;
+            : AppColors.surface;
 
         final headerDecoration = isSosActive
             ? BoxDecoration(
                 color: bgColor,
                 border: const Border(
-                  bottom: BorderSide(color: AppColors.awas, width: 2.5),
+                  bottom: BorderSide(color: AppColors.awas, width: 2),
                   top: BorderSide(color: AppColors.awas, width: 1.5),
                 ),
               )
-            : BoxDecoration(color: bgColor);
+            : BoxDecoration(
+                color: bgColor,
+                border: const Border(
+                  bottom: BorderSide(color: AppColors.line, width: 1),
+                ),
+              );
 
         return Container(
           decoration: headerDecoration,
@@ -113,15 +118,21 @@ class _AppHeaderState extends ConsumerState<AppHeader>
             elevation: 0,
             scrolledUnderElevation: 0,
             bottom: widget.bottom,
-            titleSpacing: widget.showBackButton ? 0 : AppSpacing.base,
+            titleSpacing: widget.showBackButton ? 0 : AppSpacing.pagePadding,
             title:
                 widget.titleWidget ??
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const AppLogo(height: 26),
+                    const AppLogo(height: 25),
                     if (widget.title != null) ...[
-                      const SizedBox(width: AppSpacing.sm),
+                      const SizedBox(width: 10),
+                      Container(
+                        width: 1,
+                        height: 16,
+                        color: AppColors.line,
+                      ),
+                      const SizedBox(width: 10),
                       Flexible(
                         child: Text(
                           widget.title!,
@@ -137,10 +148,10 @@ class _AppHeaderState extends ConsumerState<AppHeader>
             leading: widget.showBackButton
                 ? IconButton(
                     icon: const Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 20,
+                      Icons.arrow_back_rounded,
+                      size: 21,
                     ),
-                    color: AppColors.primaryNavy,
+                    color: AppColors.navy,
                     tooltip: 'Kembali',
                     onPressed: () {
                       if (Navigator.canPop(context)) {
@@ -179,21 +190,18 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                       ),
                       onPressed: () => SosManageSheet.show(context, activeSos),
                     ),
-
                   IconButton(
-                    icon: const Icon(Icons.history_rounded, size: 22),
-                    color: AppColors.primaryNavy,
+                    icon: const Icon(Icons.history_rounded, size: 21),
+                    color: AppColors.navy,
                     tooltip: 'Riwayat & Peringatan',
                     onPressed: () => _navigateTo(context, AppRoutes.statistics),
                   ),
-
                   IconButton(
-                    icon: const Icon(Icons.map_outlined, size: 22),
-                    color: AppColors.primaryNavy,
-                    tooltip: 'Peta & Titik Evakuasi',
+                    icon: const Icon(Icons.map_outlined, size: 21),
+                    color: AppColors.navy,
+                    tooltip: 'Peta Bantuan',
                     onPressed: () => _navigateTo(context, AppRoutes.evacuation),
                   ),
-
                   Consumer(
                     builder: (context, ref, _) {
                       final activeAlert = ref.watch(
@@ -214,13 +222,13 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                           IconButton(
                             icon: Icon(
                               activeAlert != null
-                                  ? Icons.notifications_active_rounded
-                                  : Icons.notifications_rounded,
-                              size: 24,
+                                  ? Icons.notifications_active_outlined
+                                  : Icons.notifications_outlined,
+                              size: 22,
                             ),
                             color: activeAlert != null
                                 ? AppColors.awas
-                                : AppColors.primaryNavy,
+                                : AppColors.navy,
                             tooltip: 'Log Notifikasi & Siaran',
                             onPressed:
                                 widget.onMenuPressed ??
@@ -236,10 +244,10 @@ class _AppHeaderState extends ConsumerState<AppHeader>
                                 decoration: BoxDecoration(
                                   color: activeAlert != null
                                       ? AppColors.awas
-                                      : AppColors.info,
+                                      : AppColors.orange,
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: AppColors.surfaceWhite,
+                                    color: AppColors.surface,
                                     width: 1.5,
                                   ),
                                 ),

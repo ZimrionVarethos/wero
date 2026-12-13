@@ -1,5 +1,3 @@
-import '../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +8,8 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_scaffold.dart';
+import '../../widgets/cards/app_card.dart';
 import 'widgets/report_post_dialog.dart';
 
 class PostDetailScreen extends ConsumerStatefulWidget {
@@ -37,12 +37,10 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
             onPressed: () => Navigator.of(ctx).pop(false),
             child: const Text('Batal'),
           ),
-          ElevatedButton(
+          FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.chartRed,
-            ),
-            child: const Text('Hapus', style: TextStyle(color: Colors.white)),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.awas),
+            child: const Text('Hapus'),
           ),
         ],
       ),
@@ -68,7 +66,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Gagal: $e'),
-            backgroundColor: AppColors.chartRed,
+            backgroundColor: AppColors.awas,
           ),
         );
       }
@@ -88,9 +86,9 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
     final isAuthor = currentUser?.id == widget.post.authorId;
 
     return AtlasScaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.canvas,
       appBar: AppHeader(
-        title: 'Detail Postingan',
+        title: 'Detail Kabar Warga',
         actions: [
           if (isAuthor)
             IconButton(
@@ -100,16 +98,13 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.delete_outline, color: AppColors.chartRed),
+                  : const Icon(Icons.delete_outline, color: AppColors.awas),
               tooltip: 'Hapus Postingan',
               onPressed: _isDeleting ? null : _confirmDelete,
             )
           else
             IconButton(
-              icon: const Icon(
-                Icons.flag_outlined,
-                color: AppColors.textSecondary,
-              ),
+              icon: const Icon(Icons.flag_outlined, color: AppColors.navy),
               tooltip: 'Laporkan Konten',
               onPressed: _openReportDialog,
             ),
@@ -118,24 +113,22 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.pagePadding),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (widget.post.isPendingReview)
               Container(
                 margin: const EdgeInsets.only(bottom: AppSpacing.md),
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: AppColors.accentOrange.withValues(alpha: 0.12),
+                  color: AppColors.peach,
                   borderRadius: BorderRadius.circular(AppRadius.card),
-                  border: Border.all(
-                    color: AppColors.accentOrange.withValues(alpha: 0.4),
-                  ),
+                  border: Border.all(color: AppColors.navy),
                 ),
                 child: Row(
                   children: [
                     const Icon(
                       Icons.shield_outlined,
-                      color: AppColors.accentOrange,
+                      color: AppColors.orange,
                       size: 20,
                     ),
                     const SizedBox(width: AppSpacing.sm),
@@ -143,31 +136,37 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                       child: Text(
                         'Postingan ini sedang dalam peninjauan moderasi komunitas.',
                         style: AppTextStyles.caption.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w500,
+                          color: AppColors.navy,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-            _buildAuthorHeader(),
-            const SizedBox(height: AppSpacing.md),
-            if (widget.post.title != null && widget.post.title!.isNotEmpty) ...[
-              Text(
-                widget.post.title!,
-                style: AppTextStyles.screenTitle.copyWith(fontSize: 20),
+            AppCard(
+              featured: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildAuthorHeader(),
+                  const SizedBox(height: AppSpacing.base),
+                  if (widget.post.title != null &&
+                      widget.post.title!.isNotEmpty) ...[
+                    Text(widget.post.title!, style: AppTextStyles.display),
+                    const SizedBox(height: AppSpacing.sm),
+                  ],
+                  _buildTags(),
+                  const SizedBox(height: AppSpacing.base),
+                  Text(
+                    widget.post.body,
+                    style: AppTextStyles.body.copyWith(height: 1.6),
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.sm),
-            ],
-            _buildTags(),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              widget.post.body,
-              style: AppTextStyles.body.copyWith(fontSize: 15, height: 1.6),
             ),
             if (widget.post.images.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.base),
               _buildImagesGallery(),
             ],
           ],
@@ -179,17 +178,20 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
   Widget _buildAuthorHeader() {
     return Row(
       children: [
-        CircleAvatar(
-          radius: 20,
-          backgroundColor: AppColors.softBlue,
+        Container(
+          width: 42,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppColors.peach,
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.navy, width: 1.2),
+          ),
           child: Text(
             widget.post.authorName.isNotEmpty
                 ? widget.post.authorName[0].toUpperCase()
                 : 'W',
-            style: AppTextStyles.label.copyWith(
-              color: AppColors.chartBlue,
-              fontSize: 16,
-            ),
+            style: AppTextStyles.screenTitle.copyWith(color: AppColors.orange),
           ),
         ),
         const SizedBox(width: AppSpacing.md),
@@ -197,9 +199,14 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(widget.post.authorName, style: AppTextStyles.label),
               Text(
-                '${widget.post.createdAt.day}/${widget.post.createdAt.month}/${widget.post.createdAt.year} • ${widget.post.regionName ?? "Indonesia"}',
+                widget.post.authorName,
+                style: AppTextStyles.label.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                '${widget.post.createdAt.day}/${widget.post.createdAt.month}/${widget.post.createdAt.year} · ${widget.post.regionName ?? "Indonesia"}',
                 style: AppTextStyles.caption,
               ),
             ],
@@ -215,19 +222,24 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
       runSpacing: AppSpacing.xs,
       children: [
         if (widget.post.categoryName != null)
-          Chip(
-            label: Text(
-              widget.post.categoryName!,
-              style: const TextStyle(fontSize: 11),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppColors.peach,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.navy),
             ),
-            backgroundColor: AppColors.canvasBlue,
-            side: BorderSide.none,
+            child: Text(widget.post.categoryName!, style: AppTextStyles.badge),
           ),
         ...widget.post.hazardTags.map(
-          (t) => Chip(
-            label: Text('#${t.name}', style: const TextStyle(fontSize: 11)),
-            backgroundColor: AppColors.softGreen,
-            side: BorderSide.none,
+          (t) => Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppColors.canvas,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.line),
+            ),
+            child: Text('#${t.name}', style: AppTextStyles.caption),
           ),
         ),
       ],
@@ -241,19 +253,20 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
         if (img.signedUrl == null) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.card),
+          child: Container(
+            decoration: AtlasSurfaces.card(),
+            clipBehavior: Clip.antiAlias,
             child: Image.network(
               img.signedUrl!,
               fit: BoxFit.cover,
               width: double.infinity,
               errorBuilder: (_, _, _) => Container(
                 height: 180,
-                color: AppColors.canvasBlue,
+                color: AppColors.canvas,
                 child: const Center(
                   child: Icon(
                     Icons.broken_image_outlined,
-                    color: AppColors.textSecondary,
+                    color: AppColors.muted,
                   ),
                 ),
               ),

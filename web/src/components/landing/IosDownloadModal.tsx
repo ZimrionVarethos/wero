@@ -2,13 +2,22 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Apple, Download, ExternalLink, HelpCircle, Smartphone, X } from "lucide-react";
+import {
+  Apple,
+  Download,
+  ExternalLink,
+  HelpCircle,
+  Smartphone,
+  X,
+} from "lucide-react";
 
 interface IosDownloadModalProps {
   className?: string;
 }
 
-export default function IosDownloadModal({ className = "" }: IosDownloadModalProps) {
+export default function IosDownloadModal({
+  className = "",
+}: IosDownloadModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -28,141 +37,140 @@ export default function IosDownloadModal({ className = "" }: IosDownloadModalPro
     };
   }, [isOpen]);
 
-  const modalContent = isOpen && mounted ? (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
-      onClick={() => setIsOpen(false)}
-    >
+  const modalContent =
+    isOpen && mounted ? (
       <div
-        className="relative mx-auto w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-border-neutral text-left animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col my-auto"
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#071B2B]/75 p-4 backdrop-blur-sm"
+        onClick={() => setIsOpen(false)}
       >
-        {                                       }
-        <button
-          type="button"
-          onClick={() => setIsOpen(false)}
-          aria-label="Tutup jendela"
-          className="absolute top-5 right-5 grid size-9 place-items-center rounded-full text-muted hover:bg-zinc-100 hover:text-navy transition-colors"
+        <div
+          className="relative my-auto flex max-h-[90vh] w-full max-w-lg flex-col rounded-[20px] border-[1.5px] border-navy bg-surface p-5 text-left shadow-[0_4px_0_#10263D] sm:p-7"
+          onClick={(e) => e.stopPropagation()}
         >
-          <X className="size-5" />
-        </button>
-
-        {                  }
-        <div className="flex items-center gap-3.5 shrink-0 pr-8">
-          <div className="grid size-12 place-items-center rounded-2xl bg-black text-white shadow-md">
-            <Apple className="size-6 fill-current" />
-          </div>
-          <div>
-            <h3 className="text-xl font-black tracking-tight text-navy">
-              Unduh Wero untuk iOS
-            </h3>
-            <p className="text-xs font-semibold text-muted">
-              Kompatibel dengan iPhone & iPad (iOS 15+)
-            </p>
-          </div>
-        </div>
-
-        {                                                    }
-        <div className="mt-6 space-y-3.5 overflow-y-auto pr-1">
-          {                                                   }
-          <div className="rounded-2xl border border-border-neutral bg-[#FBFBFA] p-4 transition-colors hover:border-black/30">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-black text-white">
-                <Download className="size-4" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-sm font-bold text-navy">
-                  1. Unduh Paket Aplikasi (.ipa)
-                </h4>
-                <p className="mt-1 text-xs text-muted leading-relaxed">
-                  Unduh file rilis <code className="rounded bg-zinc-200 px-1 py-0.5 text-[11px] text-zinc-800">Wero-iOS-unsigned.ipa</code> dari GitHub Actions CI/CD runner.
-                </p>
-                <a
-                  href="https://github.com/ZimrionVarethos/wero/actions"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
-                >
-                  Buka Rilis Build GitHub Actions <ExternalLink className="size-3" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {                                    }
-          <div className="rounded-2xl border border-border-neutral bg-[#FBFBFA] p-4 transition-colors hover:border-black/30">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-navy text-white">
-                <Smartphone className="size-4" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-sm font-bold text-navy">
-                  2. Pasang via Sideloadly / AltStore
-                </h4>
-                <p className="mt-1 text-xs text-muted leading-relaxed">
-                  Tanpa jailbreak! Cukup buka <strong>Sideloadly</strong> di PC/Mac, masukkan Apple ID gratis Anda, dan install file IPA ke iPhone Anda.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {                                                    }
-          <div className="rounded-2xl border border-border-neutral bg-[#FBFBFA] p-4 transition-colors hover:border-black/30">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-accent text-white">
-                <HelpCircle className="size-4" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-sm font-bold text-navy">
-                  3. Jalankan Langsung via Safari (PWA)
-                </h4>
-                <p className="mt-1 text-xs text-muted leading-relaxed">
-                  Di Safari iPhone: Tekan tombol <strong>Share</strong> (ikon kotak dengan panah ke atas) &gt; pilih <strong>&quot;Tambahkan ke Layar Utama&quot;</strong> untuk aplikasi instan tanpa instalasi IPA.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {                          }
-        <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 shrink-0 pt-2 border-t border-border-neutral/60">
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-border-neutral text-sm font-semibold text-muted hover:bg-zinc-100 transition-colors"
+            aria-label="Tutup jendela"
+            className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-line bg-canvas text-navy transition-colors hover:border-navy hover:bg-peach"
           >
-            Tutup
+            <X className="size-4" />
           </button>
-          <a
-            href="https://github.com/ZimrionVarethos/wero/actions"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-black px-5 py-2.5 text-sm font-bold text-white hover:bg-zinc-800 transition-colors shadow-sm"
-          >
-            <Apple className="size-4 fill-current" />
-            <span>Unduh File IPA</span>
-          </a>
+
+          <div className="flex shrink-0 items-center gap-3.5 pr-10">
+            <div className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-navy bg-peach text-orange">
+              <Apple className="size-5 fill-current" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold tracking-tight text-navy sm:text-xl">
+                Pasang Wero di iOS
+              </h3>
+              <p className="text-xs font-medium text-muted">
+                Kompatibel dengan iPhone &amp; iPad (iOS 15+)
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 space-y-3 overflow-y-auto pr-1">
+            <div className="rounded-[20px] border border-line bg-canvas p-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-navy bg-peach text-orange">
+                  <Download className="size-4" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-sm font-bold text-navy">
+                    1. Unduh Paket Aplikasi (.ipa)
+                  </h4>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    Unduh berkas{" "}
+                    <code className="rounded bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-navy border border-line">
+                      Wero-iOS-unsigned.ipa
+                    </code>{" "}
+                    dari rilis build GitHub Actions.
+                  </p>
+                  <a
+                    href="https://github.com/ZimrionVarethos/wero/actions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-orange hover:underline"
+                  >
+                    Buka Rilis GitHub Actions{" "}
+                    <ExternalLink className="size-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[20px] border border-line bg-canvas p-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-navy bg-surface text-navy">
+                  <Smartphone className="size-4" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-sm font-bold text-navy">
+                    2. Pasang via Sideloadly / AltStore
+                  </h4>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    Buka <strong>Sideloadly</strong> di PC/Mac, gunakan Apple ID
+                    Anda, lalu pasang berkas IPA ke iPhone tanpa jailbreak.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[20px] border border-line bg-canvas p-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-navy bg-peach text-orange">
+                  <HelpCircle className="size-4" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-sm font-bold text-navy">
+                    3. Jalankan Instan via Safari (PWA)
+                  </h4>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    Di Safari iPhone: tekan tombol <strong>Bagikan</strong> lalu
+                    pilih <strong>&quot;Tambahkan ke Layar Utama&quot;</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex shrink-0 flex-col-reverse items-center justify-end gap-2.5 border-t border-line pt-4 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="min-h-[46px] w-full rounded-full border border-navy bg-surface px-5 text-sm font-semibold text-navy transition-colors hover:bg-canvas sm:w-auto"
+            >
+              Tutup
+            </button>
+            <a
+              href="https://github.com/ZimrionVarethos/wero/actions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white shadow-[0_2px_0_#071B2B] transition-colors hover:bg-[#173554] sm:w-auto"
+            >
+              <Apple className="size-4 fill-current" />
+              <span>Unduh File IPA</span>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  ) : null;
+    ) : null;
 
   return (
     <>
-      {                                                  }
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-black hover:bg-zinc-800 text-white px-3.5 sm:px-4 text-sm font-semibold shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${className}`}
+        className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-navy bg-surface px-5 text-[15px] font-semibold text-navy transition-colors hover:bg-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${className}`}
         aria-label="Unduh Wero untuk perangkat Apple iOS"
       >
-        <Apple className="size-4.5 fill-current" aria-hidden />
-        <span>Unduh iOS</span>
+        <Apple className="size-4 fill-current" aria-hidden />
+        <span>Pasang di iOS</span>
       </button>
 
-      {                                                                              }
       {modalContent ? createPortal(modalContent, document.body) : null}
     </>
   );

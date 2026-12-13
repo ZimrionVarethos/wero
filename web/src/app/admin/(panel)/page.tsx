@@ -14,7 +14,7 @@ function Stat({ label, value, detail, emphasis, href }: { label: string; value: 
   return (
     <Link
       href={href}
-      className={`group rounded-xl border bg-white p-5 transition-colors hover:border-navy ${emphasis ? 'border-awas/40 ring-1 ring-awas/20' : 'border-border-neutral'}`}
+      className={`group rounded-[20px] border bg-surface p-5 transition-all hover:border-navy hover:shadow-[0_2px_0_#10263D] ${emphasis ? 'border-awas/50 ring-1 ring-awas/20' : 'border-line'}`}
     >
       <p className="text-sm font-semibold text-muted">{label}</p>
       <p className={`mt-2 text-3xl font-extrabold tabular-nums tracking-tight ${emphasis ? 'text-awas' : 'text-navy'}`}>{value}</p>

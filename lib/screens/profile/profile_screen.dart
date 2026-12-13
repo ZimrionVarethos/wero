@@ -1,6 +1,3 @@
-import '../../widgets/cards/app_card.dart';
-import '../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +14,9 @@ import '../../theme/app_text_styles.dart';
 import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_feedback.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_primary_button.dart';
+import '../../widgets/atlas_scaffold.dart';
+import '../../widgets/cards/app_card.dart';
 import 'widgets/profile_edit_dialogs.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -90,25 +90,47 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final regionsAsync = ref.watch(regionsListProvider);
 
     return AtlasScaffold(
-      backgroundColor: AppColors.backgroundCream,
-      appBar: AppHeader(showBackButton: context.canPop()),
+      backgroundColor: AppColors.canvas,
+      appBar: AppHeader(
+        title: 'Profil Warga',
+        showBackButton: context.canPop(),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.pagePadding),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.pagePadding,
+          AppSpacing.base,
+          AppSpacing.pagePadding,
+          96,
+        ),
         children: [
           AppCard(
+            featured: true,
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               children: [
-                Center(
-                  child: CircleAvatar(
-                    radius: 40,
-                    backgroundColor: const Color(0xFFFFE4D2),
-                    child: Text(
-                      (user?.email != null && user!.email!.isNotEmpty)
-                          ? user.email![0].toUpperCase()
-                          : 'U',
-                      style: AppTextStyles.displayEmphasis.copyWith(
-                        fontSize: 32,
+                Container(
+                  width: 78,
+                  height: 78,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.peach,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.navy, width: 1.5),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: AppColors.navy,
+                        offset: Offset(0, 2),
+                        blurRadius: 0,
                       ),
+                    ],
+                  ),
+                  child: Text(
+                    (user?.email != null && user!.email!.isNotEmpty)
+                        ? user.email![0].toUpperCase()
+                        : 'W',
+                    style: AppTextStyles.display.copyWith(
+                      fontSize: 30,
+                      color: AppColors.orange,
                     ),
                   ),
                 ),
@@ -121,14 +143,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         children: [
                           Flexible(
                             child: Text(
-                              p?.displayName ?? 'Pengguna',
+                              p?.displayName ?? 'Warga Wero',
                               style: AppTextStyles.screenTitle,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.edit_outlined, size: 18),
+                            tooltip: 'Ubah nama tampilan',
+                            icon: const Icon(
+                              Icons.edit_outlined,
+                              size: 18,
+                              color: AppColors.navy,
+                            ),
                             onPressed: () => _editDisplayName(p),
                           ),
                         ],
@@ -157,15 +184,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          const Divider(color: AppColors.border),
-          const SizedBox(height: AppSpacing.md),
           Text('Wilayah Default Siaga', style: AppTextStyles.sectionTitle),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Digunakan untuk memfilter informasi bencana dan feed komunitas lokal Anda.',
+            'Digunakan untuk menyaring kabar bencana serta laporan komunitas lokal.',
             style: AppTextStyles.caption,
           ),
-          const SizedBox(height: AppSpacing.base),
+          const SizedBox(height: AppSpacing.md),
           regionsAsync.when(
             data: (regions) {
               final p = profileAsync.asData?.value;
@@ -173,25 +198,41 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   regions.where((r) => r.id == p?.regionId).firstOrNull?.name ??
                   p?.regionName ??
                   'Belum memilih wilayah';
-              return ListTile(
-                tileColor: AppColors.surfaceWhite,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.card),
-                  side: const BorderSide(color: AppColors.border),
-                ),
-                leading: const Icon(
-                  Icons.location_on_outlined,
-                  color: AppColors.chartBlue,
-                ),
-                title: Text(selectedName, style: AppTextStyles.label),
-                trailing: _isSaving
-                    ? const SizedBox(
+              return AppCard(
+                onTap: user != null ? () => _changeRegion(regions, p) : null,
+                child: Row(
+                  children: [
+                    const WeroIconDisc(
+                      icon: Icons.place_outlined,
+                      peach: true,
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(selectedName, style: AppTextStyles.cardTitle),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Ketuk untuk mengganti kabupaten/kota',
+                            style: AppTextStyles.caption,
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_isSaving)
+                      const SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.chevron_right_rounded),
-                onTap: user != null ? () => _changeRegion(regions, p) : null,
+                    else
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.navy,
+                      ),
+                  ],
+                ),
               );
             },
             loading: () => const AppFeedbackCard(
@@ -208,58 +249,57 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               compact: true,
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.xl),
           Text('Keselamatan Keluarga', style: AppTextStyles.sectionTitle),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Kelola kontak darurat keluarga Anda dan lakukan check-in keselamatan bencana.',
+            'Kelola kontak darurat keluarga dan nomor layanan darurat resmi.',
             style: AppTextStyles.caption,
           ),
-          const SizedBox(height: AppSpacing.base),
-          ListTile(
-            tileColor: AppColors.surfaceWhite,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              side: const BorderSide(color: AppColors.border),
-            ),
-            leading: const Icon(
-              Icons.family_restroom_rounded,
-              color: AppColors.chartGreen,
-            ),
-            title: Text(
-              'Kerabat Siaga & Family Check-in',
-              style: AppTextStyles.label,
-            ),
-            subtitle: const Text(
-              'Kontak Darurat, Status Keselamatan & Hotline',
-              style: TextStyle(fontSize: 11),
-            ),
-            trailing: const Icon(Icons.chevron_right_rounded),
+          const SizedBox(height: AppSpacing.md),
+          AppCard(
             onTap: () => context.push(AppRoutes.family),
+            child: Row(
+              children: [
+                const WeroIconDisc(
+                  icon: Icons.family_restroom_rounded,
+                  peach: false,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Kerabat Siaga', style: AppTextStyles.cardTitle),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Kontak darurat keluarga & hotline resmi',
+                        style: AppTextStyles.caption,
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: AppColors.navy,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xl),
           if (user == null)
-            ElevatedButton(
+            AtlasPrimaryButton(
+              label: 'Masuk / Daftar Akun',
               onPressed: () => context.push('/login'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.textPrimary,
-                foregroundColor: AppColors.surface,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: const Text('Masuk / Daftar Akun'),
             )
           else
-            OutlinedButton(
+            WeroSecondaryButton(
+              label: 'Keluar dari Akun',
+              icon: Icons.logout_rounded,
               onPressed: () async {
                 await ref.read(authServiceProvider).signOut();
                 ref.invalidate(userProfileProvider);
               },
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.chartRed,
-                side: const BorderSide(color: AppColors.chartRed),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: const Text('Keluar dari Akun'),
             ),
         ],
       ),

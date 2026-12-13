@@ -198,7 +198,7 @@ export default function MagmaMonitor({
           <button
             type="button"
             onClick={refreshAll}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-navy bg-surface px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-navy bg-surface px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <RefreshCw
               className={`size-4 ${loadingCatalog || loadingReports ? "animate-spin" : ""}`}
@@ -287,7 +287,7 @@ export default function MagmaMonitor({
                   <option value="">Pilih gunung pantauan</option>
                   {catalog.data.map((item) => (
                     <option key={item.code} value={item.code}>
-                      {item.name} ({item.province}) · {item.activityLabel}
+                      {item.name} · {item.activityLabel}
                     </option>
                   ))}
                 </select>

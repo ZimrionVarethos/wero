@@ -4,6 +4,7 @@ import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/cards/app_card.dart';
 import 'bmkg_alert_detail_sheet.dart';
 
 class ExecutiveAlertCard extends StatelessWidget {
@@ -15,10 +16,9 @@ class ExecutiveAlertCard extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.card),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => BmkgAlertDetailSheet(quake: quake),
     );
@@ -26,135 +26,96 @@ class ExecutiveAlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          onTap: () => _openDetail(context),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3.5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: quake.severityColor,
-                        borderRadius: BorderRadius.circular(AppRadius.chip),
-                      ),
-                      child: Text(
-                        quake.formattedMagnitude,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: quake.severityColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(AppRadius.chip),
-                        ),
-                        child: Text(
-                          'BMKG • ${quake.severity}',
-                          style: TextStyle(
-                            color: quake.severityColor,
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      quake.jam,
-                      style: AppTextStyles.caption.copyWith(fontSize: 11),
-                    ),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      size: 18,
-                      color: AppColors.textSecondary,
-                    ),
-                  ],
+    return AppCard(
+      featured: true,
+      onTap: () => _openDetail(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
                 ),
-                const SizedBox(height: AppSpacing.sm),
-
-                Text(
-                  quake.wilayah,
-                  style: AppTextStyles.label.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    height: 1.3,
+                decoration: BoxDecoration(
+                  color: quake.severityColor,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  quake.formattedMagnitude,
+                  style: AppTextStyles.badge.copyWith(color: AppColors.onHero),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs + 2),
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.peach,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: AppColors.navy),
+                  ),
+                  child: Text(
+                    'BMKG · ${quake.severity}',
+                    style: AppTextStyles.badge.copyWith(fontSize: 11),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(height: 8),
-
-                Row(
-                  children: [
-                    Icon(
-                      quake.isTsunamiPotential
-                          ? Icons.warning_rounded
-                          : Icons.check_circle_outline_rounded,
-                      size: 14,
-                      color: quake.isTsunamiPotential
-                          ? AppColors.chartRed
-                          : AppColors.chartGreen,
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(
-                        quake.potensi,
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: quake.isTsunamiPotential
-                              ? AppColors.chartRed
-                              : AppColors.chartGreen,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      'Kedalaman ${quake.kedalaman}',
-                      style: AppTextStyles.caption.copyWith(fontSize: 11),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ],
-            ),
+              ),
+              const Spacer(),
+              Text(quake.jam, style: AppTextStyles.caption),
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: AppColors.navy,
+              ),
+            ],
           ),
-        ),
+          const SizedBox(height: AppSpacing.md),
+          Text(quake.wilayah, style: AppTextStyles.cardTitle),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(
+                quake.isTsunamiPotential
+                    ? Icons.warning_amber_rounded
+                    : Icons.check_circle_outline_rounded,
+                size: 16,
+                color: quake.isTsunamiPotential
+                    ? AppColors.awas
+                    : AppColors.aman,
+              ),
+              const SizedBox(width: 5),
+              Expanded(
+                child: Text(
+                  quake.potensi,
+                  style: AppTextStyles.caption.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: quake.isTsunamiPotential
+                        ? AppColors.awas
+                        : AppColors.aman,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Text(
+                'Kedalaman ${quake.kedalaman}',
+                style: AppTextStyles.caption,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

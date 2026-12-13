@@ -1,5 +1,3 @@
-import '../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,8 +6,10 @@ import '../models/bmkg_quake.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
-import '../widgets/app_header.dart';
 import '../widgets/app_feedback.dart';
+import '../widgets/app_header.dart';
+import '../widgets/atlas_scaffold.dart';
+import '../widgets/atlas_section_hero.dart';
 import 'operations/widgets/bmkg_alert_detail_sheet.dart';
 import 'operations/widgets/disaster_history_tile.dart';
 import 'operations/widgets/disaster_summary_tiles.dart';
@@ -32,10 +32,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.card),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => BmkgAlertDetailSheet(quake: quake),
     );
@@ -47,36 +46,40 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     final recentQuakesAsync = ref.watch(recentBmkgQuakesProvider);
 
     return AtlasScaffold(
-      backgroundColor: AppColors.backgroundCream,
-      appBar: AppHeader(showBackButton: Navigator.canPop(context)),
+      backgroundColor: AppColors.canvas,
+      appBar: AppHeader(
+        title: 'Riwayat Gempa · BMKG',
+        showBackButton: Navigator.canPop(context),
+      ),
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(latestBmkgQuakeProvider);
           ref.invalidate(recentBmkgQuakesProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.pagePadding,
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.pagePadding,
+            AppSpacing.base,
+            AppSpacing.pagePadding,
+            AppSpacing.xxl,
           ),
           children: [
-            const SizedBox(height: AppSpacing.xs),
-            _buildHeader(),
-            const SizedBox(height: AppSpacing.base),
-
-            latestQuakeAsync.maybeWhen(
-              data: (quake) => DisasterSummaryTiles(quake: quake),
-              orElse: () => const SizedBox.shrink(),
+            const AtlasSectionHero(
+              eyebrow: 'Sumber kegempaan · BMKG TEWS',
+              title: 'Catatan gempa\ndan peringatan.',
+              description:
+                  'Informasi gempa ditampilkan dari BMKG dan terpisah dari level aktivitas gunung api PVMBG.',
+              icon: Icons.waves_outlined,
             ),
             const SizedBox(height: AppSpacing.base),
-
             latestQuakeAsync.maybeWhen(
               data: (quake) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Peringatan Dini Aktif',
-                    style: AppTextStyles.sectionTitle,
-                  ),
+                  DisasterSummaryTiles(quake: quake),
+                  const SizedBox(height: AppSpacing.lg),
+                  Text('Gempa Terbaru', style: AppTextStyles.sectionTitle),
                   const SizedBox(height: AppSpacing.sm),
                   ExecutiveAlertCard(quake: quake),
                   const SizedBox(height: AppSpacing.lg),
@@ -84,23 +87,37 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
               ),
               orElse: () => const SizedBox.shrink(),
             ),
-
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Riwayat Gempa Terkini',
-                  style: AppTextStyles.sectionTitle,
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: _buildFilterChips(),
-                ),
-              ],
-            ),
+            Text('Riwayat Gempa Terkini', style: AppTextStyles.sectionTitle),
             const SizedBox(height: AppSpacing.sm),
-
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: _filterOptions.map((f) {
+                  final isSelected = _selectedFilter == f;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: AppSpacing.xs + 2),
+                    child: ChoiceChip(
+                      showCheckmark: false,
+                      label: Text(
+                        f,
+                        style: AppTextStyles.label.copyWith(
+                          fontSize: 13,
+                          color: isSelected ? AppColors.onHero : AppColors.navy,
+                        ),
+                      ),
+                      selected: isSelected,
+                      selectedColor: AppColors.navy,
+                      backgroundColor: AppColors.surface,
+                      side: BorderSide(
+                        color: isSelected ? AppColors.navy : AppColors.line,
+                      ),
+                      onSelected: (_) => setState(() => _selectedFilter = f),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
             recentQuakesAsync.when(
               data: (quakes) {
                 final filtered = quakes.where((q) {
@@ -112,26 +129,23 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                 }).toList();
 
                 if (filtered.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppSpacing.xl,
-                    ),
-                    child: Center(
-                      child: Text(
-                        'Tidak ada gempa pada kategori ini',
-                        style: AppTextStyles.caption,
-                      ),
-                    ),
+                  return const AppFeedbackCard(
+                    kind: AppFeedbackKind.empty,
+                    title: 'Belum ada gempa di kategori ini',
+                    message: 'Ubah filter kategori untuk melihat catatan lain.',
+                    compact: true,
                   );
                 }
 
                 return Column(
-                  children: filtered.map((quake) {
-                    return DisasterHistoryTile(
-                      quake: quake,
-                      onTap: () => _openDetail(context, quake),
-                    );
-                  }).toList(),
+                  children: filtered
+                      .map(
+                        (quake) => DisasterHistoryTile(
+                          quake: quake,
+                          onTap: () => _openDetail(context, quake),
+                        ),
+                      )
+                      .toList(),
                 );
               },
               loading: () => const AppFeedbackCard(
@@ -148,56 +162,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                 compact: true,
               ),
             ),
-            const SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Riwayat & Peringatan', style: AppTextStyles.screenTitle),
-        const SizedBox(height: 2),
-        Text(
-          'Feed resmi BMKG TEWS & catatan aktivitas kegempaan',
-          style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFilterChips() {
-    return Row(
-      children: _filterOptions.map((f) {
-        final isSelected = _selectedFilter == f;
-        return Padding(
-          padding: const EdgeInsets.only(left: 4.0),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(AppRadius.chip),
-            onTap: () => setState(() => _selectedFilter = f),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.textPrimary
-                    : AppColors.canvasBlue,
-                borderRadius: BorderRadius.circular(AppRadius.chip),
-              ),
-              child: Text(
-                f,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: isSelected ? Colors.white : AppColors.textSecondary,
-                ),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }

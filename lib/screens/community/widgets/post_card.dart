@@ -1,11 +1,10 @@
-import '../../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 
 import '../../../models/community_post.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_scaffold.dart';
 import 'post_thumbnail.dart';
 
 class PostCard extends StatelessWidget {
@@ -47,7 +46,7 @@ class PostCard extends StatelessWidget {
     final firstImage = post.images.isNotEmpty ? post.images.first : null;
 
     return Container(
-      decoration: AtlasSurfaces.card(),
+      decoration: AtlasSurfaces.card(interactive: true),
       clipBehavior: Clip.antiAlias,
       child: Material(
         color: Colors.transparent,
@@ -61,43 +60,45 @@ class PostCard extends StatelessWidget {
                 imageUrl: firstImage?.signedUrl,
                 hasHazard: post.hazardTags.isNotEmpty,
               ),
-              _buildCardContent(),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.base),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _displayTitle,
+                            style: AppTextStyles.cardTitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: AppColors.navy,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    const Divider(
+                      height: 1,
+                      thickness: 1,
+                      color: AppColors.line,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    _buildMetadataRow(),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildCardContent() {
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.base),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            _displayTitle,
-            style: AppTextStyles.label.copyWith(
-              fontSize: 14.5,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primaryNavy,
-              height: 1.35,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-
-          const Divider(
-            height: 1,
-            thickness: 0.8,
-            color: AppColors.borderNeutral,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-
-          _buildMetadataRow(),
-        ],
       ),
     );
   }
@@ -112,31 +113,28 @@ class PostCard extends StatelessWidget {
                 Flexible(
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
+                      horizontal: 10,
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.canvasBlue,
-                      borderRadius: BorderRadius.circular(AppRadius.chip),
+                      color: AppColors.peach,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: AppColors.navy),
                     ),
                     child: Text(
                       post.categoryName!,
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.chartBlue,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 11,
-                      ),
+                      style: AppTextStyles.badge.copyWith(fontSize: 11),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: AppSpacing.sm),
               ],
               Flexible(
                 child: Text(
                   _formatDate(post.createdAt),
-                  style: AppTextStyles.caption.copyWith(fontSize: 11),
+                  style: AppTextStyles.caption.copyWith(fontSize: 12),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -144,38 +142,38 @@ class PostCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.xs),
-
         if (post.isCached)
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: AppColors.canvasBlue,
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.canvas,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.line),
             ),
             child: Text(
               'Tersimpan',
               style: AppTextStyles.caption.copyWith(
-                fontSize: 10,
-                color: AppColors.chartBlue,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
               ),
             ),
           )
         else
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 120),
+            constraints: const BoxConstraints(maxWidth: 128),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
                   Icons.location_on_outlined,
-                  size: 13,
-                  color: AppColors.textSecondary,
+                  size: 14,
+                  color: AppColors.muted,
                 ),
                 const SizedBox(width: 2),
                 Flexible(
                   child: Text(
                     post.regionName ?? 'Indonesia',
-                    style: AppTextStyles.caption.copyWith(fontSize: 11),
+                    style: AppTextStyles.caption.copyWith(fontSize: 12),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

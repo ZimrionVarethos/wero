@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   CheckCircle2,
@@ -13,7 +13,7 @@ import {
   UserRoundCheck,
   X,
   type LucideIcon,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   useEffect,
   useId,
@@ -24,22 +24,30 @@ import {
   type ReactNode,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
-} from 'react';
-import { SOS_STATUS_LABEL } from '@/lib/admin/format';
-import type { Severity, SosStatus } from '@/lib/admin/types';
+} from "react";
+import { SOS_STATUS_LABEL } from "@/lib/admin/format";
+import type { Severity, SosStatus } from "@/lib/admin/types";
 
-export const SEVERITY_STYLE: Record<Severity, { className: string; Icon: LucideIcon }> = {
-  AWAS: { className: 'bg-awas text-white', Icon: OctagonAlert },
-  SIAGA: { className: 'bg-siaga text-white', Icon: TriangleAlert },
-  WASPADA: { className: 'bg-waspada text-[#1A1D21]', Icon: CircleAlert },
-  AMAN: { className: 'bg-aman text-white', Icon: ShieldCheck },
-  INFO: { className: 'bg-info text-white', Icon: Info },
+export const SEVERITY_STYLE: Record<
+  Severity,
+  { className: string; Icon: LucideIcon }
+> = {
+  AWAS: { className: "bg-awas text-white", Icon: OctagonAlert },
+  SIAGA: { className: "bg-siaga text-white", Icon: TriangleAlert },
+  WASPADA: {
+    className: "bg-[#FFF8E1] text-[#8D5300] border border-[#B26A00]/40",
+    Icon: CircleAlert,
+  },
+  AMAN: { className: "bg-aman text-white", Icon: ShieldCheck },
+  INFO: { className: "bg-info text-white", Icon: Info },
 };
 
 export function SeverityBadge({ level }: { level: Severity }) {
   const s = SEVERITY_STYLE[level] ?? SEVERITY_STYLE.INFO;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold tracking-wide ${s.className}`}>
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide ${s.className}`}
+    >
       <s.Icon className="size-3.5" aria-hidden />
       {level}
     </span>
@@ -47,98 +55,178 @@ export function SeverityBadge({ level }: { level: Severity }) {
 }
 
 const SOS_STYLE: Record<SosStatus, { className: string; Icon: LucideIcon }> = {
-  ACTIVE: { className: 'bg-awas/10 text-awas ring-awas/30', Icon: Siren },
-  CLAIMED: { className: 'bg-info/10 text-info ring-info/30', Icon: UserRoundCheck },
-  RESOLVED: { className: 'bg-aman/10 text-aman ring-aman/30', Icon: CheckCircle2 },
-  CANCELLED: { className: 'bg-[#5F6B76]/10 text-muted ring-[#5F6B76]/25', Icon: CircleDashed },
-  EXPIRED: { className: 'bg-[#5F6B76]/10 text-muted ring-[#5F6B76]/25', Icon: CircleDashed },
+  ACTIVE: { className: "bg-awas/10 text-awas ring-awas/30", Icon: Siren },
+  CLAIMED: {
+    className: "bg-info/10 text-info ring-info/30",
+    Icon: UserRoundCheck,
+  },
+  RESOLVED: {
+    className: "bg-aman/10 text-aman ring-aman/30",
+    Icon: CheckCircle2,
+  },
+  CANCELLED: {
+    className: "bg-canvas text-muted ring-line",
+    Icon: CircleDashed,
+  },
+  EXPIRED: {
+    className: "bg-canvas text-muted ring-line",
+    Icon: CircleDashed,
+  },
 };
 
 export function SosStatusPill({ status }: { status: SosStatus }) {
   const s = SOS_STYLE[status];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${s.className}`}>
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${s.className}`}
+    >
       <s.Icon className="size-3.5" aria-hidden />
       {SOS_STATUS_LABEL[status]}
     </span>
   );
 }
 
-export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy">{title}</h1>
-        {description ? <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p> : null}
+        <h1 className="text-2xl font-bold tracking-tight text-navy">{title}</h1>
+        {description ? (
+          <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p>
+        ) : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? (
+        <div className="flex flex-wrap items-center gap-2">{actions}</div>
+      ) : null}
     </div>
   );
 }
 
-export function Card({ children, className = '', as: Tag = 'section' }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'aside' }) {
-  return <Tag className={`rounded-xl border border-border-neutral bg-white ${className}`}>{children}</Tag>;
+export function Card({
+  children,
+  className = "",
+  as: Tag = "section",
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "section" | "div" | "aside";
+}) {
+  return (
+    <Tag
+      className={`rounded-[20px] border border-line bg-surface shadow-[0_2px_0_rgba(16,38,61,0.08)] ${className}`}
+    >
+      {children}
+    </Tag>
+  );
 }
 
-export function CardHeader({ title, actions, description }: { title: string; actions?: ReactNode; description?: string }) {
+export function CardHeader({
+  title,
+  actions,
+  description,
+}: {
+  title: string;
+  actions?: ReactNode;
+  description?: string;
+}) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-neutral px-5 py-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
       <div>
-        <h2 className="text-base font-bold text-navy">{title}</h2>
-        {description ? <p className="mt-0.5 text-xs text-muted">{description}</p> : null}
+        <h2 className="text-[17px] font-bold text-navy">{title}</h2>
+        {description ? (
+          <p className="mt-0.5 text-xs text-muted">{description}</p>
+        ) : null}
       </div>
       {actions}
     </div>
   );
 }
 
-type Variant = 'primary' | 'accent' | 'secondary' | 'danger' | 'ghost';
+type Variant = "primary" | "accent" | "secondary" | "danger" | "ghost";
 
 const VARIANT: Record<Variant, string> = {
-  primary: 'bg-navy text-white hover:bg-[#1c3556]',
-
-  accent: 'bg-accent text-white hover:bg-[#cf4f0a]',
-  secondary: 'bg-white text-navy border border-border-neutral hover:border-navy',
-  danger: 'bg-white text-awas border border-awas/50 hover:bg-awas/5',
-  ghost: 'text-navy hover:bg-navy/5',
+  primary:
+    "bg-navy text-white border border-navy shadow-[0_2px_0_#071B2B] hover:bg-[#173554]",
+  accent:
+    "bg-peach text-navy border-[1.5px] border-navy shadow-[0_2px_0_#10263D] hover:bg-[#ffd4b8]",
+  secondary:
+    "bg-surface text-navy border border-navy hover:bg-canvas",
+  danger:
+    "bg-surface text-awas border border-awas/65 hover:bg-awas/5",
+  ghost: "text-navy hover:bg-navy/5",
 };
 
 export function Button({
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   loading = false,
   icon: Icon,
-  className = '',
+  className = "",
   children,
   disabled,
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'sm' | 'md'; loading?: boolean; icon?: LucideIcon }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: Variant;
+  size?: "sm" | "md";
+  loading?: boolean;
+  icon?: LucideIcon;
+}) {
   return (
     <button
       {...rest}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-55 ${
-        size === 'sm' ? 'min-h-10 px-3 text-sm' : 'min-h-12 px-4 text-sm'
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-55 ${
+        size === "sm" ? "min-h-10 px-4 text-sm" : "min-h-12 px-5 text-sm"
       } ${VARIANT[variant]} ${className}`}
     >
-      {loading ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : Icon ? <Icon className="size-4" aria-hidden /> : null}
+      {loading ? (
+        <LoaderCircle className="size-4 animate-spin" aria-hidden />
+      ) : Icon ? (
+        <Icon className="size-4" aria-hidden />
+      ) : null}
       {children}
     </button>
   );
 }
 
 const fieldClass =
-  'w-full rounded-lg border border-border-neutral bg-white px-3 text-sm text-[#1A1D21] outline-none transition-colors placeholder:text-muted/70 focus:border-navy focus:ring-2 focus:ring-navy/15 disabled:bg-cream';
+  "w-full rounded-2xl border border-line bg-surface px-4 text-sm text-navy outline-none transition-colors placeholder:text-muted/70 focus:border-focus focus:ring-2 focus:ring-focus/20 disabled:bg-canvas";
 
-function FieldShell({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string | null; children: ReactNode }) {
+function FieldShell({
+  id,
+  label,
+  hint,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  error?: string | null;
+  children: ReactNode;
+}) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-navy">
+      <label
+        htmlFor={id}
+        className="mb-1.5 block text-sm font-semibold text-navy"
+      >
         {label}
       </label>
       {children}
       {error ? (
-        <p role="alert" className="mt-1.5 flex items-center gap-1 text-xs font-medium text-awas">
+        <p
+          role="alert"
+          className="mt-1.5 flex items-center gap-1 text-xs font-medium text-awas"
+        >
           <CircleAlert className="size-3.5" aria-hidden /> {error}
         </p>
       ) : hint ? (
@@ -148,25 +236,64 @@ function FieldShell({ id, label, hint, error, children }: { id: string; label: s
   );
 }
 
-export function TextField({ label, hint, error, className = '', ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string; error?: string | null }) {
+export function TextField({
+  label,
+  hint,
+  error,
+  className = "",
+  ...rest
+}: InputHTMLAttributes<HTMLInputElement> & {
+  label: string;
+  hint?: string;
+  error?: string | null;
+}) {
   const id = useId();
   return (
     <FieldShell id={id} label={label} hint={hint} error={error}>
-      <input id={id} {...rest} aria-invalid={error ? true : undefined} className={`${fieldClass} min-h-12 ${className}`} />
+      <input
+        id={id}
+        {...rest}
+        aria-invalid={error ? true : undefined}
+        className={`${fieldClass} min-h-12 ${className}`}
+      />
     </FieldShell>
   );
 }
 
-export function TextArea({ label, hint, error, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; hint?: string; error?: string | null }) {
+export function TextArea({
+  label,
+  hint,
+  error,
+  ...rest
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label: string;
+  hint?: string;
+  error?: string | null;
+}) {
   const id = useId();
   return (
     <FieldShell id={id} label={label} hint={hint} error={error}>
-      <textarea id={id} {...rest} aria-invalid={error ? true : undefined} className={`${fieldClass} py-3`} />
+      <textarea
+        id={id}
+        {...rest}
+        aria-invalid={error ? true : undefined}
+        className={`${fieldClass} py-3`}
+      />
     </FieldShell>
   );
 }
 
-export function SelectField({ label, hint, error, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; hint?: string; error?: string | null }) {
+export function SelectField({
+  label,
+  hint,
+  error,
+  children,
+  ...rest
+}: SelectHTMLAttributes<HTMLSelectElement> & {
+  label: string;
+  hint?: string;
+  error?: string | null;
+}) {
   const id = useId();
   return (
     <FieldShell id={id} label={label} hint={hint} error={error}>
@@ -177,9 +304,23 @@ export function SelectField({ label, hint, error, children, ...rest }: SelectHTM
   );
 }
 
-export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; count?: number }[]; onChange: (v: T) => void }) {
+export function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string; count?: number }[];
+  onChange: (v: T) => void;
+}) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg border border-border-neutral bg-white p-1">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="inline-flex flex-wrap gap-1 rounded-full border border-navy bg-surface p-1 shadow-[0_2px_0_rgba(16,38,61,0.12)]"
+    >
       {options.map((o) => {
         const selected = o.value === value;
         return (
@@ -189,13 +330,21 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(o.value)}
-            className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors ${
-              selected ? 'bg-navy text-white' : 'text-muted hover:bg-cream hover:text-navy'
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors ${
+              selected
+                ? "bg-navy text-white"
+                : "text-navy hover:bg-canvas"
             }`}
           >
             {o.label}
             {o.count !== undefined ? (
-              <span className={`rounded px-1.5 text-xs tabular-nums ${selected ? 'bg-white/15' : 'bg-cream'}`}>{o.count}</span>
+              <span
+                className={`rounded-full px-1.5 text-xs tabular-nums ${
+                  selected ? "bg-peach text-navy font-bold" : "bg-canvas text-muted"
+                }`}
+              >
+                {o.count}
+              </span>
             ) : null}
           </button>
         );
@@ -205,19 +354,47 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
 }
 
 const ALERT_STYLE = {
-  error: { className: 'border-awas/30 bg-awas/5 text-awas', Icon: CircleAlert, role: 'alert' },
-  success: { className: 'border-aman/30 bg-aman/5 text-aman', Icon: CheckCircle2, role: 'status' },
-  info: { className: 'border-info/25 bg-info/5 text-info', Icon: Info, role: 'status' },
+  error: {
+    className: "border-awas/35 bg-[#FFEBEE] text-awas",
+    Icon: CircleAlert,
+    role: "alert",
+  },
+  success: {
+    className: "border-aman/35 bg-[#E8F5E9] text-aman",
+    Icon: CheckCircle2,
+    role: "status",
+  },
+  info: {
+    className: "border-navy/35 bg-peach/50 text-navy",
+    Icon: Info,
+    role: "status",
+  },
 } as const;
 
-export function Alert({ tone, children, onDismiss }: { tone: keyof typeof ALERT_STYLE; children: ReactNode; onDismiss?: () => void }) {
+export function Alert({
+  tone,
+  children,
+  onDismiss,
+}: {
+  tone: keyof typeof ALERT_STYLE;
+  children: ReactNode;
+  onDismiss?: () => void;
+}) {
   const s = ALERT_STYLE[tone];
   return (
-    <div role={s.role} className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium ${s.className}`}>
+    <div
+      role={s.role}
+      className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm font-medium ${s.className}`}
+    >
       <s.Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
       <div className="min-w-0 flex-1">{children}</div>
       {onDismiss ? (
-        <button type="button" onClick={onDismiss} aria-label="Tutup pesan" className="-m-1 grid size-8 place-items-center rounded hover:bg-black/5">
+        <button
+          type="button"
+          onClick={onDismiss}
+          aria-label="Tutup pesan"
+          className="-m-1 grid size-8 place-items-center rounded-full hover:bg-black/5"
+        >
           <X className="size-4" aria-hidden />
         </button>
       ) : null}
@@ -225,14 +402,24 @@ export function Alert({ tone, children, onDismiss }: { tone: keyof typeof ALERT_
   );
 }
 
-export function EmptyState({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: ReactNode }) {
+export function EmptyState({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: LucideIcon;
+  title: string;
+  children?: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <span className="grid size-12 place-items-center rounded-full bg-cream text-muted">
+      <span className="grid size-12 place-items-center rounded-full border border-navy bg-peach text-orange">
         <Icon className="size-6" aria-hidden />
       </span>
-      <p className="mt-3 font-semibold text-navy">{title}</p>
-      {children ? <div className="mt-1 max-w-sm text-sm text-muted">{children}</div> : null}
+      <p className="mt-3 font-bold text-navy">{title}</p>
+      {children ? (
+        <div className="mt-1 max-w-sm text-sm text-muted">{children}</div>
+      ) : null}
     </div>
   );
 }
@@ -241,7 +428,7 @@ export function SkeletonRows({ rows = 4 }: { rows?: number }) {
   return (
     <div className="space-y-3 p-5" role="status" aria-label="Memuat data">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="h-14 animate-pulse rounded-lg bg-cream" />
+        <div key={i} className="h-14 animate-pulse rounded-2xl bg-canvas" />
       ))}
     </div>
   );
@@ -252,9 +439,9 @@ export function ConfirmDialog({
   title,
   children,
   confirmLabel,
-  tone = 'primary',
+  tone = "primary",
   requireReason,
-  reasonLabel = 'Alasan',
+  reasonLabel = "Alasan",
   busy,
   onConfirm,
   onClose,
@@ -263,7 +450,7 @@ export function ConfirmDialog({
   title: string;
   children?: ReactNode;
   confirmLabel: string;
-  tone?: 'primary' | 'accent' | 'danger';
+  tone?: "primary" | "accent" | "danger";
   requireReason?: boolean;
   reasonLabel?: string;
   busy?: boolean;
@@ -271,13 +458,13 @@ export function ConfirmDialog({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [reason, setReason] = useState('');
+  const [reason, setReason] = useState("");
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
-      setReason('');
+      setReason("");
       d.showModal();
     } else if (!open && d.open) {
       d.close();
@@ -290,7 +477,7 @@ export function ConfirmDialog({
     <dialog
       ref={ref}
       onClose={onClose}
-      className="m-auto w-[min(92vw,30rem)] rounded-xl border border-border-neutral bg-white p-0 text-[#1A1D21] shadow-xl backdrop:bg-[#0b1a2c]/55"
+      className="m-auto w-[min(92vw,30rem)] rounded-[20px] border-[1.5px] border-navy bg-surface p-0 text-navy shadow-[0_4px_0_#10263D] backdrop:bg-[#071B2B]/65"
     >
       <form
         method="dialog"
@@ -301,15 +488,31 @@ export function ConfirmDialog({
       >
         <div className="px-6 pt-6">
           <h2 className="text-lg font-bold text-navy">{title}</h2>
-          {children ? <div className="mt-2 text-sm leading-relaxed text-muted">{children}</div> : null}
+          {children ? (
+            <div className="mt-2 text-sm leading-relaxed text-muted">
+              {children}
+            </div>
+          ) : null}
           {requireReason ? (
             <div className="mt-4">
-              <TextArea label={reasonLabel} rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} hint="Tercatat di log audit atas nama Anda" />
+              <TextArea
+                label={reasonLabel}
+                rows={3}
+                maxLength={500}
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                hint="Tercatat di log audit atas nama Anda"
+              />
             </div>
           ) : null}
         </div>
-        <div className="mt-6 flex justify-end gap-2 border-t border-border-neutral bg-cream/60 px-6 py-4">
-          <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>
+        <div className="mt-6 flex justify-end gap-2 border-t border-line bg-canvas px-6 py-4">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={onClose}
+            disabled={busy}
+          >
             Batal
           </Button>
           <Button type="submit" variant={tone} disabled={!valid} loading={busy}>

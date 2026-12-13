@@ -242,18 +242,18 @@ export default function MapView({
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`}>
       {Boolean(MAPBOX_TOKEN) && (
-        <div className="absolute top-3 left-3 z-10 flex items-center rounded-lg bg-white/95 p-1 shadow-md border border-slate-200/80 backdrop-blur-xs text-xs font-semibold text-navy">
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-1 rounded-full bg-surface p-1 shadow-[0_2px_0_#10263D] border border-navy text-xs font-semibold text-navy">
           <button
             type="button"
             onClick={() => setMapMode('satellite')}
-            className={`rounded-md px-2.5 py-1 transition-colors ${mapMode === 'satellite' ? 'bg-navy text-white shadow-xs' : 'text-muted hover:text-navy'}`}
+            className={`rounded-full px-3 py-1 transition-colors ${mapMode === 'satellite' ? 'bg-navy text-white' : 'text-navy hover:bg-canvas'}`}
           >
             🛰️ Satelit Realistis
           </button>
           <button
             type="button"
             onClick={() => setMapMode('streets')}
-            className={`rounded-md px-2.5 py-1 transition-colors ${mapMode === 'streets' ? 'bg-navy text-white shadow-xs' : 'text-muted hover:text-navy'}`}
+            className={`rounded-full px-3 py-1 transition-colors ${mapMode === 'streets' ? 'bg-navy text-white' : 'text-navy hover:bg-canvas'}`}
           >
             🗺️ Peta Jalan
           </button>

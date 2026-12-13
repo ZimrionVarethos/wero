@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../theme/app_text_styles.dart';
 
 enum EvacuationMapStyle {
   satellite(
@@ -9,8 +10,8 @@ enum EvacuationMapStyle {
     'mapbox/satellite-streets-v12',
     Icons.satellite_alt_rounded,
   ),
-  streets('Jalanan (Streets)', 'mapbox/streets-v12', Icons.map_rounded),
-  outdoors('Topografi', 'mapbox/outdoors-v12', Icons.terrain_rounded);
+  streets('Jalanan (Streets)', 'mapbox/streets-v12', Icons.map_outlined),
+  outdoors('Topografi', 'mapbox/outdoors-v12', Icons.terrain_outlined);
 
   const EvacuationMapStyle(this.label, this.styleId, this.icon);
 
@@ -35,11 +36,12 @@ class MapLayerButton extends StatelessWidget {
       tooltip: 'Pilih Tampilan Peta',
       initialValue: selectedStyle,
       onSelected: onStyleChanged,
-      offset: const Offset(0, 48),
+      offset: const Offset(0, 46),
+      color: AppColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.card),
+        side: const BorderSide(color: AppColors.navy, width: 1.5),
       ),
-      elevation: 4,
       itemBuilder: (context) => EvacuationMapStyle.values.map((style) {
         final isSelected = style == selectedStyle;
         return PopupMenuItem<EvacuationMapStyle>(
@@ -48,66 +50,58 @@ class MapLayerButton extends StatelessWidget {
             children: [
               Icon(
                 style.icon,
-                size: 20,
-                color: isSelected
-                    ? AppColors.chartBlue
-                    : AppColors.textSecondary,
+                size: 19,
+                color: isSelected ? AppColors.orange : AppColors.navy,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
                   style.label,
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: AppTextStyles.label.copyWith(
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: isSelected
-                        ? AppColors.chartBlue
-                        : AppColors.textPrimary,
                   ),
                 ),
               ),
               if (isSelected)
                 const Icon(
-                  Icons.check_rounded,
-                  size: 16,
-                  color: AppColors.chartBlue,
+                  Icons.check_circle_rounded,
+                  size: 17,
+                  color: AppColors.navy,
                 ),
             ],
           ),
         );
       }).toList(),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(AppRadius.chip),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.navy, width: 1.5),
           boxShadow: const [
             BoxShadow(
-              color: Colors.black26,
-              blurRadius: 6,
+              color: AppColors.navy,
               offset: Offset(0, 2),
+              blurRadius: 0,
             ),
           ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(selectedStyle.icon, size: 16, color: AppColors.textPrimary),
+            Icon(selectedStyle.icon, size: 16, color: AppColors.orange),
             const SizedBox(width: 6),
             Text(
               selectedStyle == EvacuationMapStyle.satellite
                   ? 'Satelit 3D'
                   : 'Peta',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
-              ),
+              style: AppTextStyles.label.copyWith(fontSize: 12.5),
             ),
+            const SizedBox(width: 2),
             const Icon(
-              Icons.arrow_drop_down,
-              size: 16,
-              color: AppColors.textSecondary,
+              Icons.keyboard_arrow_down_rounded,
+              size: 17,
+              color: AppColors.navy,
             ),
           ],
         ),

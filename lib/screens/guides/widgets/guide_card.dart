@@ -1,11 +1,11 @@
-import '../../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 
 import '../../../models/emergency_guide.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_scaffold.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class GuideCard extends StatelessWidget {
   const GuideCard({super.key, required this.guide, required this.onTap});
@@ -13,20 +13,9 @@ class GuideCard extends StatelessWidget {
   final EmergencyGuide guide;
   final VoidCallback onTap;
 
-  Color get _categoryColor {
-    return switch (guide.category) {
-      GuideCategory.earthquake => AppColors.accentOrange,
-      GuideCategory.flood => AppColors.chartBlue,
-      GuideCategory.fire => AppColors.chartRed,
-      GuideCategory.tsunami => const Color(0xFF00838F),
-      GuideCategory.landslide => const Color(0xFF6D4C41),
-      GuideCategory.firstAid => const Color(0xFF2E7D32),
-    };
-  }
-
   IconData get _categoryIcon {
     return switch (guide.category) {
-      GuideCategory.earthquake => Icons.broken_image_outlined,
+      GuideCategory.earthquake => Icons.landscape_outlined,
       GuideCategory.flood => Icons.water_outlined,
       GuideCategory.fire => Icons.local_fire_department_outlined,
       GuideCategory.tsunami => Icons.waves_outlined,
@@ -37,70 +26,54 @@ class GuideCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.base),
-          decoration: AtlasSurfaces.card(),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: _categoryColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AppRadius.iconTile),
+    return AppCard(
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          WeroIconDisc(icon: _categoryIcon, peach: true),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.canvas,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: AppColors.line),
+                  ),
+                  child: Text(
+                    guide.categoryLabel,
+                    style: AppTextStyles.badge.copyWith(fontSize: 11),
+                  ),
                 ),
-                child: Icon(_categoryIcon, color: _categoryColor, size: 24),
-              ),
-              const SizedBox(width: AppSpacing.base),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.canvasBlue,
-                        borderRadius: BorderRadius.circular(AppRadius.chip),
-                      ),
-                      child: Text(
-                        guide.categoryLabel,
-                        style: AppTextStyles.caption.copyWith(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      guide.title,
-                      style: AppTextStyles.sectionTitle.copyWith(fontSize: 14),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      guide.summary,
-                      style: AppTextStyles.caption,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                const SizedBox(height: 6),
+                Text(guide.title, style: AppTextStyles.cardTitle),
+                const SizedBox(height: 4),
+                Text(
+                  guide.summary,
+                  style: AppTextStyles.caption,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.textSecondary,
-                size: 20,
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+          const SizedBox(width: AppSpacing.xs),
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.navy,
+              size: 22,
+            ),
+          ),
+        ],
       ),
     );
   }

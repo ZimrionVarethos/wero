@@ -1,5 +1,3 @@
-import '../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -12,6 +10,9 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_primary_button.dart';
+import '../../widgets/atlas_scaffold.dart';
+import '../../widgets/cards/app_card.dart';
 import 'widgets/image_picker_row.dart';
 import 'widgets/post_region_selector.dart';
 
@@ -103,7 +104,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Gagal: $e'),
-            backgroundColor: AppColors.chartRed,
+            backgroundColor: AppColors.awas,
           ),
         );
       }
@@ -121,71 +122,63 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     _selectedRegionId ??= profile?.regionId;
 
     return AtlasScaffold(
-      backgroundColor: AppColors.surface,
-      appBar: AppHeader(
-        title: 'Buat Postingan',
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.sm),
-            child: TextButton(
-              onPressed: _isPublishing ? null : _publish,
-              child: _isPublishing
-                  ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(
-                      'Terbitkan',
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.chartBlue,
-                      ),
-                    ),
-            ),
-          ),
-        ],
-      ),
+      backgroundColor: AppColors.canvas,
+      appBar: const AppHeader(title: 'Tulis Kabar Warga'),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.pagePadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            PostRegionSelector(
-              selectedRegionId: _selectedRegionId,
-              regions: regions,
-              onRegionChanged: (r) => setState(() => _selectedRegionId = r),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            _buildCategorySelector(categories),
-            const SizedBox(height: AppSpacing.md),
-            _buildHazardTags(hazardTags),
-            const SizedBox(height: AppSpacing.md),
-            TextField(
-              controller: _titleController,
-              maxLength: 120,
-              decoration: const InputDecoration(
-                hintText: 'Judul topik (opsional)',
-                border: OutlineInputBorder(),
+        child: AppCard(
+          featured: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Bagikan situasi lingkungan', style: AppTextStyles.screenTitle),
+              const SizedBox(height: 4),
+              Text(
+                'Kabar komunitas membantu tetangga sekitar, terpisah dari peringatan resmi PVMBG.',
+                style: AppTextStyles.caption,
               ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            TextField(
-              controller: _bodyController,
-              maxLength: 5000,
-              maxLines: 5,
-              decoration: const InputDecoration(
-                hintText:
-                    'Tuliskan informasi, panduan, atau tips kesiapsiagaan...',
-                border: OutlineInputBorder(),
+              const SizedBox(height: AppSpacing.base),
+              PostRegionSelector(
+                selectedRegionId: _selectedRegionId,
+                regions: regions,
+                onRegionChanged: (r) => setState(() => _selectedRegionId = r),
               ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            ImagePickerRow(
-              images: _images,
-              onPickImage: _pickImage,
-              onRemoveImage: (i) => setState(() => _images.removeAt(i)),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.md),
+              _buildCategorySelector(categories),
+              const SizedBox(height: AppSpacing.md),
+              _buildHazardTags(hazardTags),
+              const SizedBox(height: AppSpacing.md),
+              TextField(
+                controller: _titleController,
+                maxLength: 120,
+                decoration: const InputDecoration(
+                  hintText: 'Judul topik (opsional)',
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              TextField(
+                controller: _bodyController,
+                maxLength: 5000,
+                maxLines: 5,
+                decoration: const InputDecoration(
+                  hintText:
+                      'Tuliskan kondisi lapangan, panduan, atau informasi sekitar…',
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              ImagePickerRow(
+                images: _images,
+                onPickImage: _pickImage,
+                onRemoveImage: (i) => setState(() => _images.removeAt(i)),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AtlasPrimaryButton(
+                label: _isPublishing ? 'Menerbitkan…' : 'Terbitkan Kabar',
+                icon: Icons.send_rounded,
+                onPressed: _isPublishing ? null : _publish,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -199,7 +192,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           .map((c) => DropdownMenuItem(value: c.id, child: Text(c.name)))
           .toList(),
       onChanged: (val) => setState(() => _selectedCategoryId = val),
-      decoration: const InputDecoration(border: OutlineInputBorder()),
     );
   }
 
@@ -211,7 +203,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       children: tags.map((t) {
         final isSelected = _selectedHazardIds.contains(t.id);
         return FilterChip(
-          label: Text(t.name, style: const TextStyle(fontSize: 11)),
+          label: Text(t.name),
           selected: isSelected,
           onSelected: (val) {
             setState(() {

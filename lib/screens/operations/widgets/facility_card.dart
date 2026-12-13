@@ -1,11 +1,11 @@
-import '../../../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 
 import '../../../models/evacuation_point.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_scaffold.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class FacilityCard extends StatelessWidget {
   const FacilityCard({super.key, required this.point, required this.onTap});
@@ -13,94 +13,115 @@ class FacilityCard extends StatelessWidget {
   final EvacuationPoint point;
   final VoidCallback onTap;
 
-  Color get _badgeColor {
+  IconData get _kindIcon {
     return switch (point.kind) {
-      'SHELTER' => AppColors.chartBlue,
-      'HEALTH' => AppColors.chartRed,
-      'ASSEMBLY' => AppColors.accentOrange,
-      _ => AppColors.textSecondary,
+      'SHELTER' => Icons.night_shelter_outlined,
+      'HEALTH' => Icons.local_hospital_outlined,
+      'ASSEMBLY' => Icons.groups_outlined,
+      'WATER' => Icons.water_drop_outlined,
+      _ => Icons.place_outlined,
     };
   }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.base),
-          decoration: AtlasSurfaces.card(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _badgeColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(AppRadius.chip),
-                    ),
-                    child: Text(
-                      point.kindLabel,
-                      style: AppTextStyles.caption.copyWith(
-                        color: _badgeColor,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  if (point.capacity != null)
-                    Text(
-                      'Kapasitas: ${point.capacity} jiwa',
-                      style: AppTextStyles.caption.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                point.name,
-                style: AppTextStyles.sectionTitle.copyWith(fontSize: 15),
-              ),
-              if (point.description != null &&
-                  point.description!.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Text(point.description!, style: AppTextStyles.caption),
-              ],
-              if (point.address != null && point.address!.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.xs),
-                Row(
+    final isAssemblyOrShelter =
+        point.kind == 'ASSEMBLY' || point.kind == 'SHELTER';
+
+    return AppCard(
+      onTap: onTap,
+      featured: point.kind == 'ASSEMBLY',
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          WeroIconDisc(
+            icon: _kindIcon,
+            peach: isAssemblyOrShelter,
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    const Icon(
-                      Icons.location_on_outlined,
-                      size: 14,
-                      color: AppColors.textSecondary,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Expanded(
-                      child: Text(
-                        point.address!,
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.textSecondary,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isAssemblyOrShelter
+                            ? AppColors.peach
+                            : AppColors.canvas,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: isAssemblyOrShelter
+                              ? AppColors.navy
+                              : AppColors.line,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      ),
+                      child: Text(
+                        point.kindLabel,
+                        style: AppTextStyles.badge.copyWith(fontSize: 11),
                       ),
                     ),
+                    if (point.capacity != null)
+                      Text(
+                        'Kapasitas ${point.capacity} jiwa',
+                        style: AppTextStyles.caption,
+                      ),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(point.name, style: AppTextStyles.cardTitle),
+                if (point.description != null &&
+                    point.description!.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    point.description!,
+                    style: AppTextStyles.bodySecondary,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+                if (point.address != null && point.address!.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 14,
+                        color: AppColors.muted,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          point.address!,
+                          style: AppTextStyles.caption,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
+          const SizedBox(width: AppSpacing.xs),
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.navy,
+              size: 22,
+            ),
+          ),
+        ],
       ),
     );
   }

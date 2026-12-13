@@ -14,18 +14,18 @@ class OfflineMapButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(999),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.94),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.borderNeutral),
-            boxShadow: [
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: AppColors.navy, width: 1.5),
+            boxShadow: const [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.12),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
+                color: AppColors.navy,
+                offset: Offset(0, 2),
+                blurRadius: 0,
               ),
             ],
           ),
@@ -33,18 +33,14 @@ class OfflineMapButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
-                Icons.download_for_offline_rounded,
+                Icons.download_for_offline_outlined,
                 size: 16,
-                color: AppColors.accentOrange,
+                color: AppColors.orange,
               ),
-              const SizedBox(width: 5),
+              const SizedBox(width: 6),
               Text(
-                'Unduh Data Posko',
-                style: AppTextStyles.caption.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryNavy,
-                  fontSize: 11,
-                ),
+                'Simpan Posko',
+                style: AppTextStyles.label.copyWith(fontSize: 12.5),
               ),
             ],
           ),

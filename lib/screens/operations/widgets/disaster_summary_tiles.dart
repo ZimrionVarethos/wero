@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../models/bmkg_quake.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../theme/app_text_styles.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class DisasterSummaryTiles extends StatelessWidget {
   const DisasterSummaryTiles({super.key, required this.quake});
@@ -15,30 +17,28 @@ class DisasterSummaryTiles extends StatelessWidget {
       children: [
         Expanded(
           child: _buildMetricTile(
-            label: 'Status Siaga',
+            label: 'Indikator',
             value: quake.severity,
-            icon: Icons.shield_rounded,
+            icon: Icons.shield_outlined,
             color: quake.severityColor,
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: _buildMetricTile(
-            label: 'Gempa Terkini',
+            label: 'Magnitudo',
             value: quake.formattedMagnitude,
             icon: Icons.waves_rounded,
-            color: AppColors.chartBlue,
+            color: AppColors.orange,
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: _buildMetricTile(
-            label: 'Potensi Tsunami',
+            label: 'Tsunami',
             value: quake.isTsunamiPotential ? 'AWAS' : 'NIHIL',
             icon: Icons.tsunami_rounded,
-            color: quake.isTsunamiPotential
-                ? AppColors.chartRed
-                : AppColors.chartGreen,
+            color: quake.isTsunamiPotential ? AppColors.awas : AppColors.aman,
           ),
         ),
       ],
@@ -51,42 +51,29 @@ class DisasterSummaryTiles extends StatelessWidget {
     required IconData icon,
     required Color color,
   }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
-      ),
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 14, color: color),
+              Icon(icon, size: 15, color: color),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   label,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    color: color,
-                  ),
+                  style: AppTextStyles.caption.copyWith(fontSize: 11.5),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
+            style: AppTextStyles.screenTitle.copyWith(fontSize: 15),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

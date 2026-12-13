@@ -189,7 +189,7 @@ export default function EvacuationPage() {
             label="Peta titik evakuasi"
           />
           <div className="pointer-events-none absolute left-3 top-3 mr-14 flex flex-col items-start gap-2">
-            <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-white/95 px-3 py-2 text-xs font-medium shadow-sm">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-full border border-navy bg-surface px-3.5 py-1.5 text-xs font-semibold text-navy shadow-[0_2px_0_#10263D]">
               <span className="flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-aman" aria-hidden /> Titik kumpul
               </span>
@@ -201,7 +201,7 @@ export default function EvacuationPage() {
               </span>
             </div>
             {form ? (
-              <p role="status" className="rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white shadow-sm">
+              <p role="status" className="rounded-full bg-navy px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_2px_0_#071B2B]">
                 Klik peta untuk {form.point ? 'memindahkan' : 'menentukan'} lokasi titik
               </p>
             ) : null}
@@ -253,8 +253,8 @@ export default function EvacuationPage() {
               </div>
               <TextField label="Alamat" value={form.address} maxLength={300} onChange={(e) => setForm({ ...form, address: e.target.value })} />
               <TextArea label="Keterangan" rows={3} maxLength={1000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} hint="Misalnya akses jalan, fasilitas, atau penanggung jawab" />
-              <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-border-neutral px-3">
-                <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} className="size-5 accent-[#12263F]" />
+              <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-canvas px-4">
+                <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} className="size-5 accent-[#10263D]" />
                 <span className="text-sm font-semibold text-navy">Aktif dan tampil di aplikasi warga</span>
               </label>
               {!me.isSuper ? <p className="text-xs text-muted">Titik disimpan untuk wilayah {me.regionName ?? 'tugas Anda'}.</p> : null}
@@ -290,7 +290,7 @@ export default function EvacuationPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nama atau alamat"
-                  className="min-h-12 w-full rounded-lg border border-border-neutral bg-white pl-9 pr-3 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/15"
+                  className="min-h-12 w-full rounded-full border border-line bg-surface pl-9 pr-4 text-sm text-navy outline-none focus:border-focus focus:ring-2 focus:ring-focus/20"
                 />
               </div>
               <label htmlFor="jenis-titik" className="sr-only">
@@ -300,7 +300,7 @@ export default function EvacuationPage() {
                 id="jenis-titik"
                 value={kind}
                 onChange={(e) => setKind(e.target.value as EvacKind | 'ALL')}
-                className="min-h-12 w-full rounded-lg border border-border-neutral bg-white px-3 text-sm outline-none focus:border-navy"
+                className="min-h-12 w-full rounded-full border border-line bg-surface px-4 text-sm text-navy outline-none focus:border-focus"
               >
                 <option value="ALL">Semua jenis</option>
                 {FORM_KINDS.map((k) => (

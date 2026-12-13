@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_primary_button.dart';
+import '../../../widgets/atlas_scaffold.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class EmptyRegionPrompt extends StatelessWidget {
   const EmptyRegionPrompt({super.key, required this.onConfigureRegion});
@@ -13,42 +15,38 @@ class EmptyRegionPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.location_off_outlined,
-              size: 48,
-              color: AppColors.textSecondary,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              'Wilayah Profil Belum Diatur',
-              style: AppTextStyles.sectionTitle,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'Pilih kabupaten/kota Anda di menu profil untuk melihat postingan lokal di sekitar Anda.',
-              style: AppTextStyles.bodySecondary,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            ElevatedButton(
-              onPressed: onConfigureRegion,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.textPrimary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.button),
-                ),
+        padding: const EdgeInsets.all(AppSpacing.pagePadding),
+        child: AppCard(
+          featured: true,
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const WeroIconDisc(
+                icon: Icons.location_on_outlined,
+                peach: true,
+                size: 52,
+                iconSize: 24,
               ),
-              child: const Text(
-                'Atur Wilayah Sekarang',
-                style: TextStyle(color: Colors.white),
+              const SizedBox(height: AppSpacing.base),
+              Text(
+                'Wilayah Profil Belum Diatur',
+                style: AppTextStyles.screenTitle,
+                textAlign: TextAlign.center,
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'Pilih kabupaten atau kota di menu Profil untuk membaca kabar warga di sekitarmu.',
+                style: AppTextStyles.bodySecondary,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AtlasPrimaryButton(
+                label: 'Atur Wilayah Sekarang',
+                onPressed: onConfigureRegion,
+              ),
+            ],
+          ),
         ),
       ),
     );

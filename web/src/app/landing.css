@@ -4,7 +4,7 @@
   overflow-x: clip;
 }
 
-/* Hero "Merapi Saat Fajar" */
+/* Hero Pembuka "Merapi Saat Fajar" */
 .fajar-hero {
   position: relative;
   min-height: 100svh;
@@ -28,12 +28,12 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(7, 27, 43, 0.36) 0%, rgba(7, 27, 43, 0) 24%),
+    linear-gradient(180deg, rgba(7, 27, 43, 0.38) 0%, rgba(7, 27, 43, 0) 24%),
     linear-gradient(
       96deg,
-      rgba(7, 27, 43, 0.76) 0%,
-      rgba(7, 27, 43, 0.48) 42%,
-      rgba(7, 27, 43, 0.08) 70%,
+      rgba(7, 27, 43, 0.78) 0%,
+      rgba(7, 27, 43, 0.48) 44%,
+      rgba(7, 27, 43, 0.08) 72%,
       rgba(7, 27, 43, 0.16) 100%
     );
 }
@@ -42,36 +42,37 @@
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding: clamp(28px, 6vh, 64px) clamp(20px, 4vw, 40px) clamp(44px, 9vh, 88px);
+  padding: clamp(24px, 5vh, 56px) clamp(16px, 4vw, 32px) clamp(40px, 8vh, 84px);
   flex: 1;
   display: flex;
   align-items: center;
 }
 
 .fajar-hero-copy {
+  width: 100%;
   max-width: 560px;
 }
 
 .fajar-hero-title {
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.08;
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.028em;
   color: var(--on-hero);
 }
 
 .fajar-hero-desc {
-  margin-top: 18px;
+  margin-top: 16px;
   max-width: 32ch;
-  font-size: clamp(17px, 1.55vw, 22px);
+  font-size: clamp(16px, 1.55vw, 21px);
   line-height: 1.48;
   font-weight: 400;
   color: var(--on-hero-muted);
 }
 
-/* Tombol pembuka dua bagian ("Mulai" + kompas peach) */
+/* Tombol pembuka dua bagian ("Download" + Android peach) */
 .wero-mulai-btn {
-  margin-top: 26px;
+  margin-top: 24px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -104,7 +105,7 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 12px 52px;
+  padding: 12px 46px;
   border-radius: 999px;
   background: var(--navy);
   color: var(--on-hero);
@@ -125,60 +126,99 @@
   border: 1.5px solid var(--navy);
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .fajar-hero-scrim {
     background: linear-gradient(
       180deg,
-      rgba(7, 27, 43, 0.34) 0%,
-      rgba(7, 27, 43, 0) 24%,
-      rgba(7, 27, 43, 0) 44%,
-      rgba(7, 27, 43, 0.54) 70%,
-      rgba(7, 27, 43, 0.78) 100%
+      rgba(7, 27, 43, 0.56) 0%,
+      rgba(7, 27, 43, 0.08) 26%,
+      rgba(7, 27, 43, 0.05) 44%,
+      rgba(7, 27, 43, 0.58) 70%,
+      rgba(7, 27, 43, 0.82) 100%
     );
   }
 
   .fajar-hero-body {
     align-items: flex-end;
-    padding-bottom: 42px;
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+
+  .fajar-hero-title {
+    font-size: clamp(31px, 8.6vw, 40px);
+    line-height: 1.12;
+  }
+
+  .fajar-hero-desc {
+    margin-top: 12px;
+    font-size: 16px;
   }
 
   .wero-mulai-btn {
+    margin-top: 20px;
     display: flex;
     width: 100%;
-    max-width: 360px;
+    max-width: 380px;
   }
 
   .wero-mulai-pill {
     flex: 1;
-    padding-inline: 24px;
+    padding-inline: 20px;
   }
 }
 
-/* Komponen permukaan terang & tombol kapsul halaman publik */
+/* Permukaan konten sistem desain "Merapi Saat Fajar" */
 .fajar-shell {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 40px);
+  padding-inline: clamp(16px, 4vw, 36px);
 }
 
 .fajar-section {
-  padding-block: clamp(48px, 7vw, 84px);
+  padding-block: clamp(40px, 6.5vw, 80px);
 }
 
+/* Card informasi (statis) */
 .fajar-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 20px;
+  padding: 18px;
 }
 
+/* Card yang bisa dibuka / interaktif */
+.fajar-card-interactive {
+  background: var(--surface);
+  border: 1px solid var(--navy);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 2px 0 rgba(16, 38, 61, 0.16);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.fajar-card-interactive:hover {
+  box-shadow: 0 3px 0 var(--navy);
+}
+
+/* Card aktif atau berfitur */
 .fajar-card-featured {
   background: var(--surface);
   border: 1.5px solid var(--navy);
   border-radius: 20px;
-  padding: 22px;
+  padding: 20px;
   box-shadow: 0 3px 0 var(--navy);
+}
+
+@media (min-width: 640px) {
+  .fajar-card,
+  .fajar-card-interactive {
+    padding: 20px;
+  }
+
+  .fajar-card-featured {
+    padding: 24px;
+  }
 }
 
 .fajar-icon-disc {
@@ -193,6 +233,18 @@
   color: var(--orange);
 }
 
+.fajar-chevron-disc {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--canvas);
+  border: 1px solid var(--navy);
+  color: var(--navy);
+}
+
 .fajar-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -202,15 +254,21 @@
   padding: 12px 22px;
   border-radius: 999px;
   background: var(--navy);
+  border: 1.5px solid var(--navy);
+  box-shadow: 0 2px 0 var(--navy-deep);
   color: var(--on-hero);
   font-size: 15px;
   font-weight: 650;
   text-decoration: none;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, transform 120ms ease;
 }
 
 .fajar-btn-primary:hover {
   background: #173554;
+}
+
+.fajar-btn-primary:active {
+  transform: translateY(1px);
 }
 
 .fajar-btn-secondary {
@@ -231,7 +289,7 @@
 }
 
 .fajar-btn-secondary:hover {
-  background: #e8eef0;
+  background: #e7eef0;
 }
 
 .fajar-btn-primary:focus-visible,
@@ -242,14 +300,14 @@
 
 /* Panggung Simulasi 3D VolcanoHero */
 .journey {
-  height: 320svh;
+  height: 290svh;
   position: relative;
 }
 
 .journey-screen {
   position: sticky;
-  top: 16px;
-  height: calc(100svh - 32px);
+  top: 12px;
+  height: calc(100svh - 24px);
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -276,26 +334,27 @@
   background: var(--navy);
   color: var(--on-hero);
   text-align: left;
-  padding: clamp(16px, 2.2vw, 26px);
+  padding: clamp(14px, 2.2vw, 24px);
+  border-top: 1.5px solid var(--navy-deep);
 }
 
 .journey-screen figcaption p {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--on-hero-muted);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: clamp(13.5px, 1.2vw, 15px);
+  line-height: 1.48;
 }
 
 .journey-screen h3 {
   margin-top: 4px;
-  font-size: clamp(22px, 2.5vw, 30px);
+  font-size: clamp(20px, 2.4vw, 28px);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .journey-screen small {
   display: inline-block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -304,27 +363,34 @@
 
 .journey-screen a {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--on-hero-muted);
+  color: var(--peach);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .volcano-controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 8px;
+  overflow-x: auto;
+  gap: 6px;
+  margin: 12px 0 6px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.volcano-controls::-webkit-scrollbar {
+  display: none;
 }
 
 .volcano-controls button {
-  min-height: 38px;
+  flex-shrink: 0;
+  min-height: 36px;
   border: 1px solid rgba(255, 255, 255, 0.36);
   color: var(--on-hero);
   border-radius: 999px;
-  padding: 6px 15px;
+  padding: 6px 14px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -342,16 +408,29 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 639px) {
+  .journey {
+    height: 240svh;
+  }
+
+  .journey-screen {
+    top: 8px;
+    height: calc(100svh - 16px);
+  }
+}
+
 /* Pertanyaan umum (Accordion) */
 .fajar-faq details {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--navy);
   border-radius: 20px;
-  padding: 18px 20px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 0 rgba(16, 38, 61, 0.14);
 }
 
 .fajar-faq details[open] {
-  border-color: var(--navy);
+  border-width: 1.5px;
+  box-shadow: 0 3px 0 var(--navy);
 }
 
 .fajar-faq summary {
@@ -360,7 +439,7 @@
   justify-content: space-between;
   gap: 12px;
   cursor: pointer;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 650;
   color: var(--navy);
   list-style: none;
@@ -373,13 +452,14 @@
 .fajar-faq details p {
   margin-top: 10px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wero-mulai-btn,
   .wero-mulai-pill,
+  .fajar-card-interactive,
   .fajar-btn-primary,
   .fajar-btn-secondary,
   .volcano-controls button {
