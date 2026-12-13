@@ -105,3 +105,13 @@ Tur berada di `lib/screens/simulation/volcano_tour_screen.dart`, dengan data lan
 Rute `/volcano-tour` adalah informasi publik. Entry point tersedia pada hero Beranda, kartu Explore, dan hero MAGMA. Simulasi tetap memakai label gunung rekaan. Level aktivitas gunung nyata tetap berasal dari backend MAGMA dan tidak dihitung dari animasi.
 
 Font lokal memiliki nama yang cocok dengan `google_fonts` versi terkunci. Runtime fetching dimatikan. Sertakan lisensi dan seluruh aset font saat mengubah pipeline build. Pemeriksaan UI menggunakan fixture berlabel simulasi di `test/mobile_design_test.dart`; jangan memindahkan fixture tersebut ke source produksi.
+
+## Permukaan kartu web dan dashboard
+
+Navbar, kartu konten, header panel, tabel, formulir, serta dialog memakai `--surface`: putih `#ffffff` dalam mode terang dan `#112b3a` dalam mode gelap. Gunakan `--canvas` untuk latar halaman, `--line` untuk pemisah, `--outline` untuk batas kartu, dan `--ink`/`--muted` untuk teks. Pertahankan lanskap pixel art di belakang konten publik. Aksen peach/oranye dipakai pada ikon dan label kecil; warna bahaya tetap menyertai teks status.
+
+Komponen admin bersama berada di `components/admin/ui.tsx`, dengan aturan tata letak di `components/admin/admin.css`. Sidebar, topbar, tujuh halaman operasional, dan login mengikuti token yang sama. Tombol aktif memakai pasangan `--primary`/`--on-primary`; gunakan warna foreground status `--danger-ink`, `--success-ink`, `--info-ink`, dan `--warning-ink` untuk teks di atas permukaan kartu. Jangan memakai `text-navy/75` untuk keterangan karena nilai brand tetap gelap saat night mode.
+
+Tombol tema pada topbar admin dan halaman login memakai preferensi yang sama dengan web publik (`wero-theme`). Legenda peta berada di bawah, terpisah dari kontrol layer di kiri atas. Tabel lebar menggulir di dalam kartu, bukan melebarkan halaman pada HP. Dialog tetap meminta konfirmasi dan alasan sesuai aksi semula.
+
+Hasil pemeriksaan browser tercatat di `docs/security/admin-design-validation.json`. Data kasus, relawan, siaran, moderasi, dan MAGMA pada pemeriksaan ini adalah fixture SIMULASI yang dicegat di browser lokal; tidak ada fixture login pada aplikasi produksi dan tidak ada perubahan data operasional selama pemeriksaan.

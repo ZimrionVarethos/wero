@@ -79,11 +79,11 @@ export function BroadcastHistoryCard({
         ) : history.length === 0 ? (
           <EmptyState icon={Megaphone} title="Belum ada siaran" />
         ) : (
-          <ul className="divide-y divide-border-neutral max-h-[600px] overflow-y-auto">
+          <ul className="divide-y divide-line max-h-[600px] overflow-y-auto">
             {history.map((b) => (
               <li
                 key={b.id}
-                className="group flex items-start justify-between gap-3 px-5 py-4 hover:bg-cream/40 transition-colors"
+                className="group flex items-start justify-between gap-3 px-5 py-4 hover:bg-canvas transition-colors"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

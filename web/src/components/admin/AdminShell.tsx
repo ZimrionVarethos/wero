@@ -30,6 +30,8 @@ import { createClient } from "@/lib/supabase/client";
 import { adminFetch, ApiError } from "@/lib/admin/client";
 import type { AdminMe, AdminRole } from "@/lib/admin/types";
 import { Alert, Button } from "./ui";
+import ThemeToggle from "@/components/ThemeToggle";
+import "./admin.css";
 
 const AdminContext = createContext<AdminMe | null>(null);
 
@@ -104,16 +106,10 @@ function Wordmark() {
   return (
     <Link
       href="/admin"
-      className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-white"
+      className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-focus"
     >
-      <Image
-        src="/logo-wero-white.png"
-        alt="Wero"
-        width={102}
-        height={32}
-        className="h-8 w-auto"
-      />
-      <span className="rounded-full bg-peach px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy">
+      <span className="admin-sidebar-wordmark"><Image src="/logo-wero.png" alt="Wero" width={102} height={42} className="theme-logo-day h-8 w-auto" /><Image src="/logo-wero-white.png" alt="Wero" width={102} height={32} className="theme-logo-night h-8 w-auto" /></span>
+      <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange">
         Posko
       </span>
     </Link>
@@ -122,7 +118,7 @@ function Wordmark() {
 
 function FullScreen({ children }: { children: ReactNode }) {
   return (
-    <div className="grid min-h-screen place-items-center bg-canvas p-6">
+    <div className="admin-panel grid min-h-screen place-items-center bg-canvas p-6">
       {children}
     </div>
   );
@@ -243,27 +239,27 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const role = primaryRole(me.roles);
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-navy text-white border-r border-navy-deep">
+    <div className="admin-sidebar flex h-full flex-col">
       <div className="flex h-16 items-center justify-between px-5">
         <Wordmark />
         <button
           type="button"
           onClick={() => setDrawer(false)}
           aria-label="Tutup menu"
-          className="grid size-10 place-items-center rounded-full hover:bg-white/10 lg:hidden"
+          className="grid size-10 place-items-center rounded-full text-ink hover:bg-canvas lg:hidden"
         >
           <X className="size-5" aria-hidden />
         </button>
       </div>
 
-      <div className="mx-4 rounded-[18px] border border-white/15 bg-navy-deep/75 px-4 py-3">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-peach">
+      <div className="mx-4 rounded-2xl border border-line bg-surface px-4 py-3">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
           Wilayah tugas
         </p>
-        <p className="mt-0.5 font-bold text-white">
+        <p className="mt-0.5 font-bold text-ink">
           {me.isSuper ? "Semua wilayah" : me.regionName ?? "Belum ditetapkan"}
         </p>
-        <p className="mt-0.5 text-xs text-[#D6EEF2]">{ROLE_LABEL[role]}</p>
+        <p className="mt-0.5 text-xs text-muted">{ROLE_LABEL[role]}</p>
       </div>
 
       <nav
@@ -283,12 +279,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
               onClick={() => setDrawer(false)}
               className={`flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-semibold transition-colors ${
                 active
-                  ? "bg-surface text-navy shadow-[0_2px_0_#071B2B]"
-                  : "text-[#D6EEF2] hover:bg-white/10 hover:text-white"
+                  ? "bg-primary text-on-primary shadow-[0_2px_0_var(--shadow)]"
+                  : "text-ink hover:bg-canvas"
               }`}
             >
               <Icon
-                className={`size-4.5 ${active ? "text-orange" : ""}`}
+                className={`size-4.5 ${active ? "text-on-primary" : "text-orange"}`}
                 aria-hidden
               />
               {label}
@@ -297,16 +293,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
         })}
       </nav>
 
-      <div className="border-t border-white/15 p-4">
+      <div className="border-t border-line p-4">
         <p className="truncate text-sm font-semibold">{me.displayName}</p>
         {me.email ? (
-          <p className="truncate text-xs text-[#D6EEF2]/75">{me.email}</p>
+          <p className="truncate text-xs text-muted">{me.email}</p>
         ) : null}
         <button
           type="button"
           onClick={signOut}
           disabled={signingOut}
-          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-navy-deep/55 text-sm font-semibold text-white hover:bg-white/15 disabled:opacity-60"
+          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-outline bg-surface text-sm font-semibold text-ink hover:bg-canvas disabled:opacity-60"
         >
           {signingOut ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden />
@@ -321,7 +317,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <AdminContext.Provider value={me}>
-      <div className="min-h-screen bg-canvas lg:pl-64">
+      <div className="admin-panel min-h-screen bg-canvas lg:pl-64">
         <a
           href="#isi-dasbor"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-surface focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-navy"
@@ -347,25 +343,20 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
         ) : null}
 
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 lg:hidden">
+        <header className="admin-topbar">
           <button
             type="button"
             onClick={() => setDrawer(true)}
             aria-label="Buka menu"
-            className="grid size-10 place-items-center rounded-full border border-line text-navy hover:bg-canvas"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-outline text-ink hover:bg-canvas lg:hidden"
           >
             <Menu className="size-5" aria-hidden />
           </button>
-          <Image
-            src="/logo-wero.png"
-            alt="Wero"
-            width={78}
-            height={32}
-            className="h-7 w-auto"
-          />
-          <span className="ml-auto truncate rounded-full border border-line bg-canvas px-3 py-1 text-xs font-semibold text-navy">
+          <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-muted">Portal petugas</p><p className="truncate text-sm font-bold text-ink">{nav.find(item => item.href === pathname)?.label ?? "Operasi posko"}</p></div>
+          <span className="ml-auto hidden max-w-64 truncate rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-ink sm:inline-flex">
             {me.isSuper ? "Semua wilayah" : me.regionName}
           </span>
+          <div className="admin-theme-control ml-auto sm:ml-0"><ThemeToggle /></div>
         </header>
 
         <main

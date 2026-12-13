@@ -1,0 +1,93 @@
+{
+  "checkedAt": "2026-12-13T05:54:40.918Z",
+  "passed": true,
+  "fixtureDataOnly": true,
+  "productionApiRequestsForwarded": 0,
+  "writeRequests": 0,
+  "checkCount": 95,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "adminPages": [
+    "/admin",
+    "/admin/magma",
+    "/admin/sos",
+    "/admin/evakuasi",
+    "/admin/siaran",
+    "/admin/moderasi",
+    "/admin/audit",
+    "/admin/login"
+  ],
+  "publicPages": [
+    "/",
+    "/pantauan",
+    "/belajar",
+    "/demo"
+  ],
+  "states": [
+    "page",
+    "drawer",
+    "detail",
+    "dialog",
+    "edit-form",
+    "error"
+  ],
+  "surfaceColors": {
+    "light": "rgb(255, 255, 255)",
+    "dark": "rgb(17, 43, 58)"
+  },
+  "surfaceMismatches": 0,
+  "documentOverflow": false,
+  "adminTextContrast": {
+    "sampleCount": 2672,
+    "minimumRatio": 4.51,
+    "failureCount": 0
+  },
+  "interactions": [
+    {
+      "theme": "light",
+      "flow": "sos-detail-assignment-required-reason-dialog"
+    },
+    {
+      "theme": "light",
+      "flow": "shelter-edit-delete-dialog"
+    },
+    {
+      "theme": "light",
+      "flow": "broadcast-confirmation"
+    },
+    {
+      "theme": "light",
+      "flow": "moderation-required-reason-dialog"
+    },
+    {
+      "theme": "dark",
+      "flow": "sos-detail-assignment-required-reason-dialog"
+    },
+    {
+      "theme": "dark",
+      "flow": "shelter-edit-delete-dialog"
+    },
+    {
+      "theme": "dark",
+      "flow": "broadcast-confirmation"
+    },
+    {
+      "theme": "dark",
+      "flow": "moderation-required-reason-dialog"
+    },
+    {
+      "flow": "admin-theme-toggle-persists-to-public"
+    }
+  ],
+  "uncaughtErrors": [],
+  "mapTiles": "Browser fixtures; live map imagery and API data not validated in this presentation check.",
+  "screenshotsLocalDirectory": ".temp/admin-design-preview"
+}

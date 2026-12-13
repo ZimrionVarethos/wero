@@ -139,28 +139,16 @@ export default function Home() {
         <section id="peta-bantuan" className="fajar-section">
           <div className="fajar-shell">
             <div className="fajar-card-featured overflow-hidden !p-0">
-              <div className="relative px-5 py-6 sm:px-8 sm:py-7 bg-navy-deep text-white border-b-[1.5px] border-navy">
-                <Image
-                  src="/merapi-fajar-web.jpg"
-                  alt=""
-                  fill
-                  sizes="(max-width: 1200px) 100vw, 1200px"
-                  aria-hidden="true"
-                  className="object-cover object-[center_38%] opacity-35"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-[#071B2B]/92 via-[#071B2B]/70 to-[#071B2B]/35"
-                  aria-hidden="true"
-                />
+              <div className="relative px-5 py-6 sm:px-8 sm:py-7 bg-surface text-ink border-b border-line">
                 <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                   <div className="max-w-2xl">
                     <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
                       Kabar Resmi &amp; Peta Bantuan Desa
                     </span>
-                    <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                       Informasi terpilah jelas, bantuan terkoordinasi.
                     </h2>
-                    <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#D6EEF2]">
+                    <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted">
                       Wero memisahkan laporan resmi PVMBG, indikator gempa BMKG,
                       kabar komunitas warga, dan simulasi edukasi agar warga
                       maupun posko mengambil langkah tanpa kebingungan sumber.
@@ -169,14 +157,14 @@ export default function Home() {
                   <div className="flex flex-wrap gap-2.5 shrink-0">
                     <Link
                       href="/demo?route=/evacuation"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[1.5px] border-navy bg-peach px-5 py-2.5 text-sm font-bold text-navy shadow-[0_2px_0_#071B2B] hover:bg-[#ffd5bc]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-outline bg-primary px-5 py-2.5 text-sm font-bold text-on-primary"
                     >
-                      <Map className="size-4 text-orange" aria-hidden="true" />
+                      <Map className="size-4" aria-hidden="true" />
                       Buka Peta Bantuan
                     </Link>
                     <Link
                       href="/admin/login"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/40 bg-[#071B2B]/60 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#071B2B]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-outline bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-canvas"
                     >
                       <ShieldCheck className="size-4" aria-hidden="true" />
                       Portal Petugas
@@ -185,7 +173,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="grid gap-3.5 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4 bg-canvas/60">
+              <div className="grid gap-3.5 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4 bg-surface">
                 {pillars.map(({ Icon, title, body, href, cta }, idx) => (
                   <Link
                     key={title}

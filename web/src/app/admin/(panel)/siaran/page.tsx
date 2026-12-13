@@ -128,7 +128,7 @@ export default function BroadcastPage() {
 
   return (
     <>
-      {magmaReference && <p className="mb-4 rounded-lg border p-4">Pesan pendamping untuk laporan {magmaReference}. Pesan petugas tidak mengubah status resmi MAGMA.</p>}
+      {magmaReference && <p className="mb-4 rounded-2xl border p-4">Pesan pendamping untuk laporan {magmaReference}. Pesan petugas tidak mengubah status resmi MAGMA.</p>}
       <PageHeader
         title="Siaran peringatan"
         description="Pantau sinyal resmi BMKG TEWS dan kirim siaran darurat ke ponsel warga di wilayah terdampak."
@@ -165,10 +165,10 @@ export default function BroadcastPage() {
                 {SEVERITIES.map((s) => (
                   <label
                     key={s.value}
-                    className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
+                    className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border p-3 transition-colors ${
                       severity === s.value
-                        ? 'border-navy bg-navy/[0.03] ring-1 ring-navy'
-                        : 'border-border-neutral hover:border-navy/40'
+                        ? 'border-navy bg-surface ring-1 ring-navy'
+                        : 'border-line hover:border-navy/40'
                     }`}
                   >
                     <input
@@ -216,25 +216,25 @@ export default function BroadcastPage() {
             <fieldset>
               <legend className="mb-2 text-sm font-semibold text-navy">Wilayah tujuan</legend>
               {!me.isSuper ? (
-                <p className="rounded-lg border border-border-neutral bg-cream/60 px-3 py-3 text-sm">
+                <p className="rounded-2xl border border-line bg-surface px-3 py-3 text-sm">
                   <span className="font-semibold text-navy">{me.regionName ?? 'Wilayah tugas'}</span>
                   <span className="block text-xs text-muted">Admin wilayah menyiarkan ke wilayah tugasnya.</span>
                 </p>
               ) : (
                 <div className="space-y-3">
                   <div className="flex flex-wrap gap-2">
-                    <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm font-semibold ${!targetAll ? 'border-navy ring-1 ring-navy' : 'border-border-neutral'}`}>
+                    <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm font-semibold ${!targetAll ? 'border-navy ring-1 ring-navy' : 'border-line'}`}>
                       <input type="radio" name="target" checked={!targetAll} onChange={() => setTargetAll(false)} className="accent-[#12263F]" />
                       Wilayah tertentu
                     </label>
-                    <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm font-semibold ${targetAll ? 'border-awas ring-1 ring-awas' : 'border-border-neutral'}`}>
+                    <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm font-semibold ${targetAll ? 'border-awas ring-1 ring-awas' : 'border-line'}`}>
                       <input type="radio" name="target" checked={targetAll} onChange={() => setTargetAll(true)} className="accent-[#C62828]" />
                       Seluruh pengguna (Nasional)
                     </label>
                   </div>
                   {!targetAll ? (
-                    <div className="rounded-lg border border-border-neutral">
-                      <div className="relative border-b border-border-neutral">
+                    <div className="rounded-2xl border border-line">
+                      <div className="relative border-b border-line">
                         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
                         <input
                           id="cari-wilayah"
@@ -242,13 +242,13 @@ export default function BroadcastPage() {
                           value={regionQuery}
                           onChange={(e) => setRegionQuery(e.target.value)}
                           placeholder="Cari kabupaten atau kota"
-                          className="min-h-12 w-full rounded-t-lg bg-white pl-9 pr-3 text-sm outline-none"
+                          className="min-h-12 w-full rounded-t-lg bg-surface pl-9 pr-3 text-sm outline-none"
                         />
                       </div>
                       <ul className="max-h-44 overflow-y-auto p-1">
                         {filteredRegions.map((r) => (
                           <li key={r.id}>
-                            <label className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-2 text-sm hover:bg-cream">
+                            <label className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-2 text-sm hover:bg-canvas">
                               <input
                                 type="checkbox"
                                 checked={targets.includes(r.id)}
@@ -262,7 +262,7 @@ export default function BroadcastPage() {
                       </ul>
                     </div>
                   ) : (
-                    <p className="flex items-start gap-2 rounded-lg bg-awas/5 px-3 py-2 text-xs font-medium text-awas">
+                    <p className="flex items-start gap-2 rounded-2xl border border-danger-ink/50 bg-surface px-3 py-2 text-xs font-medium text-awas">
                       <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                       Siaran nasional diterima seluruh pengguna aplikasi Wero.
                     </p>
@@ -283,20 +283,20 @@ export default function BroadcastPage() {
           <Card>
             <CardHeader title="Pratinjau notifikasi" description="Perkiraan tampilan di ponsel warga" />
             <div className="p-5">
-              <div className="rounded-2xl bg-navy p-4">
-                <div className="rounded-xl bg-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-outline bg-surface p-4">
+                <div className="rounded-xl bg-surface p-4 shadow-sm">
                   <div className="flex items-center gap-2 text-xs text-muted">
                     <BellRing className="size-3.5" aria-hidden /> Wero · Sekarang
                   </div>
                   <div className="mt-2 flex items-start gap-3">
-                    <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${sev.className}`}>
+                    <span className={`grid size-9 shrink-0 place-items-center rounded-2xl ${sev.className}`}>
                       <sev.Icon className="size-5" aria-hidden />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#1A1D21]">
+                      <p className="text-sm font-bold text-ink">
                         {severity} {HAZARD_LABEL[hazard]}
                       </p>
-                      <p className="mt-0.5 break-words text-sm text-[#1A1D21]">{headline || 'Judul peringatan tampil di sini'}</p>
+                      <p className="mt-0.5 break-words text-sm text-ink">{headline || 'Judul peringatan tampil di sini'}</p>
                       {message ? <p className="mt-1 break-words text-xs text-muted">{message}</p> : null}
                     </div>
                   </div>
@@ -327,7 +327,7 @@ export default function BroadcastPage() {
         onClose={() => setConfirming(false)}
         onConfirm={() => void send()}
       >
-        <dl className="space-y-2 rounded-lg border border-border-neutral bg-cream/60 p-3 text-[#1A1D21]">
+        <dl className="space-y-2 rounded-2xl border border-line bg-surface p-3 text-ink">
           <div className="flex items-center gap-2">
             <dt className="sr-only">Status</dt>
             <dd>

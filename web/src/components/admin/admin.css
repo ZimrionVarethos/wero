@@ -1,0 +1,31 @@
+.admin-panel { color: var(--ink); }
+.admin-panel .text-awas { color: var(--danger-ink); }
+.admin-panel .text-aman { color: var(--success-ink); }
+.admin-panel .text-info { color: var(--info-ink); }
+.admin-panel .text-siaga { color: var(--warning-ink); }
+.admin-sidebar { background: var(--surface); color: var(--ink); border-right: 1px solid var(--line); }
+.admin-sidebar-wordmark { min-height: 34px; display: inline-flex; align-items: center; }
+.admin-topbar { position: sticky; top: 0; z-index: 30; display: flex; min-height: 72px; align-items: center; gap: 12px; padding: 12px clamp(16px,3vw,32px); border-bottom: 1px solid var(--line); background: var(--surface); }
+.admin-theme-control { display: inline-flex; flex-shrink: 0; }
+.admin-theme-control .theme-toggle { position: static; box-shadow: none; }
+.admin-card { min-width: 0; overflow: hidden; }
+.admin-card-header { min-height: 76px; }
+.admin-panel table { width: 100%; border-collapse: collapse; background: var(--surface); color: var(--ink); font-size: 14px; }
+.admin-panel th { background: var(--surface); color: var(--muted); text-align: left; font-size: 11px; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; }
+.admin-panel :is(th,td) { padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.admin-panel tbody tr:last-child td { border-bottom: 0; }
+.admin-panel tbody tr:hover { background: var(--canvas); }
+.admin-panel :is(input,select,textarea) { color-scheme: inherit; }
+.admin-panel input[type=checkbox],.admin-panel input[type=radio] { accent-color: var(--primary); }
+.admin-panel :is(button,a):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.admin-panel dialog { max-height: calc(100svh - 32px); overflow-y: auto; }
+.admin-panel .maplibregl-ctrl-group { background: var(--surface); }
+:root[data-theme="dark"] .admin-panel .maplibregl-ctrl-icon { filter: invert(1); }
+@media(max-width:639px) {
+  .admin-topbar { min-height: 64px; gap: 8px; }
+  .admin-panel :is(th,td) { padding: 12px 14px; }
+  .admin-page-header { align-items: stretch; }
+  .admin-page-header > div { max-width: 100%; }
+  .admin-panel dialog { width: calc(100vw - 24px); }
+}
+@media(prefers-reduced-motion:reduce) { .admin-panel * { scroll-behavior: auto; } }

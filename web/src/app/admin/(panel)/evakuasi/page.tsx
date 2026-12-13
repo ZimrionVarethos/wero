@@ -188,7 +188,7 @@ export default function EvacuationPage() {
             onPick={form ? (pt) => setForm((f) => (f ? { ...f, point: pt } : f)) : undefined}
             label="Peta titik evakuasi"
           />
-          <div className="pointer-events-none absolute left-3 top-3 mr-14 flex flex-col items-start gap-2">
+          <div className="pointer-events-none absolute bottom-10 left-3 right-3 flex flex-col items-start gap-2">
             <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-full border border-navy bg-surface px-3.5 py-1.5 text-xs font-semibold text-navy shadow-[0_2px_0_#10263D]">
               <span className="flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-aman" aria-hidden /> Titik kumpul
@@ -201,7 +201,7 @@ export default function EvacuationPage() {
               </span>
             </div>
             {form ? (
-              <p role="status" className="rounded-full bg-navy px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_2px_0_#071B2B]">
+              <p role="status" className="rounded-2xl border border-outline bg-surface px-3.5 py-2 text-xs font-semibold text-ink shadow-[0_2px_0_#071B2B]">
                 Klik peta untuk {form.point ? 'memindahkan' : 'menentukan'} lokasi titik
               </p>
             ) : null}
@@ -210,7 +210,7 @@ export default function EvacuationPage() {
 
         {form ? (
           <Card as="aside" className="flex min-h-0 flex-col">
-            <div className="flex items-center gap-2 border-b border-border-neutral px-3 py-2">
+            <div className="flex items-center gap-2 border-b border-line px-3 py-2">
               <Button variant="ghost" size="sm" icon={ArrowLeft} onClick={() => setForm(null)}>
                 Daftar titik
               </Button>
@@ -235,7 +235,7 @@ export default function EvacuationPage() {
               />
               <div>
                 <p className="mb-1.5 text-sm font-semibold text-navy">Lokasi</p>
-                <div className={`flex items-center gap-2 rounded-lg border px-3 py-3 text-sm ${errors.point ? 'border-awas/50 bg-awas/5' : 'border-border-neutral bg-cream/60'}`}>
+                <div className={`flex items-center gap-2 rounded-lg border px-3 py-3 text-sm ${errors.point ? 'border-danger-ink/50 bg-surface' : 'border-line bg-surface'}`}>
                   <MapPin className="size-4 shrink-0 text-muted" aria-hidden />
                   {form.point ? (
                     <span className="font-mono">
@@ -253,13 +253,13 @@ export default function EvacuationPage() {
               </div>
               <TextField label="Alamat" value={form.address} maxLength={300} onChange={(e) => setForm({ ...form, address: e.target.value })} />
               <TextArea label="Keterangan" rows={3} maxLength={1000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} hint="Misalnya akses jalan, fasilitas, atau penanggung jawab" />
-              <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-canvas px-4">
+              <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-surface px-4">
                 <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} className="size-5 accent-[#10263D]" />
                 <span className="text-sm font-semibold text-navy">Aktif dan tampil di aplikasi warga</span>
               </label>
               {!me.isSuper ? <p className="text-xs text-muted">Titik disimpan untuk wilayah {me.regionName ?? 'tugas Anda'}.</p> : null}
 
-              <div className="flex flex-wrap gap-2 border-t border-border-neutral pt-4">
+              <div className="flex flex-wrap gap-2 border-t border-line pt-4">
                 <Button type="submit" loading={saving} className="flex-1">
                   {form.id ? 'Simpan perubahan' : 'Simpan titik'}
                 </Button>
@@ -278,7 +278,7 @@ export default function EvacuationPage() {
           </Card>
         ) : (
           <Card as="aside" className="flex min-h-0 flex-col">
-            <div className="space-y-3 border-b border-border-neutral p-4">
+            <div className="space-y-3 border-b border-line p-4">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
                 <label htmlFor="cari-titik" className="sr-only">
@@ -323,7 +323,7 @@ export default function EvacuationPage() {
                   {items.length === 0 ? 'Tambahkan titik kumpul pertama untuk wilayah Anda.' : 'Ubah kata kunci atau jenis titik.'}
                 </EmptyState>
               ) : (
-                <ul aria-label="Daftar titik evakuasi" className="divide-y divide-border-neutral">
+                <ul aria-label="Daftar titik evakuasi" className="divide-y divide-line">
                   {visible.map((p) => (
                     <li key={p.id} className="flex items-start gap-3 px-4 py-3.5">
                       <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: KIND_COLOR[p.kind], opacity: p.is_active ? 1 : 0.4 }} aria-hidden />

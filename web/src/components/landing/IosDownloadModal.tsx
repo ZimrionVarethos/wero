@@ -73,7 +73,7 @@ export default function IosDownloadModal({
           </div>
 
           <div className="mt-5 space-y-3 overflow-y-auto pr-1">
-            <div className="rounded-[20px] border border-line bg-canvas p-4">
+            <div className="rounded-[20px] border border-line bg-surface p-4">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-navy bg-peach text-orange">
                   <Download className="size-4" />
@@ -102,7 +102,7 @@ export default function IosDownloadModal({
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-line bg-canvas p-4">
+            <div className="rounded-[20px] border border-line bg-surface p-4">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-navy bg-surface text-navy">
                   <Smartphone className="size-4" />
@@ -119,7 +119,7 @@ export default function IosDownloadModal({
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-line bg-canvas p-4">
+            <div className="rounded-[20px] border border-line bg-surface p-4">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-navy bg-peach text-orange">
                   <HelpCircle className="size-4" />
@@ -149,7 +149,7 @@ export default function IosDownloadModal({
               href="https://github.com/ZimrionVarethos/wero/actions"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white shadow-[0_2px_0_#071B2B] transition-colors hover:bg-[#173554] sm:w-auto"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary shadow-[0_2px_0_#071B2B] transition-colors hover:bg-[var(--primary-hover)] sm:w-auto"
             >
               <Apple className="size-4 fill-current" />
               <span>Unduh File IPA</span>

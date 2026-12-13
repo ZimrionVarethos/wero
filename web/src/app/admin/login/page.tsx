@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Alert, Button, TextField } from "@/components/admin/ui";
+import ThemeToggle from "@/components/ThemeToggle";
+import "@/components/admin/admin.css";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -57,7 +59,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-canvas lg:grid-cols-[minmax(0,5.5fr)_minmax(0,5fr)]">
+    <div className="admin-panel grid min-h-screen bg-canvas lg:grid-cols-[minmax(0,5.5fr)_minmax(0,5fr)]">
       {/* Panel visual kiri — lanskap Merapi Saat Fajar */}
       <section className="relative hidden flex-col justify-between overflow-hidden bg-navy-deep p-10 xl:p-14 lg:flex border-r-[1.5px] border-navy">
         <div className="absolute inset-0 z-0">
@@ -128,35 +130,25 @@ export default function AdminLoginPage() {
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-navy bg-surface px-4 text-sm font-semibold text-navy transition-colors hover:bg-peach"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-outline bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-canvas"
           >
             <ArrowLeft className="size-4" aria-hidden /> Kembali ke Beranda
           </Link>
+          <div className="admin-theme-control"><ThemeToggle /></div>
         </div>
 
         {/* Banner mobile Merapi Saat Fajar */}
-        <div className="relative mt-4 overflow-hidden rounded-[20px] border-[1.5px] border-navy bg-navy-deep p-5 text-white shadow-[0_3px_0_#10263D] lg:hidden">
-          <Image
-            src="/merapi-fajar-web.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            aria-hidden="true"
-            className="object-cover object-[center_38%] opacity-45"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#071B2B]/90 via-[#071B2B]/65 to-[#071B2B]/35"
-            aria-hidden="true"
-          />
+        <div className="relative mt-4 overflow-hidden rounded-[20px] border border-outline bg-surface p-5 text-ink shadow-[0_2px_0_var(--shadow)] lg:hidden">
           <div className="relative flex items-center justify-between gap-3">
             <Image
-              src="/logo-wero-white.png"
+              src="/logo-wero.png"
               alt="Wero"
               width={104}
               height={32}
-              className="h-8 w-auto"
+              className="theme-logo-day h-8 w-auto"
             />
-            <span className="rounded-full border border-navy bg-peach px-3 py-1 text-[11px] font-bold text-navy">
+            <Image src="/logo-wero-white.png" alt="Wero" width={104} height={32} className="theme-logo-night h-8 w-auto" />
+            <span className="rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-bold text-orange">
               Portal Petugas
             </span>
           </div>

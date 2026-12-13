@@ -39,7 +39,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
   return (
     <div>
       <dt className="text-xs font-semibold text-muted">{label}</dt>
-      <dd className="mt-0.5 text-sm font-medium text-[#1A1D21]">{children}</dd>
+      <dd className="mt-0.5 text-sm font-medium text-ink">{children}</dd>
     </div>
   );
 }
@@ -87,7 +87,7 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
 
   return (
     <Card as="aside" className="flex min-h-0 flex-col">
-      <div className="flex items-center gap-2 border-b border-border-neutral px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-line px-3 py-2">
         <Button variant="ghost" size="sm" icon={ArrowLeft} onClick={onClose}>
           Daftar kasus
         </Button>
@@ -108,7 +108,7 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <SosStatusPill status={detail.status} />
-                {!detail.inside_region ? <span className="rounded-full bg-cream px-2 py-0.5 text-xs font-semibold text-muted">Zona penyangga</span> : null}
+                {!detail.inside_region ? <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-muted">Zona penyangga</span> : null}
               </div>
               <h2 className="mt-2 text-xl font-bold text-navy">{detail.victim_name}</h2>
               <p className="text-sm text-muted">Dibuat {formatDateTime(detail.created_at)}, {formatAgo(detail.created_at)}</p>
@@ -121,11 +121,11 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
               <DetailRow label="Akurasi GPS">{detail.accuracy_m != null ? `${Math.round(detail.accuracy_m)} m` : 'Tidak tersedia'}</DetailRow>
             </dl>
 
-            <div className="rounded-lg border border-navy/15 bg-navy/[0.03] p-4">
+            <div className="rounded-2xl border border-line bg-surface p-4">
               <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy">
                 <LockKeyhole className="size-3.5" aria-hidden /> Lokasi tepat
               </p>
-              <p className="mt-1.5 font-mono text-sm text-[#1A1D21]">
+              <p className="mt-1.5 font-mono text-sm text-ink">
                 {detail.lat.toFixed(6)}, {detail.lng.toFixed(6)}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -142,7 +142,7 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
             {detail.note ? (
               <div>
                 <h3 className="text-sm font-bold text-navy">Catatan korban</h3>
-                <p className="mt-1 whitespace-pre-line text-sm text-[#1A1D21]">{detail.note}</p>
+                <p className="mt-1 whitespace-pre-line text-sm text-ink">{detail.note}</p>
               </div>
             ) : null}
 
@@ -153,7 +153,7 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
               ) : (
                 <ul className="mt-2 space-y-2">
                   {detail.responders.map((r, i) => (
-                    <li key={`${r.name}-${i}`} className="flex items-center gap-3 rounded-lg border border-border-neutral px-3 py-2">
+                    <li key={`${r.name}-${i}`} className="flex items-center gap-3 rounded-2xl border border-line px-3 py-2">
                       <UserRound className="size-4 text-muted" aria-hidden />
                       <span className="text-sm font-semibold text-navy">{r.name}</span>
                       <span className="ml-auto text-xs text-muted">
@@ -167,7 +167,7 @@ function SosDetailPanel({ id, onClose, onChanged }: { id: string; onClose: () =>
 
             {open && <AssignmentPanel sosId={id} onAssigned={() => { adminFetch<SosDetail>(`/api/sos/${id}`).then(d=>{setDetail(d);onChanged(d);}).catch(e=>setError(errorMessage(e))); }} />}
             {open ? (
-              <div className="grid gap-2 border-t border-border-neutral pt-5 sm:grid-cols-2">
+              <div className="grid gap-2 border-t border-line pt-5 sm:grid-cols-2">
                 <Button variant="primary" icon={CheckCircle2} onClick={() => setDialog('RESOLVED')}>
                   Tandai selesai
                 </Button>
@@ -281,7 +281,7 @@ export default function SosPage() {
             onSelect={select}
             label="Peta SOS di wilayah tugas"
           />
-          <div className="pointer-events-none absolute left-3 top-3 mr-14 flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-white/95 px-3 py-2 text-xs font-medium text-[#1A1D21] shadow-sm">
+          <div className="pointer-events-none absolute bottom-10 left-3 right-3 flex flex-wrap gap-x-3 gap-y-1 rounded-2xl border border-line bg-surface px-3 py-2 text-xs font-medium text-ink shadow-sm">
             <span className="flex items-center gap-1.5">
               <span className="size-2.5 rounded-full bg-awas" aria-hidden /> Menunggu penolong
             </span>
@@ -298,7 +298,7 @@ export default function SosPage() {
           <SosDetailPanel key={selected} id={selected} onClose={close} onChanged={onChanged} />
         ) : (
           <Card as="aside" className="flex min-h-0 flex-col">
-            <div className="space-y-3 border-b border-border-neutral p-4">
+            <div className="space-y-3 border-b border-line p-4">
               <Segmented label="Saring status SOS" value={filter} options={FILTERS} onChange={setFilter} />
               {filter === 'OPEN' && rows ? (
                 <p className="text-sm text-muted">
@@ -315,10 +315,10 @@ export default function SosPage() {
                   {filter === 'OPEN' ? 'Kasus baru akan muncul otomatis.' : 'Belum ada kasus dengan status ini di wilayah Anda.'}
                 </EmptyState>
               ) : (
-                <ul aria-label="Daftar kasus SOS" className="divide-y divide-border-neutral">
+                <ul aria-label="Daftar kasus SOS" className="divide-y divide-line">
                   {rows.map((r) => (
                     <li key={r.id}>
-                      <button type="button" onClick={() => select(r.id)} className="w-full px-4 py-3.5 text-left hover:bg-cream/60 focus-visible:bg-cream">
+                      <button type="button" onClick={() => select(r.id)} className="w-full px-4 py-3.5 text-left hover:bg-canvas focus-visible:bg-canvas">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-navy">{r.victim_first_name}</span>
                           <span className="text-xs tabular-nums text-muted">{formatAgo(r.created_at)}</span>

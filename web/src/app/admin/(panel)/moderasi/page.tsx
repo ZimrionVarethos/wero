@@ -98,10 +98,10 @@ export default function ModerationPage() {
                       <span className="ml-auto text-muted">{formatAgo(r.report_created_at)}</span>
                     </div>
 
-                    <div className="mt-3 rounded-lg border border-border-neutral bg-cream/50 p-4">
+                    <div className="mt-3 rounded-2xl border border-line bg-surface p-4">
                       <p className="text-xs text-muted">Unggahan {r.author_name ?? 'pengguna'}</p>
                       {r.post_title ? <p className="mt-1 font-semibold text-navy">{r.post_title}</p> : null}
-                      <p className="mt-1 line-clamp-5 whitespace-pre-line text-sm text-[#1A1D21]">{r.post_body ?? 'Unggahan tidak ditemukan.'}</p>
+                      <p className="mt-1 line-clamp-5 whitespace-pre-line text-sm text-ink">{r.post_body ?? 'Unggahan tidak ditemukan.'}</p>
                     </div>
 
                     {r.details ? (
@@ -139,7 +139,7 @@ export default function ModerationPage() {
           {history.length === 0 ? (
             <EmptyState icon={History} title="Belum ada tindakan" />
           ) : (
-            <ol className="divide-y divide-border-neutral">
+            <ol className="divide-y divide-line">
               {history.map((h) => (
                 <li key={h.id} className="px-5 py-3">
                   <p className="text-sm font-semibold text-navy">{ACTION_LABEL[h.action] ?? h.action}</p>

@@ -212,7 +212,7 @@ export default function MagmaMonitor({
         {catalogError && (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2.5 rounded-2xl border border-orange/40 bg-peach/45 p-4 text-sm font-medium text-navy"
+            className="mt-4 flex items-start gap-2.5 rounded-2xl border border-orange/40 bg-surface p-4 text-sm font-medium text-navy"
           >
             <AlertTriangle
               className="mt-0.5 size-4 shrink-0 text-orange"
@@ -254,8 +254,8 @@ export default function MagmaMonitor({
                       onClick={() => selectVolcano(item.code)}
                       className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                         active
-                          ? "border-navy bg-navy text-white"
-                          : "border-line bg-canvas text-navy hover:border-navy"
+                          ? "border-primary bg-primary text-on-primary"
+                          : "border-line bg-surface text-ink hover:border-outline"
                       }`}
                     >
                       {active && (
@@ -372,7 +372,7 @@ export default function MagmaMonitor({
                 </div>
 
                 {report.visual && (
-                  <div className="rounded-2xl border border-line/80 bg-canvas p-4">
+                  <div className="rounded-2xl border border-line bg-surface p-4">
                     <h3 className="text-xs font-bold tracking-wider text-navy uppercase">
                       Pengamatan Visual &amp; Aktivitas
                     </h3>
@@ -383,7 +383,7 @@ export default function MagmaMonitor({
                 )}
 
                 {report.recommendation && (
-                  <div className="rounded-2xl border border-navy/25 bg-peach/35 p-4">
+                  <div className="rounded-2xl border border-line border-l-4 border-l-orange bg-surface p-4">
                     <h3 className="text-xs font-bold tracking-wider text-navy uppercase">
                       Rekomendasi Resmi Sumber
                     </h3>

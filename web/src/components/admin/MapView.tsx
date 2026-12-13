@@ -4,6 +4,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource, Map as MLMap, MapMouseEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
+import { Map, Satellite } from 'lucide-react';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
 
@@ -246,16 +247,18 @@ export default function MapView({
           <button
             type="button"
             onClick={() => setMapMode('satellite')}
-            className={`rounded-full px-3 py-1 transition-colors ${mapMode === 'satellite' ? 'bg-navy text-white' : 'text-navy hover:bg-canvas'}`}
+            aria-pressed={mapMode === 'satellite'}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${mapMode === 'satellite' ? 'bg-primary text-on-primary' : 'text-navy hover:bg-canvas'}`}
           >
-            🛰️ Satelit Realistis
+            <Satellite className="size-3.5" aria-hidden /> Satelit
           </button>
           <button
             type="button"
             onClick={() => setMapMode('streets')}
-            className={`rounded-full px-3 py-1 transition-colors ${mapMode === 'streets' ? 'bg-navy text-white' : 'text-navy hover:bg-canvas'}`}
+            aria-pressed={mapMode === 'streets'}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${mapMode === 'streets' ? 'bg-primary text-on-primary' : 'text-navy hover:bg-canvas'}`}
           >
-            🗺️ Peta Jalan
+            <Map className="size-3.5" aria-hidden /> Peta jalan
           </button>
         </div>
       )}

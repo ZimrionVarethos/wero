@@ -7,7 +7,7 @@ export type { MapPoint } from './MapView';
 export const AdminMap = dynamic(() => import('./MapView'), {
   ssr: false,
   loading: () => (
-    <div className="grid h-full w-full place-items-center bg-cream text-sm text-muted" role="status">
+    <div className="grid h-full w-full place-items-center bg-surface text-sm text-muted" role="status">
       Memuat peta
     </div>
   ),

@@ -5,7 +5,7 @@
   --navy: #10263d;
   --navy-deep: #071b2b;
   --canvas: #f2f5f5;
-  --surface: #fcfcfa;
+  --surface: #ffffff;
   --line: #c7d2d9;
   --muted: #42586a;
   --on-hero: #ffffff;
@@ -23,7 +23,7 @@
 
   /* Warna semantik status resmi */
   --status-awas: #c62828;
-  --status-siaga: #d84315;
+  --status-siaga: #cf3d12;
   --status-waspada: #b26a00;
   --status-aman: #2e7d32;
   --status-info: #1565c0;
@@ -37,6 +37,10 @@
   --surface-glass: #fcfcfa99;
   --peach-soft: #ffe1cf75;
   --shadow: #10263d24;
+  --danger-ink: #b42323;
+  --success-ink: #21663d;
+  --info-ink: #17518b;
+  --warning-ink: #8d5300;
   --foreground: var(--ink);
   color-scheme: light;
 }
@@ -57,6 +61,10 @@
   --surface-glass: #17374799;
   --peach-soft: #d38d5b1c;
   --shadow: #00000045;
+  --danger-ink: #ffb4ab;
+  --success-ink: #9fe1b6;
+  --info-ink: #acd5ff;
+  --warning-ink: #ffd58a;
   color-scheme: dark;
 }
 
@@ -75,6 +83,10 @@
   --color-outline: var(--outline);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
+  --color-danger-ink: var(--danger-ink);
+  --color-success-ink: var(--success-ink);
+  --color-info-ink: var(--info-ink);
+  --color-warning-ink: var(--warning-ink);
   --color-accent: var(--accent);
   --color-cream: var(--cream);
   --color-border-neutral: var(--border);

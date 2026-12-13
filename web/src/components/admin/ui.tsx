@@ -96,7 +96,7 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="admin-page-header mb-6 flex flex-wrap items-end justify-between gap-4 rounded-[20px] border border-outline bg-surface p-5 sm:p-6">
       <div className="min-w-0">
         <h1 className="text-2xl font-bold tracking-tight text-navy">{title}</h1>
         {description ? (
@@ -121,7 +121,7 @@ export function Card({
 }) {
   return (
     <Tag
-      className={`rounded-[20px] border border-line bg-surface shadow-[0_2px_0_rgba(16,38,61,0.08)] ${className}`}
+      className={`admin-card rounded-[20px] border border-outline bg-surface shadow-[0_2px_0_var(--shadow)] ${className}`}
     >
       {children}
     </Tag>
@@ -138,7 +138,7 @@ export function CardHeader({
   description?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+    <div className="admin-card-header flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-5 py-4">
       <div>
         <h2 className="text-[17px] font-bold text-navy">{title}</h2>
         {description ? (
@@ -154,14 +154,14 @@ type Variant = "primary" | "accent" | "secondary" | "danger" | "ghost";
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    "bg-navy text-white border border-navy shadow-[0_2px_0_#071B2B] hover:bg-[#173554]",
+    "bg-primary text-on-primary border border-primary shadow-[0_2px_0_var(--shadow)] hover:bg-[var(--primary-hover)]",
   accent:
-    "bg-peach text-navy border-[1.5px] border-navy shadow-[0_2px_0_#10263D] hover:bg-[#ffd4b8]",
+    "bg-surface text-ink border border-outline shadow-[0_2px_0_var(--shadow)] hover:bg-canvas",
   secondary:
-    "bg-surface text-navy border border-navy hover:bg-canvas",
+    "bg-surface text-ink border border-outline hover:bg-canvas",
   danger:
-    "bg-surface text-awas border border-awas/65 hover:bg-awas/5",
-  ghost: "text-navy hover:bg-navy/5",
+    "bg-surface text-danger-ink border border-danger-ink/65 hover:bg-canvas",
+  ghost: "text-ink hover:bg-canvas",
 };
 
 export function Button({
@@ -332,7 +332,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors ${
               selected
-                ? "bg-navy text-white"
+                ? "bg-primary text-on-primary"
                 : "text-navy hover:bg-canvas"
             }`}
           >
@@ -340,7 +340,7 @@ export function Segmented<T extends string>({
             {o.count !== undefined ? (
               <span
                 className={`rounded-full px-1.5 text-xs tabular-nums ${
-                  selected ? "bg-peach text-navy font-bold" : "bg-canvas text-muted"
+                  selected ? "bg-surface text-ink font-bold" : "bg-surface text-muted"
                 }`}
               >
                 {o.count}
@@ -355,17 +355,17 @@ export function Segmented<T extends string>({
 
 const ALERT_STYLE = {
   error: {
-    className: "border-awas/35 bg-[#FFEBEE] text-awas",
+    className: "border-danger-ink/50 bg-surface text-danger-ink",
     Icon: CircleAlert,
     role: "alert",
   },
   success: {
-    className: "border-aman/35 bg-[#E8F5E9] text-aman",
+    className: "border-success-ink/50 bg-surface text-success-ink",
     Icon: CheckCircle2,
     role: "status",
   },
   info: {
-    className: "border-navy/35 bg-peach/50 text-navy",
+    className: "border-line bg-surface text-ink",
     Icon: Info,
     role: "status",
   },
@@ -506,7 +506,7 @@ export function ConfirmDialog({
             </div>
           ) : null}
         </div>
-        <div className="mt-6 flex justify-end gap-2 border-t border-line bg-canvas px-6 py-4">
+        <div className="mt-6 flex flex-wrap justify-end gap-2 border-t border-line bg-surface px-6 py-4">
           <Button
             type="button"
             variant="secondary"

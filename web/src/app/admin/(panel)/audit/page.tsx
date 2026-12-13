@@ -110,7 +110,7 @@ export default function AuditPage() {
 
       <Card className="mb-6">
         <form onSubmit={search} className="flex flex-wrap items-end gap-3 p-5" noValidate>
-          <div className="min-w-[260px] flex-1">
+          <div className="min-w-0 w-full sm:min-w-[260px] sm:flex-1">
             <TextField
               label="ID kasus atau objek"
               value={targetInput}
@@ -141,7 +141,7 @@ export default function AuditPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="border-b border-border-neutral text-xs uppercase tracking-wider text-muted">
+                <tr className="border-b border-line text-xs uppercase tracking-wider text-muted">
                   <th scope="col" className="px-5 py-3 font-semibold">Waktu</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Tindakan</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Objek</th>
@@ -149,9 +149,9 @@ export default function AuditPage() {
                   <th scope="col" className="px-5 py-3 font-semibold">Tanda tangan</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border-neutral">
+              <tbody className="divide-y divide-line">
                 {rows.map((r) => (
-                  <tr key={r.id} className="hover:bg-cream/50">
+                  <tr key={r.id} className="hover:bg-canvas">
                     <td className="whitespace-nowrap px-5 py-3 tabular-nums text-muted">{formatDateTime(r.occurred_at)}</td>
                     <td className="px-5 py-3 font-semibold text-navy">{AUDIT_ACTION_LABEL[r.action] ?? r.action}</td>
                     <td className="px-5 py-3">

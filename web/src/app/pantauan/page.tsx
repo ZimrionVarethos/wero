@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import MagmaMonitor from "@/components/MagmaMonitor";
 import PublicNav from "@/components/landing/PublicNav";
@@ -17,28 +16,16 @@ export default function PantauanPage() {
       <ScenicBackground compact />
       <PublicNav active="kabar" variant="light" />
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pb-16 pt-2 sm:px-10">
-        <div className="mb-6 overflow-hidden rounded-[20px] border-[1.5px] border-navy bg-navy-deep text-white shadow-[0_3px_0_#10263D]">
+        <div className="mb-6 overflow-hidden rounded-[20px] border border-outline bg-surface text-ink shadow-[0_2px_0_var(--shadow)]">
           <div className="relative px-6 py-7 sm:px-8 sm:py-9">
-            <Image
-              src="/merapi-fajar-web.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 1040px) 100vw, 1040px"
-              aria-hidden="true"
-              className="object-cover object-[center_35%] opacity-45"
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-[#071B2B]/90 via-[#071B2B]/65 to-[#071B2B]/30"
-              aria-hidden="true"
-            />
             <div className="relative max-w-xl">
               <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-xs font-bold text-navy">
                 Kabar Merapi &amp; Katalog Nasional
               </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 Kenali status gunung dari sumbernya.
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#D6EEF2]">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 Tanggal laporan dan waktu sinkronisasi ditampilkan terpisah agar
                 warga selalu mengetahui kesegaran informasi.
               </p>

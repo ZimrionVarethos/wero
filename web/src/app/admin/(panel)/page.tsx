@@ -98,10 +98,10 @@ export default function OverviewPage() {
               Kasus baru akan muncul di sini dan di halaman pemantauan SOS.
             </EmptyState>
           ) : (
-            <ul className="divide-y divide-border-neutral">
+            <ul className="divide-y divide-line">
               {open.slice(0, 6).map((s) => (
                 <li key={s.id}>
-                  <Link href={`/admin/sos?kasus=${s.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 hover:bg-cream/60">
+                  <Link href={`/admin/sos?kasus=${s.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 hover:bg-canvas">
                     <SosStatusPill status={s.status} />
                     <span className="font-semibold text-navy">{s.victim_first_name}</span>
                     <span className="text-sm text-muted">
@@ -130,7 +130,7 @@ export default function OverviewPage() {
           ) : activity.length === 0 ? (
             <EmptyState icon={Inbox} title="Belum ada aktivitas" />
           ) : (
-            <ol className="divide-y divide-border-neutral">
+            <ol className="divide-y divide-line">
               {activity.map((a) => (
                 <li key={a.id} className="flex items-start gap-3 px-5 py-3">
                   <ClipboardList className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />

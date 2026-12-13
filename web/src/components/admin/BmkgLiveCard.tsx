@@ -97,8 +97,8 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
   const isTsunami = /tsunami/i.test(quake?.Potensi || '');
 
   return (
-    <Card className="overflow-hidden border-navy/20 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-neutral bg-gradient-to-r from-navy/[0.04] to-navy/[0.01] px-5 py-3.5">
+    <Card className="overflow-hidden ">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="relative flex size-3">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -115,7 +115,7 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
           type="button"
           onClick={() => void fetchBmkg()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-navy/70 disabled:opacity-50"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-ink hover:bg-canvas disabled:opacity-50"
         >
           <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden />
           Perbarui data
@@ -145,12 +145,12 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
           <div className="space-y-4">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">
-                <div className="flex flex-col items-center justify-center rounded-xl bg-navy p-3 text-white min-w-20">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface p-3 text-ink min-w-20">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
                     Magnitude
                   </span>
                   <span className="text-2xl font-black">{quake.Magnitude ?? '-'}</span>
-                  <span className="text-[10px] text-white/80">{quake.Kedalaman ?? '-'}</span>
+                  <span className="text-[10px] text-muted">{quake.Kedalaman ?? '-'}</span>
                 </div>
 
                 <div className="space-y-1">
@@ -160,7 +160,7 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
                       {isTsunami ? 'Potensi Tsunami' : 'Gempa Bumi'}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-navy/75">
+                  <p className="text-xs font-medium text-muted">
                     {SEVERITY_HINT[severity]}
                   </p>
                   <p className="flex items-center gap-1 text-sm font-bold text-navy">
@@ -175,7 +175,7 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
                   href={`https://data.bmkg.go.id/DataMKG/TEWS/${quake.Shakemap}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative flex items-center gap-2 rounded-lg border border-border-neutral bg-cream/30 p-2 text-xs font-semibold text-navy hover:bg-cream"
+                  className="group relative flex items-center gap-2 rounded-2xl border border-line bg-surface p-2 text-xs font-semibold text-navy hover:bg-canvas"
                 >
                   <span className="truncate max-w-36">Peta Shakemap BMKG</span>
                   <ExternalLink className="size-3.5 text-muted group-hover:text-navy" aria-hidden />
@@ -183,7 +183,7 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
               ) : null}
             </div>
 
-            <div className="grid gap-2 rounded-lg border border-border-neutral bg-cream/40 p-3 text-xs sm:grid-cols-2 md:grid-cols-4">
+            <div className="grid gap-2 rounded-2xl border border-line bg-surface p-3 text-xs sm:grid-cols-2 md:grid-cols-4">
               <div>
                 <span className="text-muted block">Waktu Gempa:</span>
                 <span className="font-semibold text-navy">
@@ -244,7 +244,7 @@ export function BmkgLiveCard({ onUseInDraft, onBroadcasted }: BmkgLiveCardProps)
             Pengumuman resmi dari BMKG TEWS akan dipublikasikan ke daftar notifikasi seluruh warga
             dan memicu pemberitahuan darurat ke aplikasi Wero:
           </p>
-          <div className="rounded-lg border border-border-neutral bg-cream/60 p-3 text-[#1A1D21]">
+          <div className="rounded-2xl border border-line bg-surface p-3 text-ink">
             <div className="flex items-center gap-2">
               <SeverityBadge level={severity} />
               <span className="font-bold text-navy">Gempa M {quake?.Magnitude}</span>
