@@ -225,7 +225,7 @@ export default function Home() {
         {/* Seksi Pratinjau Langsung & Unduhan */}
         <section id="demo" className="fajar-section pt-0">
           <div className="fajar-shell grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div>
+            <div className="scenic-copy-surface">
               <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
                 <Smartphone className="size-3.5 text-orange" aria-hidden="true" />
                 Aplikasi Warga · Pratinjau Langsung
@@ -295,7 +295,7 @@ export default function Home() {
         {/* Seksi Simulasi Edukasi Gunung Api 3D */}
         <section id="simulasi" className="fajar-section pt-0">
           <div className="fajar-shell">
-            <div className="mb-5 max-w-2xl">
+            <div className="scenic-copy-surface mb-5 max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
                 Simulasi Edukasi · Gunung Rekaan
               </span>
@@ -346,7 +346,7 @@ export default function Home() {
               </div>
             </article>
 
-            <div className="fajar-faq space-y-3">
+            <div className="scenic-copy-surface fajar-faq space-y-3">
               <h2 className="mb-3 text-2xl font-bold text-navy">
                 Pertanyaan umum
               </h2>

@@ -1,15 +1,98 @@
-.scenic-background { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; user-select: none; background-image: radial-gradient(var(--line) .7px, transparent .7px); background-size: 24px 24px; }
-.scenic-landscape { position: absolute; width: 100%; height: clamp(360px, 36vw, 620px); min-width: 1000px; left: 50%; transform: translateX(-50%); shape-rendering: crispEdges; opacity: .82; mask-image: linear-gradient(180deg, transparent, black 13%, black 74%, transparent); }
-.scenic-landscape-top { top: -28px; }
-.scenic-landscape-middle { top: 43%; opacity: .55; transform: translateX(-50%) scaleX(-1); }
-.scenic-landscape-bottom { bottom: -30px; }
-.scenic-background-compact .scenic-landscape-top { top: 70px; opacity: .45; }
-.scenic-background-compact .scenic-landscape-bottom { opacity: .5; }
-.scenic-night { opacity: 0; }
-:root[data-theme="dark"] .scenic-night { opacity: .75; }
-:root[data-theme="dark"] .scenic-day { opacity: 0; }
-:root[data-theme="dark"] .scenic-landscape { opacity: .72; }
-.scenic-hero-edge { position: absolute; width: 100%; height: clamp(54px, 7vw, 104px); bottom: -1px; left: 0; z-index: 0; pointer-events: none; shape-rendering: crispEdges; }
+﻿.scenic-background,
+.scenic-hero-edge {
+  --scenic-seam: 160px;
+  --scenic-image-height: calc(100svh + var(--scenic-seam));
+  --scenic-position: center top;
+  --scenic-filter: saturate(.88) brightness(1.06);
+  --scenic-veil: linear-gradient(90deg, #f2f5f51a 0%, #f2f5f552 18%, #f2f5f599 42%, #f2f5f599 58%, #f2f5f552 82%, #f2f5f51a 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.scenic-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+}
+
+.scenic-wallpaper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.scenic-wallpaper::before,
+.scenic-hero-edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--scenic-image-height);
+  background: url("/merapi-foothills-dense-v1.webp") var(--scenic-position) / cover no-repeat;
+  filter: var(--scenic-filter);
+}
+
+.scenic-wallpaper::before { top: calc(-1 * var(--scenic-seam)); }
+.scenic-hero-edge::before { top: 0; }
+
+.scenic-wallpaper::after,
+.scenic-hero-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scenic-veil);
+}
+
+.scenic-hero-edge {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: var(--scenic-seam);
+  overflow: hidden;
+  z-index: 0;
+  mask-image: linear-gradient(180deg, transparent, #000 94%);
+}
+
+.scenic-background-compact {
+  --scenic-veil: linear-gradient(90deg, #f2f5f5b8, #f2f5f5eb 34%, #f2f5f5eb 66%, #f2f5f5b8);
+}
+
+:root[data-theme="dark"] .scenic-background,
+:root[data-theme="dark"] .scenic-hero-edge {
+  --scenic-filter: saturate(.84) brightness(.62);
+  --scenic-veil: linear-gradient(90deg, #081b2726, #081b275c 25%, #081b2794 44%, #081b2794 56%, #081b275c 75%, #081b2726);
+}
+
+:root[data-theme="dark"] .scenic-background-compact {
+  --scenic-veil: linear-gradient(90deg, #081b276b, #081b27bd 34%, #081b27bd 66%, #081b276b);
+}
+
 .fajar-scenic-main { position: relative; isolation: isolate; }
 .fajar-scenic-main > section { position: relative; z-index: 1; }
-@media(max-width:639px) { .scenic-landscape { left: 35%; opacity: .52; min-width: 900px; } .scenic-landscape-middle { left: 65%; } .scenic-background { background-size: 28px 28px; } }
+
+.scenic-copy-surface {
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+@media(max-width:639px) {
+  .scenic-background,
+  .scenic-hero-edge {
+    --scenic-seam: 100px;
+    --scenic-position: 62% top;
+    --scenic-veil: linear-gradient(90deg, #f2f5f526, #f2f5f573 45%, #f2f5f526);
+  }
+  .scenic-background-compact { --scenic-veil: linear-gradient(90deg, #f2f5f5d1, #f2f5f5e6, #f2f5f5d1); }
+  :root[data-theme="dark"] .scenic-background,
+  :root[data-theme="dark"] .scenic-hero-edge { --scenic-veil: linear-gradient(90deg, #081b273d, #081b2770 45%, #081b273d); }
+  :root[data-theme="dark"] .scenic-background-compact { --scenic-veil: linear-gradient(90deg, #081b27a6, #081b27c4, #081b27a6); }
+}
+
+@media print { .scenic-background, .scenic-hero-edge { display: none; } }

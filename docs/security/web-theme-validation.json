@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T05:04:46.421Z",
+  "checkedAt": "2026-12-13T05:26:48.589Z",
   "preferencePersists": true,
   "themeAppliedBeforeHydration": true,
   "followsDeviceUntilExplicitChoice": true,
@@ -14,7 +14,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 390,
@@ -23,7 +23,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 640,
@@ -32,7 +32,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 768,
@@ -41,7 +41,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 1024,
@@ -50,7 +50,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 1440,
@@ -59,7 +59,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 1440,
@@ -68,7 +68,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3,
+      "scenery": 1,
       "path": "/"
     },
     {
@@ -78,7 +78,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/belajar"
     },
     {
@@ -88,7 +88,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/belajar/gunung-api"
     },
     {
@@ -98,7 +98,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/pantauan"
     },
     {
@@ -108,7 +108,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/demo"
     },
     {
@@ -118,7 +118,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 390,
@@ -127,7 +127,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 640,
@@ -136,7 +136,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 768,
@@ -145,7 +145,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 1024,
@@ -154,7 +154,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 1440,
@@ -163,7 +163,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3
+      "scenery": 1
     },
     {
       "width": 1440,
@@ -172,7 +172,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 3,
+      "scenery": 1,
       "path": "/"
     },
     {
@@ -182,7 +182,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/belajar"
     },
     {
@@ -192,7 +192,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/belajar/gunung-api"
     },
     {
@@ -202,7 +202,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/pantauan"
     },
     {
@@ -212,7 +212,7 @@
       "visibleIcons": 1,
       "toggleOutside": false,
       "navTextOverflow": false,
-      "scenery": 2,
+      "scenery": 1,
       "path": "/demo"
     }
   ],

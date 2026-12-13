@@ -18,7 +18,7 @@ Frontend final menggunakan Flutter Atlas di `lib/`. Perubahan pada prototipe `we
 
 Pertahankan loading, kosong, gagal, salinan tersimpan, dan aksi mencoba kembali. Status penting perlu teks/ikon selain warna. Jangan menambahkan data contoh sebagai pengganti laporan resmi yang gagal dimuat.
 
-Tema web diatur melalui `data-theme` pada elemen html, script tetap sebelum render di layout, dan `ThemeToggle`. Gunakan token `--ink`, `--surface`, `--canvas`, `--outline`, `--primary`, serta `--on-primary` untuk UI baru. Warna brand `--navy` tetap gelap; kelas lama `text-navy` memakai token tinta agar teks tetap terbaca pada kedua tema. `ScenicBackground` menyediakan ornamen SVG dekoratif dengan warna dari token `--scene-*`; tidak ada data pemantauan atau permintaan API pada ornamen. Label level/status resmi tidak diubah oleh tema.
+Tema web diatur melalui `data-theme` pada elemen html, script tetap sebelum render di layout, dan `ThemeToggle`. Gunakan token `--ink`, `--surface`, `--canvas`, `--outline`, `--primary`, serta `--on-primary` untuk UI baru. Warna brand `--navy` tetap gelap; kelas lama `text-navy` memakai token tinta agar teks tetap terbaca pada kedua tema. `ScenicBackground` memakai `merapi-foothills-dense-v1.webp`, ilustrasi rapat yang dibuat berdasarkan gambar hero. `--scenic-seam` dan tinggi bidang gambar yang sama menyelaraskan potongan hero/bagian bawah; jangan mengubah offset salah satunya secara terpisah. Mode tema mengatur filter dan lapisan penyeimbang, sedangkan `scenic-copy-surface` melindungi teks di atas gambar. Tidak ada data pemantauan atau permintaan API pada ornamen. Label level/status resmi tidak diubah oleh tema.
 
 ## Kontrak MAGMA
 

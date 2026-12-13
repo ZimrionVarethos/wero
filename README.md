@@ -73,7 +73,7 @@ Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database
 
 ### Halaman
 
-Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan disimpan pada `wero-theme` di browser; kunjungan tanpa pilihan mengikuti tema perangkat. Latar lanskap pixel art SVG dan palet kartu mengikuti tema. Iframe demo Flutter tetap memakai tema aplikasinya sendiri.
+Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan disimpan pada `wero-theme` di browser; kunjungan tanpa pilihan mengikuti tema perangkat. Ornamen lanskap pixel art memakai WebP teroptimasi yang mengikuti detail gambar hero, dengan gradasi terang/gelap dan potongan yang diselaraskan pada sambungan hero. Panel teks memakai permukaan yang tetap terbaca. Iframe demo Flutter tetap memakai tema aplikasinya sendiri. Prompt dan asal aset ada di `docs/art/merapi-foothills-dense-v1.prompt.txt`.
 
 - `/`: landing page dan demo mobile.
 - `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, MAGMA, peta, tur 3D, dan belajar.

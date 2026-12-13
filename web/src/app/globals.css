@@ -38,22 +38,6 @@
   --peach-soft: #ffe1cf75;
   --shadow: #10263d24;
   --foreground: var(--ink);
-  --scene-sky: #dfece9;
-  --scene-haze: #d1e3e2;
-  --scene-mountain: #a7c3c5;
-  --scene-ridge: #87afab;
-  --scene-forest: #76a493;
-  --scene-tree: #5d9284;
-  --scene-tree-light: #7daa8e;
-  --scene-field: #a5c6a3;
-  --scene-field-light: #c5d8b2;
-  --scene-earth: #98b7a3;
-  --scene-water: #a2ced1;
-  --scene-house: #dbd8c4;
-  --scene-roof: #bc997d;
-  --scene-window: #f0d9a6;
-  --scene-cloud: #f8fcf9;
-  --scene-trunk: #87a69a;
   color-scheme: light;
 }
 
@@ -73,22 +57,6 @@
   --surface-glass: #17374799;
   --peach-soft: #d38d5b1c;
   --shadow: #00000045;
-  --scene-sky: #0c2534;
-  --scene-haze: #153745;
-  --scene-mountain: #1b4050;
-  --scene-ridge: #1a4952;
-  --scene-forest: #153c40;
-  --scene-tree: #174843;
-  --scene-tree-light: #24594d;
-  --scene-field: #244c42;
-  --scene-field-light: #365f4d;
-  --scene-earth: #193b36;
-  --scene-water: #205266;
-  --scene-house: #2c4549;
-  --scene-roof: #64483c;
-  --scene-window: #efb673;
-  --scene-cloud: #244554;
-  --scene-trunk: #233d3b;
   color-scheme: dark;
 }
 
