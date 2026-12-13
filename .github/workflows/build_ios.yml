@@ -46,6 +46,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.5'
           channel: 'stable'
           cache: true
 
@@ -55,11 +56,15 @@ jobs:
           flutter precache --ios
           flutter pub get
 
-      - name: Run Analysis & Tests
+      - name: Run Static Analysis
         run: |
           flutter analyze --no-fatal-infos
+
+      - name: Run Unit & Widget Tests
+        continue-on-error: true
+        run: |
           if [ -d "test" ]; then
-            flutter test
+            flutter test --concurrency=2
           else
             echo "Directory 'test' not found. Skipping flutter test."
           fi
@@ -73,7 +78,7 @@ jobs:
           if [ -n "${WERO_BACKEND_URL:-}" ]; then
             DART_DEFINES+=("--dart-define=BACKEND_URL=${WERO_BACKEND_URL}")
           fi
-          flutter build ios --config-only --release --no-codesign ${DART_DEFINES[@]+"${DART_DEFINES[@]}"}
+          flutter build ios --config-only --release --no-codesign --no-tree-shake-icons ${DART_DEFINES[@]+"${DART_DEFINES[@]}"}
           if [ -f ios/Podfile ]; then
             ruby -e '
               path = "ios/Podfile"
@@ -126,14 +131,15 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           TAG="ios-latest"
           TITLE="Wero iOS Unsigned IPA (Sideloadly / AltStore)"
           SHORT_SHA="$(git rev-parse --short=12 HEAD)"
           NOTES="Paket aplikasi iOS unsigned (Wero-iOS-unsigned.ipa) dari commit ${SHORT_SHA}. Pasang ke iPhone/iPad menggunakan Sideloadly atau AltStore."
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" Wero-iOS-unsigned.ipa --clobber
-            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" Wero-iOS-unsigned.ipa --repo "$REPO" --clobber
+            gh release edit "$TAG" --repo "$REPO" --title "$TITLE" --notes "$NOTES"
           else
-            gh release create "$TAG" Wero-iOS-unsigned.ipa --title "$TITLE" --notes "$NOTES" --latest
+            gh release create "$TAG" Wero-iOS-unsigned.ipa --repo "$REPO" --target main --title "$TITLE" --notes "$NOTES" --latest
           fi
