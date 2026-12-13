@@ -1,7 +1,3 @@
-import '../widgets/atlas_section_hero.dart';
-import '../widgets/volcano_tour_entry.dart';
-import '../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,8 +10,13 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_navigation.dart';
-import '../widgets/app_header.dart';
 import '../widgets/app_feedback.dart';
+import '../widgets/app_header.dart';
+import '../widgets/atlas_primary_button.dart';
+import '../widgets/atlas_scaffold.dart';
+import '../widgets/atlas_section_hero.dart';
+import '../widgets/cards/app_card.dart';
+import '../widgets/volcano_tour_entry.dart';
 
 class ExploreScreen extends ConsumerWidget {
   const ExploreScreen({super.key});
@@ -25,7 +26,7 @@ class ExploreScreen extends ConsumerWidget {
     final eventsAsync = ref.watch(disasterEventsProvider);
 
     return AtlasScaffold(
-      backgroundColor: AppColors.backgroundCream,
+      backgroundColor: AppColors.canvas,
       appBar: const AppHeader(showBackButton: false),
       bottomNavigationBar: const AppBottomNavigation(
         currentTab: AtlasTab.explore,
@@ -36,7 +37,7 @@ class ExploreScreen extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.pagePadding,
-            AppSpacing.sm,
+            AppSpacing.base,
             AppSpacing.pagePadding,
             AppSpacing.xxl,
           ),
@@ -52,14 +53,15 @@ class ExploreScreen extends ConsumerWidget {
               'Pembaruan terbaru',
               'Sumber dan waktu selalu terlihat.',
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             _LocalAction(
-              icon: Icons.landscape_outlined,
-              title: 'Pantauan MAGMA',
+              icon: Icons.volcano_outlined,
+              featured: true,
+              title: 'Kabar Gunung · MAGMA',
               subtitle: 'Status dan rekomendasi gunung api dari PVMBG',
               onTap: () => context.push('/magma'),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             eventsAsync.when(
               loading: () => const AppFeedbackCard(
                 kind: AppFeedbackKind.loading,
@@ -95,7 +97,7 @@ class ExploreScreen extends ConsumerWidget {
                             _showBulletinDetails(context, events[index]),
                       ),
                       if (index < events.length - 1)
-                        const SizedBox(height: AppSpacing.sm),
+                        const SizedBox(height: AppSpacing.md),
                     ],
                   ],
                 );
@@ -108,21 +110,21 @@ class ExploreScreen extends ConsumerWidget {
               'Bersiap di desa',
               'Lanjutkan informasi dengan langkah lokal.',
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             _LocalAction(
               icon: Icons.map_outlined,
-              title: 'Buka peta desa',
+              title: 'Buka peta bantuan',
               subtitle: 'Lihat posko dan titik kumpul',
               onTap: () => context.push(AppRoutes.evacuation),
             ),
-            const SizedBox(height: AppSpacing.xs),
+            const SizedBox(height: AppSpacing.md),
             _LocalAction(
               icon: Icons.menu_book_outlined,
               title: 'Panduan kesiapsiagaan',
               subtitle: 'Langkah yang bisa disiapkan warga',
               onTap: () => context.push(AppRoutes.guides),
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.base),
             Text(
               'Isi buletin mengikuti sumber resmi. Wero menampilkan ulang informasi dan tidak menetapkan level bahaya sendiri.',
               style: AppTextStyles.caption,
@@ -148,9 +150,9 @@ class ExploreScreen extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.backgroundCream,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) => _BulletinDetails(event: event),
     );
@@ -171,72 +173,57 @@ class _BulletinCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final severityColor = _severityColor(event.severity);
-    return Material(
-      color: AppColors.surfaceWhite,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(featured ? 22 : 16),
-        side: BorderSide(
-          color: featured ? AppColors.primaryNavy : AppColors.borderNeutral,
-          width: featured ? 1.5 : 1,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.base),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return AppCard(
+      featured: featured,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      event.source.toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.badge.copyWith(
-                        color: AppColors.mutedText,
-                        letterSpacing: 0.7,
-                      ),
-                    ),
+              Expanded(
+                child: Text(
+                  event.source.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.badge.copyWith(
+                    color: AppColors.muted,
+                    letterSpacing: 0.7,
                   ),
-                  const SizedBox(width: AppSpacing.sm),
-                  _SeverityMark(label: event.severity, color: severityColor),
-                ],
+                ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                event.headline,
-                maxLines: featured ? 4 : 3,
-                overflow: TextOverflow.ellipsis,
-                style:
-                    (featured
-                            ? AppTextStyles.screenTitle
-                            : AppTextStyles.cardTitle)
-                        .copyWith(height: 1.2),
+              const SizedBox(width: AppSpacing.sm),
+              _SeverityMark(label: event.severity, color: severityColor),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            event.headline,
+            maxLines: featured ? 4 : 3,
+            overflow: TextOverflow.ellipsis,
+            style:
+                (featured ? AppTextStyles.screenTitle : AppTextStyles.cardTitle)
+                    .copyWith(height: 1.25),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${event.disasterType} · ${_formatDate(event.occurredAt)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.caption,
+                ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${event.disasterType} · ${_formatDate(event.occurredAt)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption,
-                    ),
-                  ),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 18,
-                    color: AppColors.primaryNavy,
-                  ),
-                ],
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: AppColors.navy,
               ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
@@ -252,11 +239,11 @@ class _SeverityMark extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(9),
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         child: Text(
           label,
           style: AppTextStyles.badge.copyWith(color: color, letterSpacing: 0),
@@ -302,24 +289,55 @@ class _LocalAction extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.featured = false,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final bool featured;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.surfaceWhite,
-      borderRadius: BorderRadius.circular(16),
-      child: ListTile(
-        onTap: onTap,
-        leading: Icon(icon, color: AppColors.primaryNavy),
-        title: Text(title, style: AppTextStyles.cardTitle),
-        subtitle: Text(subtitle, style: AppTextStyles.caption),
-        trailing: const Icon(Icons.chevron_right_rounded),
+    return AppCard(
+      featured: featured,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: featured ? AppColors.peach : AppColors.canvas,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: featured ? AppColors.navy : AppColors.line,
+              ),
+            ),
+            child: Icon(
+              icon,
+              size: 20,
+              color: featured ? AppColors.orange : AppColors.navy,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppTextStyles.cardTitle),
+                const SizedBox(height: 4),
+                Text(subtitle, style: AppTextStyles.caption),
+              ],
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: AppColors.navy,
+            size: 22,
+          ),
+        ],
       ),
     );
   }
@@ -344,17 +362,6 @@ class _BulletinDetails extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.borderNeutral,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
             Text(event.source.toUpperCase(), style: AppTextStyles.badge),
             const SizedBox(height: AppSpacing.sm),
             Text(event.headline, style: AppTextStyles.screenTitle),
@@ -369,10 +376,10 @@ class _BulletinDetails extends StatelessWidget {
             if (event.sourceUrl != null && event.sourceUrl!.isNotEmpty)
               SizedBox(
                 width: double.infinity,
-                child: OutlinedButton.icon(
+                child: WeroSecondaryButton(
+                  label: 'Buka laporan sumber',
+                  icon: Icons.open_in_new_rounded,
                   onPressed: () => _openSource(context, event.sourceUrl!),
-                  icon: const Icon(Icons.open_in_new_rounded),
-                  label: const Text('Buka laporan sumber'),
                 ),
               ),
           ],

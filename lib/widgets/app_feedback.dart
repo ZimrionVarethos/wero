@@ -30,12 +30,11 @@ class AppFeedbackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final illustrationSize = compact ? 54.0 : 68.0;
-    final background = switch (kind) {
-      AppFeedbackKind.loading ||
-      AppFeedbackKind.offline => const Color(0xFFDCE5EF),
-      AppFeedbackKind.empty => AppColors.surfaceWhite,
-      AppFeedbackKind.error => const Color(0xFFFFF7F1),
+    final illustrationSize = compact ? 52.0 : 64.0;
+    final borderColor = switch (kind) {
+      AppFeedbackKind.error => AppColors.orange.withValues(alpha: 0.45),
+      AppFeedbackKind.offline => AppColors.navy.withValues(alpha: 0.35),
+      _ => AppColors.line,
     };
 
     return Semantics(
@@ -43,20 +42,9 @@ class AppFeedbackCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(compact ? AppSpacing.md : AppSpacing.base),
         decoration: BoxDecoration(
-          color: background,
-          border: Border.all(
-            color: kind == AppFeedbackKind.error
-                ? AppColors.borderNeutral
-                : AppColors.primaryNavy.withValues(alpha: 0.24),
-          ),
-          borderRadius: BorderRadius.circular(compact ? 18 : 22),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x1412263F),
-              blurRadius: 14,
-              offset: Offset(0, 5),
-            ),
-          ],
+          color: AppColors.surface,
+          border: Border.all(color: borderColor),
+          borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,26 +64,27 @@ class AppFeedbackCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       child: const LinearProgressIndicator(
                         minHeight: 4,
-                        color: AppColors.accentOrange,
-                        backgroundColor: AppColors.surfaceWhite,
+                        color: AppColors.orange,
+                        backgroundColor: AppColors.canvas,
                       ),
                     ),
                   ],
                   if (onRetry != null || onSecondaryAction != null) ...[
-                    const SizedBox(height: AppSpacing.xs),
+                    const SizedBox(height: AppSpacing.sm),
                     Wrap(
-                      spacing: AppSpacing.xs,
+                      spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.xs,
                       children: [
                         if (onRetry != null)
-                          TextButton.icon(
+                          OutlinedButton.icon(
                             onPressed: onRetry,
-                            icon: const Icon(Icons.refresh_rounded, size: 18),
+                            icon: const Icon(Icons.refresh_rounded, size: 17),
                             label: Text(retryLabel),
-                            style: TextButton.styleFrom(
-                              foregroundColor: AppColors.primaryNavy,
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(88, 44),
                               padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.sm,
+                                horizontal: 14,
+                                vertical: 10,
                               ),
                             ),
                           ),
@@ -103,12 +92,6 @@ class AppFeedbackCard extends StatelessWidget {
                             secondaryActionLabel != null)
                           TextButton(
                             onPressed: onSecondaryAction,
-                            style: TextButton.styleFrom(
-                              foregroundColor: AppColors.mutedText,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.sm,
-                              ),
-                            ),
                             child: Text(secondaryActionLabel!),
                           ),
                       ],
@@ -144,9 +127,9 @@ class _TeraStateMark extends StatelessWidget {
       height: size,
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        color: AppColors.surfaceWhite.withValues(alpha: 0.76),
-        borderRadius: BorderRadius.circular(size * 0.35),
-        border: Border.all(color: AppColors.surfaceWhite),
+        color: AppColors.peach.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.line),
       ),
       child: Image.asset(
         asset,

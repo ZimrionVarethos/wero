@@ -1,21 +1,23 @@
-import '../widgets/atlas_section_hero.dart';
-import '../widgets/volcano_tour_entry.dart';
-import '../widgets/atlas_scaffold.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers/auth_providers.dart';
-import '../core/providers/magma_providers.dart';
 import '../core/providers/community_providers.dart';
+import '../core/providers/magma_providers.dart';
+import '../core/providers/supabase_providers.dart';
 import '../routing/app_router.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_navigation.dart';
 import '../widgets/app_header.dart';
+import '../widgets/atlas_primary_button.dart';
+import '../widgets/atlas_scaffold.dart';
+import '../widgets/atlas_section_hero.dart';
+import '../widgets/cards/app_card.dart';
 import '../widgets/tera_assistant_launcher.dart';
+import '../widgets/volcano_tour_entry.dart';
 import 'activity/widgets/condition_summary_banner.dart';
 import 'activity/widgets/local_community_section.dart';
 import 'activity/widgets/quick_access_bar.dart';
@@ -28,6 +30,7 @@ class ActivityScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(currentUserProvider);
     final profile = ref.watch(userProfileProvider).asData?.value;
     final regions = ref.watch(regionsListProvider).asData?.value;
     final regionName =
@@ -39,7 +42,7 @@ class ActivityScreen extends ConsumerWidget {
     final recentPosts = ref.watch(recentLocalPostsProvider);
 
     return AtlasScaffold(
-      backgroundColor: AppColors.backgroundCream,
+      backgroundColor: AppColors.canvas,
       appBar: AppHeader(showBackButton: Navigator.canPop(context)),
       body: SafeArea(
         top: false,
@@ -51,65 +54,108 @@ class ActivityScreen extends ConsumerWidget {
           },
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(AppSpacing.pagePadding),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.pagePadding,
+              AppSpacing.base,
+              AppSpacing.pagePadding,
+              96,
+            ),
             children: [
-              Semantics(
-                header: true,
-                child: Text('Beranda', style: AppTextStyles.display),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text('Beranda', style: AppTextStyles.display),
+                    ),
+                  ),
+                  if (user == null)
+                    WeroSecondaryButton(
+                      label: 'Masuk',
+                      icon: Icons.login_rounded,
+                      onPressed: () => context.push(AppRoutes.login),
+                    ),
+                ],
               ),
               const SizedBox(height: AppSpacing.xs),
               Align(
                 alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => context.go(AppRoutes.profile),
-                  icon: const Icon(Icons.place_outlined, size: 18),
-                  label: Text(regionName ?? 'Atur wilayah di Profil'),
+                child: OutlinedButton.icon(
+                  onPressed: () => context.push(
+                    user == null
+                        ? AppRoutes.onboardingRegion
+                        : AppRoutes.profile,
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(44, 40),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    side: const BorderSide(color: AppColors.line),
+                  ),
+                  icon: const Icon(
+                    Icons.place_outlined,
+                    size: 17,
+                    color: AppColors.orange,
+                  ),
+                  label: Text(
+                    regionName ??
+                        (user == null
+                            ? 'Pilih gunung pantauan'
+                            : 'Atur wilayah di Profil'),
+                    style: AppTextStyles.label,
+                  ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.md),
               const SosButton(),
-              const SizedBox(height: 16),
-              AtlasSectionHero(
-                eyebrow: 'Wero · Ruang siaga',
-                title: 'Lebih siap,\nlebih tenang.',
-                description: 'Baca sumber resmi, kenali lingkungan, dan siapkan bantuan bersama.',
-                icon: Icons.wb_sunny_outlined,
-                trailing: OutlinedButton.icon(
-                  onPressed: () => context.push(AppRoutes.volcanoTour),
-                  icon: const Icon(Icons.view_in_ar_outlined),
-                  label: const Text('Tur gunung 3D'),
-                ),
-              ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppSpacing.md),
               const ConditionSummaryBanner(),
-              TextButton.icon(
-                onPressed: () => context.push('/volunteer-tasks'),
-                icon: const Icon(Icons.volunteer_activism),
-                label: const Text('Tugas relawan'),
-              ),
-              TextButton.icon(
-                onPressed: () => context.push('/magma-notifications'),
-                icon: const Icon(Icons.notifications_outlined),
-                label: const Text('Pembaruan MAGMA wilayah pantauan'),
+              const SizedBox(height: AppSpacing.md),
+              AtlasSectionHero(
+                eyebrow: 'Wero · Merapi Saat Fajar',
+                title: 'Kenali Merapi.\nSiapkan langkah.',
+                description: 'Baca sumber resmi, kenali lingkungan, dan siapkan bantuan bersama di desamu.',
+                icon: Icons.wb_twilight_rounded,
+                trailing: WeroSecondaryButton(
+                  label: 'Tur gunung 3D',
+                  icon: Icons.view_in_ar_outlined,
+                  onPressed: () => context.push(AppRoutes.volcanoTour),
+                ),
               ),
               const SizedBox(height: AppSpacing.xl),
               Text('Peta dan bantuan', style: AppTextStyles.sectionTitle),
-              const SizedBox(height: AppSpacing.sm),
-              _AtlasShortcut(
-                title: 'Peta evakuasi',
-                subtitle: 'Titik kumpul, posko, dan data posko tersimpan',
+              const SizedBox(height: AppSpacing.md),
+              _ActionableRowCard(
+                title: 'Peta bantuan & evakuasi',
+                subtitle: 'Titik kumpul, posko, dan metadata tersimpan',
                 icon: Icons.map_outlined,
-                background: const Color(0xFFDCE5EF),
+                featured: true,
                 onTap: () => context.push(AppRoutes.evacuation),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.md),
+              _ActionableRowCard(
+                title: 'Pembaruan MAGMA wilayah pantauan',
+                subtitle: 'Inbox laporan resmi gunung yang kamu ikuti',
+                icon: Icons.notifications_outlined,
+                onTap: () => context.push('/magma-notifications'),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              _ActionableRowCard(
+                title: 'Tugas relawan',
+                subtitle: 'Tanggapi permintaan SOS yang ditugaskan posko',
+                icon: Icons.volunteer_activism_outlined,
+                onTap: () => context.push('/volunteer-tasks'),
+              ),
               const SizedBox(height: AppSpacing.lg),
               const QuickAccessBar(),
               const SizedBox(height: AppSpacing.lg),
               const VolcanoTourEntry(),
               const SizedBox(height: AppSpacing.xl),
               LocalCommunitySection(
-                cityName: regionName ?? 'Lokal',
+                cityName: regionName ?? 'Sekitar',
                 postsAsync: recentPosts,
                 onRetry: () => ref.invalidate(recentLocalPostsProvider),
               ),
@@ -126,36 +172,62 @@ class ActivityScreen extends ConsumerWidget {
   }
 }
 
-class _AtlasShortcut extends StatelessWidget {
-  const _AtlasShortcut({
+class _ActionableRowCard extends StatelessWidget {
+  const _ActionableRowCard({
     required this.title,
     required this.subtitle,
     required this.icon,
-    required this.background,
     required this.onTap,
+    this.featured = false,
   });
 
   final String title;
   final String subtitle;
   final IconData icon;
-  final Color background;
   final VoidCallback onTap;
+  final bool featured;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: background,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.borderNeutral),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        onTap: onTap,
-        leading: Icon(icon, color: AppColors.primaryNavy),
-        title: Text(title, style: AppTextStyles.cardTitle),
-        subtitle: Text(subtitle, style: AppTextStyles.bodySecondary),
-        trailing: const Icon(Icons.chevron_right_rounded),
+    return AppCard(
+      onTap: onTap,
+      featured: featured,
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: featured ? AppColors.peach : AppColors.canvas,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: featured ? AppColors.navy : AppColors.line,
+              ),
+            ),
+            child: Icon(
+              icon,
+              size: 20,
+              color: featured ? AppColors.orange : AppColors.navy,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppTextStyles.cardTitle),
+                const SizedBox(height: 4),
+                Text(subtitle, style: AppTextStyles.caption),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: AppColors.navy,
+            size: 22,
+          ),
+        ],
       ),
     );
   }

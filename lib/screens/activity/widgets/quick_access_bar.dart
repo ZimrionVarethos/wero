@@ -5,6 +5,7 @@ import '../../../routing/app_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/cards/app_card.dart';
 
 class QuickAccessBar extends StatelessWidget {
   const QuickAccessBar({super.key});
@@ -16,22 +17,19 @@ class QuickAccessBar extends StatelessWidget {
         Expanded(
           child: _QuickBannerCard(
             icon: Icons.family_restroom_rounded,
-            iconColor: AppColors.accentOrange,
-            iconBgColor: AppColors.accentOrange.withValues(alpha: 0.12),
+            accentPeach: true,
             title: 'Kerabat Siaga',
-            subtitle: 'Pantau Keluarga',
+            subtitle: 'Kontak darurat',
             onTap: () => context.push(AppRoutes.family),
           ),
         ),
-        const SizedBox(width: AppSpacing.sm),
-
+        const SizedBox(width: AppSpacing.md),
         Expanded(
           child: _QuickBannerCard(
             icon: Icons.menu_book_rounded,
-            iconColor: AppColors.chartBlue,
-            iconBgColor: AppColors.chartBlue.withValues(alpha: 0.12),
-            title: 'Panduan Darurat',
-            subtitle: 'Protokol Siaga',
+            accentPeach: false,
+            title: 'Panduan Siaga',
+            subtitle: 'Langkah warga',
             onTap: () => context.push(AppRoutes.guides),
           ),
         ),
@@ -43,91 +41,66 @@ class QuickAccessBar extends StatelessWidget {
 class _QuickBannerCard extends StatelessWidget {
   const _QuickBannerCard({
     required this.icon,
-    required this.iconColor,
-    required this.iconBgColor,
+    required this.accentPeach,
     required this.title,
     required this.subtitle,
     required this.onTap,
   });
 
   final IconData icon;
-  final Color iconColor;
-  final Color iconBgColor;
+  final bool accentPeach;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        child: Ink(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.md,
-            horizontal: AppSpacing.md,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.surfaceWhite,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(
-              color: AppColors.borderNeutral.withValues(alpha: 0.65),
-              width: 1.2,
+    return AppCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: accentPeach ? AppColors.peach : AppColors.canvas,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: accentPeach ? AppColors.navy : AppColors.line,
+              ),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primaryNavy.withValues(alpha: 0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 3),
-              ),
-            ],
+            child: Icon(
+              icon,
+              size: 19,
+              color: accentPeach ? AppColors.orange : AppColors.navy,
+            ),
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: iconBgColor,
-                  borderRadius: BorderRadius.circular(AppRadius.chip),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: AppTextStyles.label.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                child: Icon(icon, size: 20, color: iconColor),
-              ),
-              const SizedBox(width: AppSpacing.xs + 2),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      style: AppTextStyles.body.copyWith(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12.5,
-                        color: AppColors.primaryNavy,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.textSecondary,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: AppTextStyles.caption.copyWith(fontSize: 12),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

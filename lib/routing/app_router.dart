@@ -74,24 +74,30 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final user = ref.read(currentUserProvider);
       final isAuth = user != null;
-      final isLoginRoute = state.matchedLocation == AppRoutes.login;
-      final isOnboardingRoute =
-          state.matchedLocation == AppRoutes.onboarding ||
-          state.matchedLocation == AppRoutes.onboardingRegion;
+      final loc = state.matchedLocation;
+      final isLoginRoute = loc == AppRoutes.login;
+      final isOpeningRoute = loc == AppRoutes.onboarding;
 
-      final publicInformation =
-          state.matchedLocation == AppRoutes.volcanoTour ||
-          state.matchedLocation == '/magma' ||
-          state.matchedLocation.startsWith('/magma/');
+      final publicRoutes =
+          isOpeningRoute ||
+          loc == AppRoutes.onboardingRegion ||
+          loc == AppRoutes.activity ||
+          loc == AppRoutes.evacuation ||
+          loc == AppRoutes.explore ||
+          loc == AppRoutes.guides ||
+          loc == AppRoutes.guideDetail ||
+          loc == AppRoutes.statistics ||
+          loc == AppRoutes.bmkgQuakes ||
+          loc == AppRoutes.volcanoTour ||
+          loc == AppRoutes.connectionLost ||
+          loc == '/magma' ||
+          loc.startsWith('/magma/');
 
-      if (!isAuth &&
-          !isLoginRoute &&
-          !isOnboardingRoute &&
-          !publicInformation) {
+      if (!isAuth && !isLoginRoute && !publicRoutes) {
         return AppRoutes.login;
       }
 
-      if (isAuth && (isLoginRoute || isOnboardingRoute)) {
+      if (isAuth && (isLoginRoute || isOpeningRoute)) {
         return AppRoutes.activity;
       }
 

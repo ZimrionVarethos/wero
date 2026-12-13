@@ -46,9 +46,9 @@ export default function VolcanoHero() {
         mount.appendChild(renderer.domElement);
         renderer.domElement.setAttribute("aria-hidden", "true");
         renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
-        renderer.setClearColor(0xf4f2ee);
+        renderer.setClearColor(0xf2f5f5);
         const world = new THREE.Scene();
-        world.fog = new THREE.FogExp2(0xf4f2ee, .009);
+        world.fog = new THREE.FogExp2(0xf2f5f5, .009);
         world.add(new THREE.HemisphereLight(0xfff6e7, 0x466475, 2.2));
         const sun = new THREE.DirectionalLight(0xffdec1, 2.6);
         sun.position.set(-20, 35, 20);

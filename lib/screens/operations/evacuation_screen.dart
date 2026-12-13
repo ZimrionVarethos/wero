@@ -150,30 +150,31 @@ class _EvacuationScreenState extends ConsumerState<EvacuationScreen> {
       backgroundColor: AppColors.backgroundCream,
       bottomNavigationBar: const AppBottomNavigation(currentTab: AtlasTab.map),
       appBar: AppHeader(
-        title: 'Maps',
+        title: 'Peta Bantuan',
         actions: [
           IconButton(
-            tooltip: 'Unduh Peta Offline',
+            tooltip: 'Simpan Data Posko Offline',
             icon: const Icon(
-              Icons.download_for_offline_rounded,
-              color: AppColors.accentOrange,
+              Icons.download_for_offline_outlined,
+              color: AppColors.navy,
             ),
             onPressed: () {
               final pts = pointsAsync.asData?.value ?? [];
               _showOfflineDownloadDialog(pts);
             },
           ),
-          IconButton(
-            tooltip: 'Tambah Posko Baru (Admin)',
-            icon: const Icon(
-              Icons.add_location_alt_rounded,
-              color: AppColors.chartBlue,
+          if (currentUser != null)
+            IconButton(
+              tooltip: 'Tambah Posko Baru (Petugas)',
+              icon: const Icon(
+                Icons.add_location_alt_outlined,
+                color: AppColors.navy,
+              ),
+              onPressed: () => AdminFacilityDialog.show(
+                context,
+                currentLocation: _userLocation,
+              ),
             ),
-            onPressed: () => AdminFacilityDialog.show(
-              context,
-              currentLocation: _userLocation,
-            ),
-          ),
           IconButton(
             tooltip: _isMapView ? 'Tampilan Daftar' : 'Tampilan Peta',
             icon: Icon(

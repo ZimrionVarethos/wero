@@ -1,50 +1,429 @@
-'use client';
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import type { MagmaEnvelope, Volcano, VolcanoReport } from '@/lib/magma/types';
-import { MAGMA_SOURCE, MAGMA_DISCLAIMER } from '@/lib/magma/types';
+"use client";
 
-export default function MagmaMonitor({showBroadcast=false}:{showBroadcast?:boolean}) {
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Info,
+  Megaphone,
+  Mountain,
+  OctagonAlert,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react";
+import type {
+  MagmaEnvelope,
+  Volcano,
+  VolcanoReport,
+} from "@/lib/magma/types";
+import { MAGMA_DISCLAIMER, MAGMA_SOURCE } from "@/lib/magma/types";
+
+function LevelBadge({
+  level,
+  label,
+}: {
+  level: number;
+  label: string;
+}) {
+  const meta =
+    level >= 4
+      ? {
+          cls: "bg-[#FFEBEE] text-[#C62828] border-[#C62828]/35",
+          Icon: OctagonAlert,
+        }
+      : level === 3
+        ? {
+            cls: "bg-[#FFF3E0] text-[#D84315] border-[#D84315]/35",
+            Icon: AlertTriangle,
+          }
+        : level === 2
+          ? {
+              cls: "bg-[#FFF8E1] text-[#8D5300] border-[#B26A00]/35",
+              Icon: Info,
+            }
+          : {
+              cls: "bg-[#E8F5E9] text-[#2E7D32] border-[#2E7D32]/35",
+              Icon: ShieldCheck,
+            };
+
+  const Icon = meta.Icon;
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${meta.cls}`}
+    >
+      <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
+    </span>
+  );
+}
+
+function formatWib(iso: string) {
+  const parsed = new Date(iso);
+  if (!Number.isFinite(parsed.getTime())) return iso;
+  return `${parsed.toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Jakarta",
+  })} WIB`;
+}
+
+export default function MagmaMonitor({
+  showBroadcast = false,
+}: {
+  showBroadcast?: boolean;
+}) {
   const [catalog, setCatalog] = useState<MagmaEnvelope<Volcano[]> | null>(null);
-  const [reports, setReports] = useState<MagmaEnvelope<VolcanoReport[]> | null>(null);
-  const [code, setCode] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [reports, setReports] = useState<MagmaEnvelope<VolcanoReport[]> | null>(
+    null,
+  );
+  const [code, setCode] = useState("");
+  const [catalogError, setCatalogError] = useState("");
+  const [reportError, setReportError] = useState("");
+  const [loadingCatalog, setLoadingCatalog] = useState(true);
+  const [loadingReports, setLoadingReports] = useState(false);
   const [revision, setRevision] = useState(0);
+
+  function selectVolcano(nextCode: string) {
+    setCode(nextCode);
+    setReports(null);
+    setReportError("");
+    setLoadingReports(Boolean(nextCode));
+  }
+
+  function refreshAll() {
+    setCatalogError("");
+    setReportError("");
+    setLoadingCatalog(true);
+    if (code) setLoadingReports(true);
+    setRevision((value) => value + 1);
+  }
+
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/api/magma/volcanoes', { signal: controller.signal }).then(async response => { const json = await response.json(); if (!response.ok) throw Error(json.error); return json; }).then(setCatalog).catch(err => { if (err.name !== 'AbortError') setError('Pantauan belum tersedia. Periksa konfigurasi server dan migrasi.'); });
+    fetch("/api/magma/volcanoes", { signal: controller.signal })
+      .then(async (response) => {
+        const json = await response.json();
+        if (!response.ok) throw Error(json.error || "Unavailable");
+        return json as MagmaEnvelope<Volcano[]>;
+      })
+      .then((envelope) => {
+        setCatalog(envelope);
+        setCode((prev) => {
+          if (prev) return prev;
+          const merapi = envelope.data.find((item) => item.code === "MER");
+          if (merapi) {
+            setLoadingReports(true);
+            return merapi.code;
+          }
+          return prev;
+        });
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          setCatalogError(
+            "Pantauan belum tersedia. Periksa koneksi atau konfigurasi sinkronisasi server.",
+          );
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingCatalog(false);
+      });
     return () => controller.abort();
   }, [revision]);
+
   useEffect(() => {
     if (!code) return;
     const controller = new AbortController();
-    fetch(`/api/magma/reports/${code}`, { signal: controller.signal }).then(async response => { const json = await response.json(); if (!response.ok) throw Error(json.error); return json; }).then(setReports).catch(err => { if (err.name !== 'AbortError') setError('Laporan belum tersedia.'); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    fetch(`/api/magma/reports/${encodeURIComponent(code)}`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const json = await response.json();
+        if (!response.ok) throw Error(json.error || "Unavailable");
+        return json as MagmaEnvelope<VolcanoReport[]>;
+      })
+      .then((envelope) => {
+        setReports(envelope);
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          setReportError("Laporan aktivitas untuk gunung ini belum tersedia.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingReports(false);
+      });
     return () => controller.abort();
   }, [code, revision]);
-  return <div className="space-y-5">
-    <h1 className="text-2xl font-bold">Pantauan MAGMA</h1>
-    <p>{MAGMA_SOURCE}. {MAGMA_DISCLAIMER}</p>
-    <button className="rounded-lg border p-3" onClick={() => setRevision(value => value + 1)}>Muat ulang salinan server</button>
-    {error && <p role="alert">{error}</p>}
-    {!catalog && !error && <p>Memuat pantauan…</p>}
-    {catalog && <>
-      <p>{catalog.stale ? 'Data tersimpan; pembaruan belum terkonfirmasi.' : 'Sinkronisasi tersedia.'} Terakhir: {new Date(catalog.fetchedAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB.</p>
-      <label className="block">Gunung pantauan <select className="ml-3 rounded border p-3" value={code} onChange={event => {setCode(event.target.value);setLoading(!!event.target.value);setReports(null);setError('');}}><option value="">Pilih gunung</option>{catalog.data.map(item => <option key={item.code} value={item.code}>{item.name} · {item.activityLabel}</option>)}</select></label>
-      <p>Status berlaku sejak: {catalog.data.find(item=>item.code===code)?.statusSince || 'pilih gunung / waktu sumber belum tersedia'}</p>
-      <p>Status resmi hanya dibaca dari MAGMA. Pesan petugas disimpan sebagai informasi terpisah.</p>
-    </>}
-    {loading && <p>Memuat laporan…</p>}
-    {reports && <>
-      <p>{reports.stale ? 'Salinan laporan tersimpan; pembaruan belum terkonfirmasi.' : 'Salinan laporan MAGMA.'} Sinkronisasi: {new Date(reports.fetchedAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB.</p>
-      {reports.data.length === 0 && <p>Belum ada laporan untuk gunung ini.</p>}
-      {reports.data.map(report => <article className="space-y-3 rounded-xl border bg-white p-5" key={report.id}>
-        <h2 className="text-xl font-bold">{report.title}</h2><p>Tanggal laporan: {report.publishedAt} · {report.activityLabel}</p>
-        <p>{MAGMA_SOURCE}. {MAGMA_DISCLAIMER}</p>
-        <p className="whitespace-pre-wrap">{report.visual}</p><h3 className="font-bold">Rekomendasi sumber</h3><p className="whitespace-pre-wrap">{report.recommendation}</p>
-        {report.sourceUrl && <a className="block underline" href={report.sourceUrl} target="_blank" rel="noopener noreferrer">Baca laporan asli</a>}
-        {showBroadcast && <Link className="inline-block rounded-lg border p-3" href={`/admin/siaran?magma=${encodeURIComponent(report.id)}`}>Buat pesan pendamping petugas</Link>}
-      </article>)}
-    </>}
-  </div>;
+
+  const selectedVolcano = useMemo(
+    () => catalog?.data.find((item) => item.code === code) ?? null,
+    [catalog, code],
+  );
+
+  const quickPicks = useMemo(() => {
+    if (!catalog) return [];
+    const merapi = catalog.data.filter((item) => item.code === "MER");
+    const elevated = catalog.data
+      .filter((item) => item.code !== "MER")
+      .slice(0, 5);
+    return [...merapi, ...elevated];
+  }, [catalog]);
+
+  return (
+    <div className="space-y-5">
+      {/* Header & kontrol muat ulang */}
+      <section className="rounded-[20px] border-[1.5px] border-navy bg-surface p-5 sm:p-6 shadow-[0_3px_0_#10263D]">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-navy bg-peach text-orange">
+              <Mountain className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <span className="text-xs font-bold tracking-wider text-muted uppercase">
+                Sumber Resmi · PVMBG
+              </span>
+              <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-navy">
+                Pantauan Gunung Api MAGMA
+              </h1>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                {MAGMA_SOURCE}. {MAGMA_DISCLAIMER}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={refreshAll}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-navy bg-surface px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            <RefreshCw
+              className={`size-4 ${loadingCatalog || loadingReports ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
+            Muat ulang salinan server
+          </button>
+        </div>
+
+        {catalogError && (
+          <div
+            role="alert"
+            className="mt-4 flex items-start gap-2.5 rounded-2xl border border-orange/40 bg-peach/45 p-4 text-sm font-medium text-navy"
+          >
+            <AlertTriangle
+              className="mt-0.5 size-4 shrink-0 text-orange"
+              aria-hidden="true"
+            />
+            <div className="flex-1">
+              <p>{catalogError}</p>
+            </div>
+          </div>
+        )}
+
+        {loadingCatalog && !catalog && !catalogError && (
+          <p role="status" className="mt-4 text-sm font-medium text-muted">
+            Memuat katalog gunung pantauan…
+          </p>
+        )}
+
+        {catalog && (
+          <div className="mt-5 space-y-4 border-t border-line pt-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
+              <Clock className="size-3.5 text-navy" aria-hidden="true" />
+              <span>
+                {catalog.stale
+                  ? "Data tersimpan · pembaruan terbaru belum terkonfirmasi."
+                  : "Sinkronisasi katalog tersedia."}{" "}
+                Terakhir disinkronkan: {formatWib(catalog.fetchedAt)}
+              </span>
+            </div>
+
+            {quickPicks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                {quickPicks.map((item) => {
+                  const active = item.code === code;
+                  return (
+                    <button
+                      key={item.code}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => selectVolcano(item.code)}
+                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+                        active
+                          ? "border-navy bg-navy text-white"
+                          : "border-line bg-canvas text-navy hover:border-navy"
+                      }`}
+                    >
+                      {active && (
+                        <CheckCircle2
+                          className="size-3.5 text-peach"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{item.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+              <div>
+                <label
+                  htmlFor="magma-volcano-select"
+                  className="mb-1.5 block text-sm font-semibold text-navy"
+                >
+                  Pilih gunung dari katalog ({catalog.data.length} gunung)
+                </label>
+                <select
+                  id="magma-volcano-select"
+                  value={code}
+                  onChange={(event) => selectVolcano(event.target.value)}
+                  className="min-h-[48px] w-full rounded-2xl border border-line bg-surface px-4 text-sm font-medium text-navy outline-none focus:border-focus focus:ring-2 focus:ring-focus/20"
+                >
+                  <option value="">Pilih gunung pantauan</option>
+                  {catalog.data.map((item) => (
+                    <option key={item.code} value={item.code}>
+                      {item.name} ({item.province}) · {item.activityLabel}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {selectedVolcano && (
+                <div className="flex flex-col items-start gap-1 sm:items-end">
+                  <LevelBadge
+                    level={selectedVolcano.activityLevel}
+                    label={selectedVolcano.activityLabel}
+                  />
+                  <span className="text-xs text-muted">
+                    Berlaku sejak:{" "}
+                    {selectedVolcano.statusSince || "waktu sumber belum tersedia"}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <p className="text-xs text-muted">
+              Status resmi hanya dibaca dari MAGMA. Pesan petugas posko disimpan
+              sebagai informasi pendamping yang terpisah.
+            </p>
+          </div>
+        )}
+      </section>
+
+      {/* Daftar Laporan Aktivitas */}
+      {loadingReports && (
+        <div
+          role="status"
+          className="rounded-[20px] border border-line bg-surface p-5 text-sm font-medium text-muted"
+        >
+          Memuat laporan aktivitas gunung api…
+        </div>
+      )}
+
+      {reportError && (
+        <div
+          role="alert"
+          className="rounded-[20px] border border-orange/40 bg-surface p-5 text-sm font-medium text-navy"
+        >
+          {reportError}
+        </div>
+      )}
+
+      {reports && !loadingReports && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-semibold text-muted">
+            <span>
+              {reports.stale
+                ? "Salinan laporan tersimpan · pembaruan belum terkonfirmasi."
+                : "Salinan laporan MAGMA terbaru."}
+            </span>
+            <span>Sinkronisasi: {formatWib(reports.fetchedAt)}</span>
+          </div>
+
+          {reports.data.length === 0 ? (
+            <div className="rounded-[20px] border border-line bg-surface p-6 text-sm text-muted">
+              Belum ada laporan aktivitas yang tersimpan untuk gunung ini.
+            </div>
+          ) : (
+            reports.data.map((report) => (
+              <article
+                key={report.id}
+                className="space-y-4 rounded-[20px] border border-line bg-surface p-5 sm:p-6"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-bold text-navy sm:text-xl">
+                      {report.title}
+                    </h2>
+                    <p className="mt-1 text-xs font-semibold text-muted">
+                      Tanggal publikasi laporan: {report.publishedAt}
+                    </p>
+                  </div>
+                  <LevelBadge
+                    level={report.activityLevel}
+                    label={report.activityLabel}
+                  />
+                </div>
+
+                {report.visual && (
+                  <div className="rounded-2xl border border-line/80 bg-canvas p-4">
+                    <h3 className="text-xs font-bold tracking-wider text-navy uppercase">
+                      Pengamatan Visual &amp; Aktivitas
+                    </h3>
+                    <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-navy">
+                      {report.visual}
+                    </p>
+                  </div>
+                )}
+
+                {report.recommendation && (
+                  <div className="rounded-2xl border border-navy/25 bg-peach/35 p-4">
+                    <h3 className="text-xs font-bold tracking-wider text-navy uppercase">
+                      Rekomendasi Resmi Sumber
+                    </h3>
+                    <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-navy">
+                      {report.recommendation}
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3 text-xs text-muted">
+                  <span>
+                    {MAGMA_SOURCE}. {MAGMA_DISCLAIMER}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {report.sourceUrl && (
+                      <a
+                        href={report.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-navy bg-surface px-4 py-1.5 text-xs font-bold text-navy hover:bg-canvas"
+                      >
+                        Baca laporan asli
+                        <ExternalLink className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {showBroadcast && (
+                      <Link
+                        href={`/admin/siaran?magma=${encodeURIComponent(report.id)}`}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-navy px-4 py-1.5 text-xs font-bold text-white hover:bg-[#173554]"
+                      >
+                        <Megaphone className="size-3.5" aria-hidden="true" />
+                        Buat pesan pendamping petugas
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))
+          )}
+        </section>
+      )}
+    </div>
+  );
 }

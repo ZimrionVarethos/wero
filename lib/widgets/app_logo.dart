@@ -4,35 +4,30 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 
 class AppLogo extends StatelessWidget {
-  const AppLogo({super.key, this.height = 28.0});
+  const AppLogo({super.key, this.height = 26.0, this.light = false});
 
   final double height;
+  final bool light;
 
   @override
   Widget build(BuildContext context) {
+    final asset = light
+        ? 'assets/images/atlas/wordmark-white.png'
+        : 'assets/images/atlas/wordmark.webp';
+
     return Image.asset(
-      'assets/images/logodantulisan.png',
+      asset,
       height: height,
       fit: BoxFit.contain,
-      semanticLabel: 'Wero Logo',
+      semanticLabel: 'Wero',
       errorBuilder: (context, error, stackTrace) {
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.shield_rounded,
-              color: AppColors.primaryNavy,
-              size: 22,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              'Wero',
-              style: AppTextStyles.sectionTitle.copyWith(
-                fontWeight: FontWeight.w800,
-                color: AppColors.primaryNavy,
-              ),
-            ),
-          ],
+        final color = light ? AppColors.onHero : AppColors.navy;
+        return Text(
+          'Wero',
+          style: AppTextStyles.sectionTitle.copyWith(
+            fontWeight: FontWeight.w800,
+            color: color,
+          ),
         );
       },
     );

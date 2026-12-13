@@ -4,32 +4,56 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/providers/magma_providers.dart';
 import '../../../theme/app_colors.dart';
+import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
+import '../../../widgets/atlas_primary_button.dart';
 import '../../../widgets/cards/app_card.dart';
 import '../../../widgets/magma_status.dart';
 
 class ConditionSummaryBanner extends ConsumerWidget {
   const ConditionSummaryBanner({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final code = ref.watch(selectedVolcanoProvider).asData?.value;
     final catalog = ref.watch(magmaVolcanoesProvider);
+
     return AppCard(
+      featured: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.volcano_outlined, color: AppColors.accentOrange),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.peach,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.navy, width: 1),
+                ),
+                child: const Icon(
+                  Icons.volcano_outlined,
+                  color: AppColors.orange,
+                  size: 18,
+                ),
+              ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text('Pantauan MAGMA', style: AppTextStyles.screenTitle),
+                child: Text(
+                  'Kabar Gunung · MAGMA',
+                  style: AppTextStyles.screenTitle,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSpacing.md),
           catalog.when(
-            loading: () => const LinearProgressIndicator(),
+            loading: () => const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: LinearProgressIndicator(),
+            ),
             error: (_, _) => Text(
               'Pantauan belum tersedia. Periksa koneksi atau coba lagi.',
               style: AppTextStyles.bodySecondary,
@@ -50,7 +74,7 @@ class ConditionSummaryBanner extends ConsumerWidget {
                   const SizedBox(height: 8),
                   if (volcano == null)
                     Text(
-                      'Pilih gunung untuk membaca status dan rekomendasi dari sumber resmi.',
+                      'Pilih gunung dari katalog MAGMA untuk membaca status dan rekomendasi bersumber.',
                       style: AppTextStyles.bodySecondary,
                     )
                   else ...[
@@ -70,20 +94,20 @@ class ConditionSummaryBanner extends ConsumerWidget {
             },
           ),
           Text('$magmaCredit. $magmaDisclaimer', style: AppTextStyles.caption),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
-              FilledButton.icon(
+              AtlasPrimaryButton(
+                label: code == null ? 'Pilih gunung' : 'Lihat laporan',
                 onPressed: () =>
                     context.push(code == null ? '/magma' : '/magma/$code'),
-                icon: const Icon(Icons.arrow_forward_rounded, size: 17),
-                label: Text(code == null ? 'Pilih gunung' : 'Lihat laporan'),
               ),
               if (code != null)
-                TextButton(
+                WeroSecondaryButton(
+                  label: 'Ganti pantauan',
                   onPressed: () => context.push('/magma'),
-                  child: const Text('Ganti pantauan'),
                 ),
             ],
           ),

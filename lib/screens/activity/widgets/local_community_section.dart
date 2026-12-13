@@ -8,6 +8,8 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../../../widgets/app_feedback.dart';
+import '../../../widgets/atlas_primary_button.dart';
+import '../../../widgets/cards/app_card.dart';
 import '../../community/widgets/post_card.dart';
 
 class LocalCommunitySection extends StatelessWidget {
@@ -27,34 +29,13 @@ class LocalCommunitySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Image.asset(
-              'assets/images/news_icon.png',
-              width: 24,
-              height: 24,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) => const Icon(
-                Icons.newspaper_rounded,
-                size: 22,
-                color: AppColors.chartBlue,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            Expanded(
-              child: Text(
-                'Liat Keadaan $cityName Komunitas',
-                style: AppTextStyles.sectionTitle,
-              ),
-            ),
-          ],
-        ),
+        Text('Kabar Warga · $cityName', style: AppTextStyles.sectionTitle),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Laporan situasi darurat dan kondisi terkini dari warga sekitar.',
+          'Laporan warga ditampilkan terpisah dari status resmi PVMBG.',
           style: AppTextStyles.caption,
         ),
-        const SizedBox(height: AppSpacing.base),
+        const SizedBox(height: AppSpacing.md),
         postsAsync.when(
           data: (posts) => _buildPostList(context, posts),
           loading: () => const AppFeedbackCard(
@@ -71,36 +52,13 @@ class LocalCommunitySection extends StatelessWidget {
             compact: true,
           ),
         ),
-        const SizedBox(height: AppSpacing.base),
+        const SizedBox(height: AppSpacing.md),
         SizedBox(
           width: double.infinity,
-          child: OutlinedButton(
+          child: WeroSecondaryButton(
+            label: 'Buka ruang komunitas',
+            icon: Icons.arrow_forward_rounded,
             onPressed: () => context.go(AppRoutes.community),
-            style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: AppColors.chartBlue),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.button),
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 13),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Lihat Semua',
-                  style: AppTextStyles.label.copyWith(
-                    color: AppColors.chartBlue,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                const Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 16,
-                  color: AppColors.chartBlue,
-                ),
-              ],
-            ),
           ),
         ),
       ],
@@ -110,30 +68,32 @@ class LocalCommunitySection extends StatelessWidget {
   Widget _buildPostList(BuildContext context, List<CommunityPost> posts) {
     final localPosts = posts.take(3).toList();
     if (localPosts.isEmpty) {
-      return Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(AppSpacing.base),
-        decoration: BoxDecoration(
-          color: AppColors.canvasBlue,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: AppColors.border),
-        ),
+      return AppCard(
         child: Column(
           children: [
-            const Icon(
-              Icons.forum_outlined,
-              size: 32,
-              color: AppColors.textSecondary,
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: AppColors.canvas,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.line),
+              ),
+              child: const Icon(
+                Icons.forum_outlined,
+                size: 22,
+                color: AppColors.muted,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Belum ada laporan komunitas di wilayah $cityName.',
+              'Belum ada laporan warga di wilayah $cityName.',
               style: AppTextStyles.bodySecondary,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Jadilah yang pertama mengabarkan situasi di lingkungan Anda.',
+              'Masuk ke ruang komunitas untuk berbagi kabar lingkungan.',
               style: AppTextStyles.caption,
               textAlign: TextAlign.center,
             ),
@@ -145,7 +105,7 @@ class LocalCommunitySection extends StatelessWidget {
     return Column(
       children: [
         for (var i = 0; i < localPosts.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.base),
+          if (i > 0) const SizedBox(height: AppSpacing.md),
           PostCard(
             post: localPosts[i],
             onTap: () =>

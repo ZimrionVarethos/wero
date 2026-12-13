@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../routing/app_router.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_text_styles.dart';
+import 'atlas_primary_button.dart';
 
 enum AtlasTab {
   home(AppRoutes.activity, 'Beranda', Icons.home_outlined),
@@ -21,42 +23,51 @@ enum AtlasTab {
 class AppBottomNavigation extends StatelessWidget {
   const AppBottomNavigation({super.key, this.currentTab});
   final AtlasTab? currentTab;
+
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    minimum: const EdgeInsets.fromLTRB(
-      AppSpacing.md,
-      AppSpacing.xs,
-      AppSpacing.md,
-      AppSpacing.sm,
-    ),
-    child: Material(
-      color: AppColors.surfaceWhite,
-      elevation: 2,
-      shape: const StadiumBorder(
-        side: BorderSide(color: AppColors.primaryNavy),
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(
+        AppSpacing.base,
+        AppSpacing.xs,
+        AppSpacing.base,
+        AppSpacing.md,
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-        child: Row(
-          children: [
-            for (final tab in AtlasTab.values)
-              Flexible(
-                flex: tab == currentTab ? 2 : 1,
-                child: _AtlasDestination(
-                  tab: tab,
-                  selected: tab == currentTab,
-                  onTap: () {
-                    if (tab != currentTab) context.go(tab.route);
-                  },
-                ),
-              ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.navy, width: 1.5),
+          boxShadow: const [
+            BoxShadow(
+              color: AppColors.navy,
+              offset: Offset(0, 3),
+              blurRadius: 0,
+            ),
           ],
         ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+          child: Row(
+            children: [
+              for (final tab in AtlasTab.values)
+                Flexible(
+                  flex: tab == currentTab ? 22 : 10,
+                  child: _AtlasDestination(
+                    tab: tab,
+                    selected: tab == currentTab,
+                    onTap: () {
+                      if (tab != currentTab) context.go(tab.route);
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _AtlasDestination extends StatelessWidget {
@@ -65,69 +76,80 @@ class _AtlasDestination extends StatelessWidget {
     required this.selected,
     required this.onTap,
   });
+
   final AtlasTab tab;
   final bool selected;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     final reduced = MediaQuery.disableAnimationsOf(context);
-    final explore = tab == AtlasTab.explore && !selected;
+    final isCompass = tab == AtlasTab.explore;
+
     return Semantics(
       button: true,
       selected: selected,
       label: tab.label,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Material(
+        color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(999),
           child: AnimatedContainer(
             duration: reduced
                 ? Duration.zero
-                : const Duration(milliseconds: 220),
+                : const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
-            height: 48,
-            padding: EdgeInsets.symmetric(horizontal: explore ? 2 : 8),
+            constraints: const BoxConstraints(minHeight: 46, minWidth: 44),
+            padding: EdgeInsets.symmetric(
+              horizontal: selected ? 10 : 2,
+              vertical: 4,
+            ),
             decoration: BoxDecoration(
-              color: selected ? AppColors.primaryNavy : Colors.transparent,
-              borderRadius: BorderRadius.circular(28),
+              color: selected ? AppColors.navy : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
               children: [
-                if (explore)
-                  Transform.translate(
-                    offset: const Offset(0, -4),
-                    child: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFE0CC),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.primaryNavy),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: AppColors.primaryNavy,
-                            offset: Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        tab.icon,
-                        color: AppColors.accentOrange,
-                        size: 20,
-                      ),
+                if (isCompass && !selected)
+                  Container(
+                    width: 38,
+                    height: 38,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.peach,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.navy, width: 1.2),
+                    ),
+                    child: const WeroCompassIcon(
+                      size: 19,
+                      color: AppColors.orange,
+                    ),
+                  )
+                else if (isCompass && selected)
+                  Container(
+                    width: 26,
+                    height: 26,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: AppColors.peach,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const WeroCompassIcon(
+                      size: 15,
+                      color: AppColors.orange,
+                      strokeWidth: 1.6,
                     ),
                   )
                 else
                   Icon(
                     tab.icon,
-                    color: selected ? Colors.white : AppColors.primaryNavy,
+                    color: selected ? AppColors.onHero : AppColors.navy,
                     size: 20,
                   ),
                 if (selected) ...[
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 6),
                   Flexible(
                     child: ExcludeSemantics(
                       child: Text(
@@ -135,9 +157,10 @@ class _AtlasDestination extends StatelessWidget {
                         maxLines: 1,
                         softWrap: false,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
+                        style: AppTextStyles.label.copyWith(
+                          color: AppColors.onHero,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),

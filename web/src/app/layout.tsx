@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -14,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wero | Kesiapsiagaan Bencana di Genggaman",
+  title: "Wero — Kenali Merapi. Siapkan langkah.",
   description:
-    "Baca laporan gunung api MAGMA Indonesia/PVMBG, simpan laporan dan metadata posko, serta koordinasikan bantuan SOS. Wero bukan kanal peringatan resmi PVMBG.",
+      "Pantau kabar gunung api MAGMA Indonesia/PVMBG, simpan panduan dan metadata posko, serta temukan bantuan di desamu. Wero bukan kanal peringatan resmi PVMBG.",
   icons: {
     icon: [{ url: "/logo.png", type: "image/png" }],
     shortcut: "/logo.png",
@@ -24,11 +25,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="id"
-      className={`${jakarta.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

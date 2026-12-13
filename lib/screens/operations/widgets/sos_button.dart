@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/providers/operations_providers.dart';
+import '../../../core/providers/supabase_providers.dart';
+import '../../../routing/app_router.dart';
 import '../../../theme/app_colors.dart';
+import '../../../theme/app_spacing.dart';
 import '../../../widgets/sos_manage_sheet.dart';
 import 'sos_dialog.dart';
 
@@ -10,6 +14,19 @@ class SosButton extends ConsumerWidget {
   const SosButton({super.key});
 
   static Future<void> _confirm(BuildContext context, WidgetRef ref) async {
+    final user = ref.read(currentUserProvider);
+    if (user == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Masuk akun warga untuk mengirim permintaan SOS ke posko.',
+          ),
+        ),
+      );
+      context.push(AppRoutes.login);
+      return;
+    }
+
     final sent = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -73,14 +90,15 @@ class SosButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(activeSosProvider);
     final sos = status.asData?.value;
-    final color = sos != null ? AppColors.primaryNavy : AppColors.surfaceWhite;
+    final color = sos != null ? AppColors.navy : AppColors.surface;
 
     return Material(
-      color: sos != null ? AppColors.surfaceWhite : AppColors.awas,
+      color: sos != null ? AppColors.surface : AppColors.awas,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         side: BorderSide(
-          color: sos != null ? AppColors.borderNeutral : AppColors.awas,
+          color: sos != null ? AppColors.navy : AppColors.awas,
+          width: sos != null ? 1.5 : 1,
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -94,7 +112,7 @@ class SosButton extends ConsumerWidget {
           style: TextStyle(color: color, fontWeight: FontWeight.w700),
         ),
         subtitle: sos != null ? Text(sos.residentStatus) : null,
-        trailing: Icon(Icons.chevron_right, color: color),
+        trailing: Icon(Icons.chevron_right_rounded, color: color),
       ),
     );
   }

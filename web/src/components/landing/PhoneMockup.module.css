@@ -1,17 +1,156 @@
-.demo{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;min-width:0;color:var(--navy)}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#99400c;background:#ffeadb;border:1px solid #f4c7aa;border-radius:30px;padding:6px 12px}
-.routes,.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.routes button,.tools button,.tools a,.overlay button,.overlay a{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #c9c5bd;background:white;color:var(--navy);padding:9px 11px;border-radius:12px;font-size:12px;font-weight:650;cursor:pointer;min-height:40px;text-decoration:none}
-.routes button[aria-pressed=true],.overlay button{background:var(--navy);color:white;border-color:var(--navy)}
-.routes button:hover,.tools button:hover,.tools a:hover{box-shadow:0 2px 8px #12263f22}
-.demo :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.phone{width:min(100%,356px);padding:8px;border-radius:32px;background:#12263f;box-shadow:0 20px 45px #12263f26}
-.screen{position:relative;width:100%;aspect-ratio:390/844;overflow:hidden;border-radius:24px;background:var(--cream)}
-.screen iframe{position:absolute;left:0;top:0;transform-origin:top left;border:0;display:block}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:var(--cream);text-align:center;color:var(--navy);font-size:14px;line-height:1.6}
-.overlay span{font-size:12px;color:var(--muted)}
-.spinner{width:32px;height:32px;border-radius:50%;border:3px solid #d9d5cd;border-top-color:var(--accent);animation:spin 1s linear infinite}
-.demo .note{max-width:360px;margin:0;text-align:center;font-size:12px;line-height:1.7;color:var(--muted)}
-.version{font-size:10px;text-align:center;color:var(--muted);overflow-wrap:anywhere}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: var(--navy);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--peach);
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  padding: 5px 13px;
+}
+
+.routes,
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.routes button,
+.tools button,
+.tools a,
+.overlay button,
+.overlay a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 38px;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.routes button[aria-pressed="true"],
+.overlay button {
+  background: var(--navy);
+  color: var(--on-hero);
+  border-color: var(--navy);
+}
+
+.routes button:hover:not([aria-pressed="true"]),
+.tools button:hover,
+.tools a:hover {
+  border-color: var(--navy);
+  background: var(--canvas);
+}
+
+.demo :is(button, a):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.phone {
+  width: min(100%, 356px);
+  padding: 8px;
+  border-radius: 34px;
+  background: var(--navy);
+  border: 1.5px solid var(--navy-deep);
+  box-shadow: 0 18px 40px rgba(16, 38, 61, 0.22);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--navy-deep);
+}
+
+.screen iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  border: 0;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--canvas);
+  text-align: center;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.overlay span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--orange);
+  animation: spin 1s linear infinite;
+}
+
+.demo .note {
+  max-width: 360px;
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.version {
+  font-size: 11px;
+  text-align: center;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

@@ -1,19 +1,20 @@
-import '../../widgets/magma_status.dart';
-import 'magma_reports.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers/magma_providers.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/app_feedback.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/atlas_primary_button.dart';
 import '../../widgets/atlas_scaffold.dart';
 import '../../widgets/atlas_section_hero.dart';
 import '../../widgets/cards/app_card.dart';
+import '../../widgets/magma_status.dart';
+import 'magma_reports.dart';
 
 class MagmaScreen extends ConsumerStatefulWidget {
   const MagmaScreen({super.key, this.volcanoCode, this.publicationId});
@@ -25,14 +26,16 @@ class MagmaScreen extends ConsumerStatefulWidget {
 
 class _MagmaScreenState extends ConsumerState<MagmaScreen> {
   String _search = '';
+
   @override
   Widget build(BuildContext context) {
     final catalog = ref.watch(magmaVolcanoesProvider);
     final selected = ref.watch(selectedVolcanoProvider).asData?.value;
     final detail = widget.volcanoCode;
+
     return AtlasScaffold(
       appBar: AppHeader(
-        title: 'Pantauan MAGMA',
+        title: 'Kabar Gunung · MAGMA',
         actions: [
           IconButton(
             tooltip: 'Pembaruan pantauan',
@@ -55,7 +58,12 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
         },
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.pagePadding,
+            AppSpacing.base,
+            AppSpacing.pagePadding,
+            32,
+          ),
           children: [
             AtlasSectionHero(
               eyebrow: 'Sumber resmi · PVMBG',
@@ -63,14 +71,15 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
                   ? 'Kenali gunung\npantauanmu.'
                   : 'Baca laporan,\npahami sumbernya.',
               description: magmaDisclaimer,
-              imageAsset: 'assets/images/atlas/merapi.webp',
-              trailing: OutlinedButton.icon(
+              imageAsset: 'assets/images/atlas/merapi-fajar-mobile.jpg',
+              imageAlignment: const Alignment(0, -0.60),
+              trailing: WeroSecondaryButton(
+                label: 'Jelajahi gunung 3D',
+                icon: Icons.view_in_ar_outlined,
                 onPressed: () => context.push('/volcano-tour'),
-                icon: const Icon(Icons.view_in_ar_outlined),
-                label: const Text('Jelajahi gunung 3D'),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg),
             if (detail == null) ...[
               TextField(
                 decoration: const InputDecoration(
@@ -80,7 +89,7 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
                 onChanged: (value) =>
                     setState(() => _search = value.toLowerCase()),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
             ],
             catalog.when(
               loading: () => const AppFeedbackCard(
@@ -125,11 +134,11 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
                       ),
                     for (final item in rows)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: AppCard(
-                          borderColor: item['code'] == selected
-                              ? AppColors.accentOrange
-                              : null,
+                        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                        child: _VolcanoCatalogCard(
+                          item: item,
+                          isSelected: item['code'] == selected,
+                          isDetailView: detail != null,
                           onTap: detail != null
                               ? null
                               : () async {
@@ -153,59 +162,6 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
                                     context.push('/magma/${item['code']}');
                                   }
                                 },
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFFFE8D7),
-                                      borderRadius: BorderRadius.circular(15),
-                                    ),
-                                    child: const Icon(
-                                      Icons.volcano_outlined,
-                                      color: AppColors.accentOrange,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          item['name'] as String,
-                                          style: AppTextStyles.screenTitle,
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          '${item['regency']}, ${item['province']}',
-                                          style: AppTextStyles.caption,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  if (detail == null)
-                                    const Icon(
-                                      Icons.arrow_forward_rounded,
-                                      size: 20,
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 14),
-                              MagmaActivityLabel(
-                                label: item['activityLabel'] as String,
-                                level: item['activityLevel'] as int,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'Berlaku sejak: ${item['statusSince'] ?? 'tidak tersedia'}',
-                                style: AppTextStyles.caption,
-                              ),
-                            ],
-                          ),
                         ),
                       ),
                   ],
@@ -213,12 +169,107 @@ class _MagmaScreenState extends ConsumerState<MagmaScreen> {
               },
             ),
             if (detail != null) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               Text('Laporan aktivitas', style: AppTextStyles.screenTitle),
+              const SizedBox(height: AppSpacing.sm),
               MagmaReports(code: detail, publicationId: widget.publicationId),
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _VolcanoCatalogCard extends StatelessWidget {
+  const _VolcanoCatalogCard({
+    required this.item,
+    required this.isSelected,
+    required this.isDetailView,
+    required this.onTap,
+  });
+
+  final Map<String, dynamic> item;
+  final bool isSelected;
+  final bool isDetailView;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      featured: isSelected,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.peach : AppColors.canvas,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isSelected ? AppColors.navy : AppColors.line,
+                  ),
+                ),
+                child: Icon(
+                  Icons.volcano_outlined,
+                  color: isSelected ? AppColors.orange : AppColors.navy,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            item['name'] as String,
+                            style: AppTextStyles.screenTitle,
+                          ),
+                        ),
+                        if (isSelected) ...[
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            size: 18,
+                            color: AppColors.navy,
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${item['regency']}, ${item['province']}',
+                      style: AppTextStyles.caption,
+                    ),
+                  ],
+                ),
+              ),
+              if (!isDetailView)
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  size: 22,
+                  color: AppColors.navy,
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          MagmaActivityLabel(
+            label: item['activityLabel'] as String,
+            level: item['activityLevel'] as int,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Berlaku sejak: ${item['statusSince'] ?? 'tidak tersedia'}',
+            style: AppTextStyles.caption,
+          ),
+        ],
       ),
     );
   }

@@ -39,7 +39,7 @@ class _TeraAssistantLauncherState extends State<TeraAssistantLauncher> {
     final distance = delta.distance;
     final next = event is PointerRemovedEvent || distance > 150
         ? Offset.zero
-        : delta * (3 / distance.clamp(20, 150));
+        : delta * (2.4 / distance.clamp(20, 150));
     if (next != _gaze) setState(() => _gaze = next);
   }
 
@@ -47,41 +47,74 @@ class _TeraAssistantLauncherState extends State<TeraAssistantLauncher> {
     left: left + _gaze.dx,
     top: top + _gaze.dy,
     child: Container(
-      width: 4.2,
-      height: 6,
+      width: 3.2,
+      height: 4.5,
       decoration: BoxDecoration(
-        color: AppColors.primaryNavy,
-        borderRadius: BorderRadius.circular(3),
+        color: AppColors.navy,
+        borderRadius: BorderRadius.circular(2),
       ),
     ),
   );
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: widget.onPressed,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            key: _head,
-            width: 60,
-            height: 54,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Image.asset(
-                    'assets/images/atlas/tera-head.png',
-                    excludeFromSemantics: true,
-                  ),
+    return Semantics(
+      button: true,
+      label: 'Tanya Tera AI',
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: widget.onPressed,
+          borderRadius: BorderRadius.circular(999),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.navy, width: 1.5),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColors.navy,
+                  offset: Offset(0, 2.5),
+                  blurRadius: 0,
                 ),
-                _eye(16.7, 24.2),
-                _eye(35.5, 23.8),
               ],
             ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    key: _head,
+                    width: 38,
+                    height: 34,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: Image.asset(
+                            'assets/images/atlas/tera-head.png',
+                            excludeFromSemantics: true,
+                          ),
+                        ),
+                        _eye(10.6, 15.2),
+                        _eye(22.4, 15.0),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  ExcludeSemantics(
+                    child: Text(
+                      'Tera AI',
+                      style: AppTextStyles.label.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          Text('Tera AI', style: AppTextStyles.label),
-        ],
+        ),
       ),
     );
   }

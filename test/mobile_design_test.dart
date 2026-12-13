@@ -23,6 +23,7 @@ import 'package:wero/models/magma_data.dart';
 import 'package:wero/models/region.dart';
 import 'package:wero/models/user_profile.dart';
 import 'package:wero/screens/activity_screen.dart';
+import 'package:wero/screens/onboarding_screen.dart';
 import 'package:wero/screens/community/community_feed_screen.dart';
 import 'package:wero/screens/explore_screen.dart';
 import 'package:wero/screens/guides/emergency_guides_screen.dart';
@@ -58,6 +59,7 @@ void main() {
   });
   setUp(() => SharedPreferences.setMockInitialValues({}));
   final screens = <String, Widget>{
+    'onboarding': const OnboardingScreen(),
     'home': const ActivityScreen(),
     'magma': const MagmaScreen(),
     'explore': const ExploreScreen(),

@@ -12,6 +12,7 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.borderColor,
     this.backgroundColor,
+    this.featured = false,
   });
 
   final Widget child;
@@ -20,12 +21,15 @@ class AppCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Color? borderColor;
   final Color? backgroundColor;
+  final bool featured;
 
   @override
   Widget build(BuildContext context) {
     final decoration = AtlasSurfaces.card(
       color: backgroundColor,
       accent: borderColor,
+      interactive: onTap != null,
+      featured: featured,
     );
 
     if (onTap != null) {

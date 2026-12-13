@@ -3,6 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers/magma_providers.dart';
+import '../routing/app_router.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_text_styles.dart';
+import '../widgets/app_feedback.dart';
+import '../widgets/app_header.dart';
+import '../widgets/atlas_scaffold.dart';
+import '../widgets/cards/app_card.dart';
+import '../widgets/magma_status.dart';
 
 class OnboardingRegionScreen extends ConsumerStatefulWidget {
   const OnboardingRegionScreen({super.key});
@@ -15,90 +24,169 @@ class _OnboardingRegionScreenState
     extends ConsumerState<OnboardingRegionScreen> {
   String _search = '';
   String? _saving;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Pilih wilayah pantauan')),
-    body: ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        const Text(
-          'Pantau status dan laporan gunung api berdasarkan data MAGMA Indonesia, PVMBG.',
-        ),
-        const Text('Wero bukan kanal peringatan resmi PVMBG.'),
-        TextField(
-          decoration: const InputDecoration(
-            labelText: 'Cari gunung atau kabupaten',
+  Widget build(BuildContext context) {
+    final selected = ref.watch(selectedVolcanoProvider).asData?.value;
+
+    return AtlasScaffold(
+      appBar: AppHeader(
+        title: 'Pilih gunung pantauan',
+        showBackButton: Navigator.canPop(context),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.pagePadding),
+        children: [
+          Text('Wilayah pantauan', style: AppTextStyles.display),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'Pantau status dan laporan gunung api berdasarkan data MAGMA Indonesia, PVMBG. Wero bukan kanal peringatan resmi PVMBG.',
+            style: AppTextStyles.bodySecondary,
           ),
-          onChanged: (value) => setState(() => _search = value.toLowerCase()),
-        ),
-        ref
-            .watch(magmaVolcanoesProvider)
-            .when(
-              loading: () => const LinearProgressIndicator(),
-              error: (_, _) => Column(
-                children: [
-                  const Text('Daftar belum tersedia.'),
-                  TextButton(
-                    onPressed: () => ref.invalidate(magmaVolcanoesProvider),
-                    child: const Text('Coba lagi'),
-                  ),
-                ],
-              ),
-              data: (data) => Column(
-                children: [
-                  Text(
-                    '${data.stale ? 'Data tersimpan' : 'Sinkronisasi'}: ${data.fetchedAt.toLocal()}',
-                  ),
-                  for (final item in data.items.where(
-                    (item) =>
-                        '${item['name']} ${item['regency']} ${item['province']}'
-                            .toLowerCase()
-                            .contains(_search),
-                  ))
-                    Card(
-                      child: ListTile(
-                        title: Text(item['name'] as String),
-                        subtitle: Text(
-                          '${item['regency']}, ${item['province']} ? ${item['activityLabel']}',
-                        ),
-                        trailing: _saving == item['code']
-                            ? const CircularProgressIndicator()
-                            : const Icon(Icons.chevron_right),
-                        onTap: _saving != null
-                            ? null
-                            : () async {
-                                setState(
-                                  () => _saving = item['code'] as String,
-                                );
-                                try {
-                                  await ref
-                                      .read(selectedVolcanoProvider.notifier)
-                                      .select(item['code'] as String);
-                                  if (context.mounted) context.push('/login');
-                                } catch (_) {
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          'Pilihan belum tersimpan. Coba lagi.',
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                } finally {
-                                  if (mounted) setState(() => _saving = null);
-                                }
-                              },
-                      ),
-                    ),
-                ],
-              ),
+          const SizedBox(height: AppSpacing.base),
+          TextField(
+            decoration: const InputDecoration(
+              hintText: 'Cari gunung atau kabupaten',
+              prefixIcon: Icon(Icons.search_rounded),
             ),
-        TextButton(
-          onPressed: () => context.push('/login'),
-          child: const Text('Masuk dan pilih wilayah nanti'),
-        ),
-      ],
-    ),
-  );
+            onChanged: (value) => setState(() => _search = value.toLowerCase()),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          ref
+              .watch(magmaVolcanoesProvider)
+              .when(
+                loading: () => const AppFeedbackCard(
+                  kind: AppFeedbackKind.loading,
+                  title: 'Memuat katalog gunung',
+                  message: 'Mengambil daftar gunung pantauan dari server.',
+                  compact: true,
+                ),
+                error: (_, _) => AppFeedbackCard(
+                  kind: AppFeedbackKind.error,
+                  title: 'Daftar belum tersedia',
+                  message: 'Periksa koneksi atau coba lagi.',
+                  onRetry: () => ref.invalidate(magmaVolcanoesProvider),
+                  compact: true,
+                ),
+                data: (data) {
+                  final items = data.items
+                      .where(
+                        (item) =>
+                            '${item['name']} ${item['regency']} ${item['province']}'
+                                .toLowerCase()
+                                .contains(_search),
+                      )
+                      .toList();
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      MagmaTimestamp(data: data),
+                      for (final item in items)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                          child: AppCard(
+                            featured: item['code'] == selected,
+                            onTap: _saving != null
+                                ? null
+                                : () async {
+                                    final code = item['code'] as String;
+                                    setState(() => _saving = code);
+                                    try {
+                                      await ref
+                                          .read(
+                                            selectedVolcanoProvider.notifier,
+                                          )
+                                          .select(code);
+                                      if (context.mounted) {
+                                        context.go(AppRoutes.activity);
+                                      }
+                                    } catch (_) {
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                              const SnackBar(
+                                                content: Text(
+                                                  'Pilihan belum tersimpan. Coba lagi.',
+                                                ),
+                                              ),
+                                            );
+                                      }
+                                    } finally {
+                                      if (mounted) {
+                                        setState(() => _saving = null);
+                                      }
+                                    }
+                                  },
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.peach,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(color: AppColors.navy),
+                                  ),
+                                  child: const Icon(
+                                    Icons.volcano_outlined,
+                                    color: AppColors.orange,
+                                    size: 20,
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.md),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item['name'] as String,
+                                        style: AppTextStyles.cardTitle,
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '${item['regency']}, ${item['province']} · ${item['activityLabel']}',
+                                        style: AppTextStyles.caption,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                if (_saving == item['code'])
+                                  const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                else if (item['code'] == selected)
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+                                    color: AppColors.navy,
+                                  )
+                                else
+                                  const Icon(
+                                    Icons.chevron_right_rounded,
+                                    color: AppColors.navy,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+          const SizedBox(height: AppSpacing.sm),
+          Center(
+            child: TextButton(
+              onPressed: () => context.go(AppRoutes.activity),
+              child: const Text('Lanjut ke Beranda'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

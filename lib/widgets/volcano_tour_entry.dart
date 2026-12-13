@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'atlas_scaffold.dart';
 
 class VolcanoTourEntry extends StatelessWidget {
   const VolcanoTourEntry({super.key});
+
   @override
   Widget build(BuildContext context) => Container(
-    decoration: AtlasSurfaces.card(color: const Color(0xFFE0E9EF)),
+    decoration: AtlasSurfaces.card(interactive: true, featured: true),
     clipBehavior: Clip.antiAlias,
     child: Material(
       color: Colors.transparent,
@@ -21,10 +23,11 @@ class VolcanoTourEntry extends StatelessWidget {
             Stack(
               children: [
                 Image.asset(
-                  'assets/images/atlas/merapi.webp',
-                  height: 132,
+                  'assets/images/atlas/merapi-fajar-mobile.jpg',
+                  height: 136,
                   width: double.infinity,
                   fit: BoxFit.cover,
+                  alignment: const Alignment(0, -0.58),
                   excludeFromSemantics: true,
                 ),
                 Positioned(
@@ -32,12 +35,13 @@ class VolcanoTourEntry extends StatelessWidget {
                   left: 12,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
+                      horizontal: 10,
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(9),
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: AppColors.navy, width: 1),
                     ),
                     child: Text(
                       'SIMULASI · OFFLINE',
@@ -48,7 +52,7 @@ class VolcanoTourEntry extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(AppSpacing.base),
               child: Row(
                 children: [
                   Expanded(
@@ -67,10 +71,20 @@ class VolcanoTourEntry extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    color: AppColors.primaryNavy,
+                  const SizedBox(width: 12),
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: AppColors.peach,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.navy, width: 1),
+                    ),
+                    child: const Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppColors.orange,
+                      size: 22,
+                    ),
                   ),
                 ],
               ),

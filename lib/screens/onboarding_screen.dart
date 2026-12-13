@@ -1,195 +1,101 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../routing/app_router.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/atlas_primary_button.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
   static const routeName = '/';
-  static const _assetPath = 'assets/images/atlas';
-  static const _sky = Color(0xFFDCE5EF);
-  static const _ground = Color(0xFF294563);
+  static const _heroIllustration =
+      'assets/images/atlas/merapi-fajar-mobile.jpg';
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _sky,
-      body: SafeArea(
-        bottom: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final artHeight = (constraints.maxHeight * .46)
-                .clamp(270.0, 400.0)
-                .toDouble();
-
-            return CustomScrollView(
-              slivers: [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const _WelcomeCopy(),
-                      const Spacer(),
-                      SizedBox(
-                        height: artHeight,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              '$_assetPath/merapi.webp',
-                              fit: BoxFit.cover,
-                              alignment: Alignment.bottomCenter,
-                              excludeFromSemantics: true,
-                            ),
-                            const Positioned(
-                              left: AppSpacing.xl,
-                              bottom: AppSpacing.md,
-                              child: _TeraGreeting(),
-                            ),
-                          ],
-                        ),
-                      ),
-                      ColoredBox(
-                        color: _ground,
-                        child: SafeArea(
-                          top: false,
-                          minimum: const EdgeInsets.fromLTRB(
-                            AppSpacing.xl,
-                            AppSpacing.sm,
-                            AppSpacing.xl,
-                            AppSpacing.lg,
-                          ),
-                          child: Align(
-                            alignment: Alignment.centerRight,
-                            child: AtlasPrimaryButton(
-                              label: 'Mulai',
-                              onPressed: () =>
-                                  context.push(AppRoutes.onboardingRegion),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _WelcomeCopy extends StatelessWidget {
-  const _WelcomeCopy();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
-        AppSpacing.xl,
-        AppSpacing.xl,
-        AppSpacing.md,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Image.asset(
-            '${OnboardingScreen._assetPath}/wordmark.webp',
-            width: 92,
-            semanticLabel: 'Wero',
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          Semantics(
-            header: true,
-            child: Text(
-              'Kenali Merapi.\nSiapkan langkah.',
-              style: AppTextStyles.display.copyWith(
-                fontSize: 42,
-                fontWeight: FontWeight.w800,
-                height: 1.05,
-                letterSpacing: -1.7,
-              ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: AppColors.navyDeep,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              _heroIllustration,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true,
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 290),
-            child: Text(
-              'Pantau kabar gunung dan temukan bantuan di desamu.',
-              style: AppTextStyles.body.copyWith(fontSize: 16),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TeraGreeting extends StatefulWidget {
-  const _TeraGreeting();
-
-  @override
-  State<_TeraGreeting> createState() => _TeraGreetingState();
-}
-
-class _TeraGreetingState extends State<_TeraGreeting> {
-  bool _isWaving = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final assetName = _isWaving ? 'tera-sapa' : 'tera';
-    final animationDuration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 180);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (_isWaving)
-          Semantics(
-            liveRegion: true,
-            child: DecoratedBox(
+            const DecoratedBox(
               decoration: BoxDecoration(
-                color: AppColors.surfaceWhite,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.sm,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.0, 0.22, 0.44, 0.70, 1.0],
+                  colors: [
+                    Color(0x42071B2B),
+                    Color(0x00071B2B),
+                    Color(0x00071B2B),
+                    Color(0x85071B2B),
+                    Color(0xBD071B2B),
+                  ],
                 ),
-                child: Text('Hai, aku Tera!', style: AppTextStyles.label),
               ),
             ),
-          ),
-        Semantics(
-          toggled: _isWaving,
-          child: IconButton(
-            tooltip: 'Sapa Tera',
-            onPressed: () => setState(() => _isWaving = !_isWaving),
-            icon: AnimatedSwitcher(
-              duration: animationDuration,
-              child: Image.asset(
-                '${OnboardingScreen._assetPath}/$assetName.webp',
-                key: ValueKey(assetName),
-                width: 146,
-                height: 122,
-                fit: BoxFit.contain,
-                excludeFromSemantics: true,
+            SafeArea(
+              child: CustomScrollView(
+                slivers: [
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.xl,
+                        AppSpacing.xl,
+                        AppSpacing.xl,
+                        42,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const AppLogo(height: 36, light: true),
+                          const Spacer(),
+                          const SizedBox(height: AppSpacing.xxl),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              'Kenali Merapi.\nSiapkan langkah.',
+                              style: AppTextStyles.heroTitle,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 320),
+                            child: Text(
+                              'Pantau kabar Merapi dan temukan bantuan di desamu.',
+                              style: AppTextStyles.heroBody,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xl),
+                          WeroMulaiButton(
+                            label: 'Mulai',
+                            onPressed: () => context.go(AppRoutes.activity),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
