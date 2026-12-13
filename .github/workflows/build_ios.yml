@@ -8,13 +8,40 @@ on:
       - '**.md'
       - 'web/**'
 
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 jobs:
   build-ios:
     name: Build iOS Bundle on macOS
     runs-on: macos-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - name: Checkout Code (SHA-256 Compatible)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${REPO}.git"
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          if git -c http.extraheader="$AUTH" fetch --no-tags --prune --depth=1 origin "$SHA"; then
+            git checkout --detach FETCH_HEAD
+          else
+            git -c http.extraheader="$AUTH" fetch --no-tags --prune --depth=1 origin "$REF"
+            git checkout --detach FETCH_HEAD
+          fi
+          echo "Checked out $(git rev-parse --show-object-format) commit $(git rev-parse HEAD)"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -23,7 +50,10 @@ jobs:
           cache: true
 
       - name: Install Dependencies
-        run: flutter pub get
+        run: |
+          flutter --version
+          flutter precache --ios
+          flutter pub get
 
       - name: Run Analysis & Tests
         run: |
@@ -34,17 +64,76 @@ jobs:
             echo "Directory 'test' not found. Skipping flutter test."
           fi
 
-      - name: Build iOS Application (Release, unsigned)
-        run: flutter build ios --release --no-codesign --no-tree-shake-icons
-
-      - name: Package Payload (Runner.app)
+      - name: Prepare iOS Build Configuration
+        env:
+          WERO_BACKEND_URL: ${{ secrets.WERO_BACKEND_URL }}
         run: |
+          set -euo pipefail
+          DART_DEFINES=()
+          if [ -n "${WERO_BACKEND_URL:-}" ]; then
+            DART_DEFINES+=("--dart-define=BACKEND_URL=${WERO_BACKEND_URL}")
+          fi
+          flutter build ios --config-only --release --no-codesign ${DART_DEFINES[@]+"${DART_DEFINES[@]}"}
+          if [ -f ios/Podfile ]; then
+            ruby -e '
+              path = "ios/Podfile"
+              text = File.read(path)
+              text.sub!(/^#\s*platform\s+:ios,\s*[\x27"][^\x27"]+[\x27"]/, "platform :ios, \x2715.0\x27")
+              unless text.match?(/^\s*platform\s+:ios/)
+                text = "platform :ios, \x2715.0\x27\n" + text
+              end
+              unless text.include?("CODE_SIGNING_ALLOWED")
+                text.sub!(
+                  /flutter_additional_ios_build_settings\(target\)/,
+                  "flutter_additional_ios_build_settings(target)\n    target.build_configurations.each do |config|\n      config.build_settings[\x27IPHONEOS_DEPLOYMENT_TARGET\x27] = \x2715.0\x27\n      config.build_settings[\x27CODE_SIGNING_ALLOWED\x27] = \x27NO\x27\n      config.build_settings[\x27CODE_SIGNING_REQUIRED\x27] = \x27NO\x27\n      config.build_settings[\x27CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES\x27] = \x27YES\x27\n    end"
+                )
+              end
+              File.write(path, text)
+            '
+            (cd ios && (pod install || pod install --repo-update))
+          fi
+
+      - name: Build iOS Application (Release, unsigned)
+        env:
+          WERO_BACKEND_URL: ${{ secrets.WERO_BACKEND_URL }}
+        run: |
+          set -euo pipefail
+          DART_DEFINES=()
+          if [ -n "${WERO_BACKEND_URL:-}" ]; then
+            DART_DEFINES+=("--dart-define=BACKEND_URL=${WERO_BACKEND_URL}")
+          fi
+          flutter build ios --release --no-codesign --no-tree-shake-icons ${DART_DEFINES[@]+"${DART_DEFINES[@]}"}
+
+      - name: Package Payload (Wero-iOS-unsigned.ipa)
+        run: |
+          set -euo pipefail
+          test -d build/ios/iphoneos/Runner.app
+          rm -rf Payload Wero-iOS-unsigned.ipa
           mkdir -p Payload
-          cp -r build/ios/iphoneos/Runner.app Payload/
-          zip -r Wero-iOS-unsigned.ipa Payload
+          ditto build/ios/iphoneos/Runner.app Payload/Runner.app
+          ditto -c -k --sequesterRsrc --keepParent Payload Wero-iOS-unsigned.ipa
+          ls -lh Wero-iOS-unsigned.ipa
 
       - name: Upload iOS Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Wero-iOS-unsigned
           path: Wero-iOS-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish Unsigned IPA to GitHub Release
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-latest"
+          TITLE="Wero iOS Unsigned IPA (Sideloadly / AltStore)"
+          SHORT_SHA="$(git rev-parse --short=12 HEAD)"
+          NOTES="Paket aplikasi iOS unsigned (Wero-iOS-unsigned.ipa) dari commit ${SHORT_SHA}. Pasang ke iPhone/iPad menggunakan Sideloadly atau AltStore."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Wero-iOS-unsigned.ipa --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" Wero-iOS-unsigned.ipa --title "$TITLE" --notes "$NOTES" --latest
+          fi

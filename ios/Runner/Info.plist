@@ -26,6 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Wero memerlukan akses kamera untuk melampirkan foto kondisi lapangan pada laporan komunitas.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Wero memerlukan akses lokasi untuk menampilkan titik posko terdekat dan mengirimkan permintaan bantuan SOS.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wero memerlukan akses galeri foto untuk memilih gambar pada laporan komunitas.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
