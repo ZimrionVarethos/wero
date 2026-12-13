@@ -4,6 +4,10 @@ Seluruh layar Flutter setelah pembuka memerlukan sesi login. Tombol Mulai membuk
 
 Halaman login memakai lanskap Merapi, kartu putih, teks navy, aksen peach/oranye, input berlabel, autofill, dan tata letak yang dapat digulir saat keyboard tampil. Pendaftaran tanpa sesi tetap berada di login dan meminta verifikasi email. Respons tanpa sesi tidak dianggap berhasil masuk.
 
+Khusus pratinjau web pada `/app/` dengan query `demo=1`, form mengambil kredensial akun demo melalui `/api/demo/credentials`. Email dan sandi diisi tanpa submit otomatis, tanpa menimpa input yang sudah diketik, dan tanpa menyimpannya ke password manager. Pilihan Gunakan akun sendiri menghapus isian demo dan memulihkan pendaftaran. Akun demo terverifikasi tidak memerlukan email pendaftaran saat login. Pengaturan SMTP/pengiriman email akun biasa tetap merupakan konfigurasi Supabase, bukan sesuatu yang dilewati oleh guard aplikasi.
+
+Endpoint demo hanya memakai dua env server `WERO_WEB_DEMO_EMAIL`/`WERO_WEB_DEMO_PASSWORD` yang sengaja dibagikan sebagai akun uji bersama. Akun wajib terkonfirmasi, tidak diblokir/dihapus, hanya memiliki peran `CITIZEN` atau tanpa peran tambahan, tidak mempunyai wilayah petugas, dan tidak berada dalam allowlist admin. Android, web biasa tanpa penanda, serta akun pribadi tidak memperoleh autofill demo. Password demo tetap dilarang berada di source, Dart defines, bundle publik, dan APK. Gunakan data simulasi pada akun bersama.
+
 ## Mapbox
 
 `GET /api/config` mengembalikan `mapProvider` dan hanya token publik Mapbox berawalan `pk.`. Token tersedia tanpa perlu flag provider ketika `NEXT_PUBLIC_MAPBOX_TOKEN` valid secara format; `MAP_PROVIDER=osm` tetap mematikan Mapbox secara eksplisit. Token yang dicabut atau ditolak tetap perlu diperbarui oleh pemilik akun. Konfigurasi tidak memvalidasi keaktifan token dengan memanggil Mapbox pada setiap permintaan.

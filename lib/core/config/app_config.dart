@@ -49,6 +49,18 @@ abstract final class AppConfig {
 
   static bool get isGeminiConfigured => webBackendUrl.isNotEmpty;
 
+  static bool get isHostedWebDemo =>
+      resolveHostedWebDemo(isWeb: kIsWeb, pageUri: Uri.base);
+
+  static bool resolveHostedWebDemo({
+    required bool isWeb,
+    required Uri pageUri,
+  }) =>
+      isWeb &&
+      (pageUri.scheme == 'https' || pageUri.scheme == 'http') &&
+      pageUri.path.startsWith('/app/') &&
+      pageUri.queryParameters['demo'] == '1';
+
   static MapConfiguration? _dynamicMaps;
   static Future<bool>? _pendingConfig;
   static DateTime? _configFetchedAt;

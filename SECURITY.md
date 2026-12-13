@@ -25,6 +25,8 @@ Pemeriksaan lokal dan advisory dependensi tidak membuktikan bahwa aplikasi bebas
 
 ## Kredensial lama dan pelaporan
 
+Autofill demo web merupakan publikasi sengaja atas akun uji bersama melalui `/api/demo/credentials`, bukan penyimpanan secret dalam build. Dua env `WERO_WEB_DEMO_EMAIL`/`WERO_WEB_DEMO_PASSWORD` hanya boleh menunjuk akun warga terverifikasi tanpa peran tambahan atau wilayah petugas; allowlist admin, akun terhapus, dan akun diblokir ditolak. Endpoint memakai query berparameter dan respons no-store. Login tetap melalui Supabase dan seluruh pemeriksaan akses normal tetap berlaku. Akun ini bukan sandbox; gunakan data simulasi. Password demo juga dipindai oleh pemeriksaan artefak publik agar tidak masuk commit.
+
 Password akun demo pernah ditulis di kode lama dan telah dihapus dari source serta build terbaru. Pemilik akun harus mengganti password dan mencabut sesi lama. Hapus akun demo atau gunakan akun uji dengan peran minimum. Connection string database yang pernah di-hardcode juga perlu dirotasi jika masih aktif; menghapus source atau Git lokal tidak mencabut kredensial yang telah tersalin.
 
 Jangan melaporkan secret melalui issue publik. Laporkan kerentanan kepada pengelola secara privat dengan rute, langkah reproduksi, dan data simulasi yang tidak memuat identitas/lokasi warga.

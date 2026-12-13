@@ -29,6 +29,10 @@ Menu publik memakai Beranda, Cek Update, Peta Bantuan, dan About. Tagline berand
 
 Cek Update menunggu pilihan pengunjung sebelum memuat data. Gunung api memakai `MagmaMonitor`, gempa memakai proxy `/api/bmkg?type=latest`, dan peta bantuan mengarahkan ke aplikasi. Hasil tetap terpasang saat pindah pilihan sehingga tidak memicu fetch baru. Tidak ada polling; muat ulang gempa bersifat manual, dibatasi saat loading dan minimum tiga detik. Keterangan potensi tsunami ditampilkan sebagai teks sumber untuk kejadian gempa tersebut, tanpa mengubahnya menjadi penilaian keamanan wilayah. Label waktu kejadian, waktu pemeriksaan, error, dan salinan tersimpan tetap terpisah.
 
+Hero About, Cek Update, dan pengantar demo memakai `PublicPageHero` yang sama: ilustrasi pixel, lapisan navy, tipografi terang, outline, dan shadow tegas. Kartu `.info-card`, `.info-panel`, serta judul bagian memakai outline dan shadow yang selaras dengan hero.
+
+Pratinjau HP menambahkan `demo=1` pada URL iframe. Setelah Mulai menuju login, form boleh mengisi akun uji dari `/api/demo/credentials` tanpa submit otomatis. Backend hanya mempublikasikan akun warga terverifikasi yang diset lewat env khusus; kredensial sengaja tersedia untuk pengunjung, bukan secret yang boleh ditanam dalam build. Gunakan data simulasi dan pertahankan pilihan Gunakan akun sendiri. Jangan menyalakan autofill ini pada APK/native atau mengubahnya menjadi login tanpa sesi Supabase.
+
 ## Kontrak MAGMA
 
 | Endpoint | Akses | Hasil |

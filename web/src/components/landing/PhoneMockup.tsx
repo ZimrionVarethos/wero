@@ -109,7 +109,7 @@ export default function PhoneMockup({
     setRevision((value) => value + 1);
   }
 
-  const source = `/app/index.html?build=${build?.id ?? "bundled"}&reload=${revision}#${route}`;
+  const source = `/app/index.html?build=${build?.id ?? "bundled"}&reload=${revision}&demo=1#${route}`;
   const builtAt = build?.builtAt ? new Date(build.builtAt) : null;
   const buildLabel =
     builtAt && Number.isFinite(builtAt.getTime())
@@ -197,8 +197,8 @@ export default function PhoneMockup({
         </a>
       </div>
       <p className={styles.note}>
-        Tekan <strong>Mulai</strong> pada layar pembuka, lalu masuk dengan akun untuk membuka aplikasi.
-        Pintasan fitur juga meminta login. Gunakan akun uji milikmu untuk mencoba alurnya.
+        Tekan <strong>Mulai</strong> untuk membuka login. Akun demo web diisi otomatis jika tersedia;
+        tekan Masuk ke Wero untuk melanjutkan, atau gunakan akunmu sendiri.
       </p>
       {buildLabel && (
         <small className={styles.version}>

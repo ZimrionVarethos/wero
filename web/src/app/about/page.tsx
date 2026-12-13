@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownToLine, ArrowRight, Database, HeartHandshake, Layers, MapPinned, Radio, ShieldCheck, Smartphone, Users } from 'lucide-react';
 import PublicPageShell from '@/components/landing/PublicPageShell';
+import PublicPageHero from '@/components/landing/PublicPageHero';
 
 export const metadata: Metadata = {
   title: 'About Wero · we are hero',
@@ -29,25 +29,23 @@ export default function AboutPage() {
   const apk = process.env.NEXT_PUBLIC_APK_URL ?? '/wero.apk';
   return (
     <PublicPageShell active="about">
-      <section className="info-hero info-hero-scenic" aria-labelledby="about-heading">
-        <Image src="/merapi-foothills-dense-v1.webp" alt="" fill priority sizes="(max-width: 1160px) 100vw, 1160px" className="info-hero-landscape" />
-        <div className="info-hero-copy">
-          <span className="info-eyebrow">About Wero · we are hero</span>
-          <h1 id="about-heading">Bersiap bersama.<br />Bergerak saling menjaga.</h1>
-          <p>Wero adalah platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia. Informasi yang jelas, konteks lokasi, dan koordinasi bantuan bertemu dalam satu alur.</p>
-          <div className="info-actions">
+      <PublicPageHero
+        id="about-heading"
+        eyebrow="About Wero · we are hero"
+        title={<>Bersiap bersama.<br />Bergerak saling menjaga.</>}
+        description="Wero adalah platform kesiapsiagaan dan tanggap darurat bencana berbasis spasial dan komunitas untuk Indonesia. Informasi yang jelas, konteks lokasi, dan koordinasi bantuan bertemu dalam satu alur."
+        actions={<>
             <a href={apk} download className="info-button"><ArrowDownToLine size={18} aria-hidden /> Download Android</a>
             <a href="#mekanisme" className="info-button info-button-outline">Kenali cara kerjanya <ArrowRight size={17} aria-hidden /></a>
-          </div>
-        </div>
-        <div className="info-hero-network" aria-label="Menghubungkan warga, posko, dan relawan">
+        </>}
+        artwork={<div className="info-hero-network" aria-label="Menghubungkan warga, posko, dan relawan">
           <span><Smartphone size={23} aria-hidden /> Warga</span>
           <span className="info-network-line" aria-hidden />
           <span><Layers size={23} aria-hidden /> Posko</span>
           <span className="info-network-line" aria-hidden />
           <span><HeartHandshake size={23} aria-hidden /> Relawan</span>
-        </div>
-      </section>
+        </div>}
+      />
 
       <section id="aplikasi-warga" className="info-section" aria-labelledby="roles-heading">
         <div className="info-section-heading"><span className="info-eyebrow">Satu tujuan, peran yang saling melengkapi</span><h2 id="roles-heading">Aplikasi untuk warga. Dashboard untuk koordinasi.</h2><p>Website menjadi pintu mengenal Wero, mengunduh aplikasi, mengecek informasi, dan mengakses portal petugas.</p></div>

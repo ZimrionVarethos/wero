@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-13T12:05:27.421Z",
+  "passed": true,
+  "sharedScenicHeaders": [
+    "/about",
+    "/cek-update",
+    "/demo"
+  ],
+  "layoutChecks": 18,
+  "compiledWebAutofill": true,
+  "loginRequiresManualSubmit": true,
+  "normalSupabaseAuthentication": true,
+  "noEmailRequestsInBrowserTest": true,
+  "ordinaryLoginRemainsUnfilled": true,
+  "browserTestsUseSimulationCredentials": true,
+  "browserProductionMutations": 0,
+  "requestedDatabaseProvisioning": {
+    "accountsCreated": 1,
+    "confirmed": true,
+    "roles": [
+      "CITIZEN"
+    ],
+    "realPasswordLoginVerified": true,
+    "testSessionSignedOut": true
+  },
+  "vercel": {
+    "project": "wero",
+    "domain": "wero-mu.vercel.app",
+    "variables": [
+      {
+        "key": "WERO_WEB_DEMO_PASSWORD",
+        "type": "sensitive",
+        "target": [
+          "production",
+          "preview"
+        ]
+      },
+      {
+        "key": "WERO_WEB_DEMO_EMAIL",
+        "type": "sensitive",
+        "target": [
+          "production",
+          "preview"
+        ]
+      }
+    ]
+  },
+  "flutterTestsPassed": 69,
+  "webTestsPassed": 44,
+  "flutterAnalysisPassed": true,
+  "webLintPassed": true,
+  "nextBuildPassed": true,
+  "flutterWebBuild": "c97f21062947",
+  "publicArtifactScan": {
+    "passed": true,
+    "filesScanned": 654,
+    "apkEntriesScanned": 445
+  },
+  "credentialValuesPrinted": false,
+  "commitOrPushPerformed": false
+}

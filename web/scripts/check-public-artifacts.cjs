@@ -4,7 +4,7 @@ const {containsMapboxToken,inspectApk}=require('./artifact-security.cjs');
 const {loadEnvConfig}=require('@next/env');
 const root=path.resolve(__dirname,'../..');
 loadEnvConfig(path.join(root,'web'));
-const keys=['App_ID','MAGMA_APP_ID','Secret_Key','MAGMA_SECRET_KEY','MAGMA_ACCESS_TOKEN','DATABASE_URL','GEMINI_API_KEY','FIREBASE_PRIVATE_KEY','FIREBASE_SERVICE_ACCOUNT','CRON_SECRET','WERO_LEGACY_DEMO_PASSWORD'];
+const keys=['App_ID','MAGMA_APP_ID','Secret_Key','MAGMA_SECRET_KEY','MAGMA_ACCESS_TOKEN','DATABASE_URL','GEMINI_API_KEY','FIREBASE_PRIVATE_KEY','FIREBASE_SERVICE_ACCOUNT','CRON_SECRET','WERO_LEGACY_DEMO_PASSWORD','WERO_WEB_DEMO_PASSWORD'];
 const secrets=keys.map(key=>process.env[key]).filter(value=>value&&value.length>=8);
 const mapboxValues=Object.entries(process.env).filter(([key,value])=>/MAPBOX.*TOKEN/.test(key)&&value&&value.length>=8).map(([,value])=>value.trim());
 if(process.env.DATABASE_URL){try{const value=decodeURIComponent(new URL(process.env.DATABASE_URL).password);if(value.length>=8)secrets.push(value);}catch{}}

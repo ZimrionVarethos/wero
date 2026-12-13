@@ -87,11 +87,15 @@ Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan
 - `/admin/login`: login petugas menggunakan Supabase Auth.
 - `/admin/magma`, `/admin/sos`, `/admin/siaran`: laporan resmi dan operasi petugas.
 
-Berikan peran melalui `public.user_roles`. `ADMIN_EMAILS` hanya untuk bootstrap akun dengan email terverifikasi; kosongkan setelah peran resmi disiapkan. Tidak ada akun atau password demo bawaan.
+Berikan peran melalui `public.user_roles`. `ADMIN_EMAILS` hanya untuk bootstrap akun dengan email terverifikasi; kosongkan setelah peran resmi disiapkan. Demo web dapat memakai akun warga khusus yang dikonfigurasi melalui env; tidak ada password bawaan di source atau hasil build.
 
 ## Mobile dan build
 
 Alur login wajib, konfigurasi Mapbox, dan transisi notifikasi dijelaskan pada [panduan mobile](docs/MOBILE_AUTH_MAP_NOTIFICATIONS.md). Guard Flutter tidak menggantikan pemeriksaan izin di backend/RLS.
+
+Pratinjau `/demo` dan HP pada landing menandai iframe dengan `demo=1`. Setelah Mulai membuka login, aplikasi mengambil akun dari `GET /api/demo/credentials` untuk mengisi email/kata sandi; pengguna tetap menekan Masuk ke Wero dan melalui Supabase Auth biasa. Android dan Flutter web tanpa penanda demo tidak memakai autofill ini. Input yang sudah diketik tidak ditimpa, dan Gunakan akun sendiri membersihkan isian demo serta mengembalikan pendaftaran biasa.
+
+Isi `WERO_WEB_DEMO_EMAIL` dan `WERO_WEB_DEMO_PASSWORD` di env server lokal/Vercel menggunakan akun uji terverifikasi dengan peran `CITIZEN`. Endpoint menolak akun hilang, belum terkonfirmasi, diblokir, dihapus, memiliki peran tambahan/wilayah petugas, atau masuk `ADMIN_EMAILS`. Kredensial akun demo sengaja tersedia kepada pengunjung web, sehingga akun tersebut digunakan bersama untuk data simulasi. Respons tidak boleh di-cache dan kredensial tidak masuk Dart defines, bundle, APK, maupun log. Ini login akun warga biasa, bukan sandbox atau bypass autentikasi.
 
 Dari root repo:
 
