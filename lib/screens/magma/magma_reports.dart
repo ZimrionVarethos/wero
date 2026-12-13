@@ -134,8 +134,9 @@ class MagmaReports extends ConsumerWidget {
                         spacing: 8,
                         children: [
                           TextButton(
-                            onPressed: () => context.push('/guides'),
-                            child: const Text('Panduan'),
+                            onPressed: () =>
+                                context.push('/belajar/gunung-api'),
+                            child: const Text('Belajar mitigasi'),
                           ),
                           TextButton(
                             onPressed: () => context.push('/evacuation'),

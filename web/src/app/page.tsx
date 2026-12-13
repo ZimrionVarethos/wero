@@ -45,10 +45,10 @@ const pillars = [
   },
   {
     Icon: BookOpenCheck,
-    title: "Panduan & Operasi Posko",
-    body: "Panduan kesiapsiagaan tersimpan di perangkat warga, sementara koordinator mengelola antrean SOS dan titik posko melalui dasbor petugas.",
-    href: "/admin/login",
-    cta: "Portal Petugas",
+    title: "Belajar & Siaga Bersama",
+    body: "Kenali empat topik bencana geologi melalui materi bersumber, tur gunung 3D, kuis singkat, dan unduhan bacaan offline.",
+    href: "/belajar",
+    cta: "Buka Ruang Belajar",
   },
 ] as const;
 

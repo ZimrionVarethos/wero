@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers/supabase_providers.dart';
+import '../data/geology_guides_data.dart';
 import '../models/community_post.dart';
 import '../models/emergency_guide.dart';
 import '../screens/activity_screen.dart';
@@ -86,6 +87,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           loc == AppRoutes.explore ||
           loc == AppRoutes.guides ||
           loc == AppRoutes.guideDetail ||
+          loc.startsWith('/belajar/') ||
           loc == AppRoutes.statistics ||
           loc == AppRoutes.bmkgQuakes ||
           loc == AppRoutes.volcanoTour ||
@@ -104,6 +106,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      for (final guide in geologyEmergencyGuides)
+        GoRoute(
+          path: '/belajar/${guide.learningSlug}',
+          builder: (context, state) => EmergencyGuideDetailScreen(guide: guide),
+        ),
       GoRoute(
         path: AppRoutes.volcanoTour,
         builder: (context, state) => const VolcanoTourScreen(),

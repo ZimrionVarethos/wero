@@ -121,36 +121,47 @@ class _AppHeaderState extends ConsumerState<AppHeader>
             titleSpacing: widget.showBackButton ? 0 : AppSpacing.pagePadding,
             title:
                 widget.titleWidget ??
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const AppLogo(height: 25),
-                    if (widget.title != null) ...[
-                      const SizedBox(width: 10),
-                      Container(
-                        width: 1,
-                        height: 16,
-                        color: AppColors.line,
-                      ),
-                      const SizedBox(width: 10),
-                      Flexible(
-                        child: Text(
-                          widget.title!,
-                          style: AppTextStyles.screenTitle.copyWith(
-                            fontSize: 16,
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final title = widget.title == null
+                        ? null
+                        : Text(
+                            widget.title!,
+                            style: AppTextStyles.screenTitle.copyWith(
+                              fontSize: 16,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                          );
+                    if (constraints.maxWidth < 140 && title != null) {
+                      return title;
+                    }
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: AppLogo(height: 25),
                           ),
-                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                    ],
-                  ],
+                        if (title != null) ...[
+                          const SizedBox(width: 10),
+                          Container(
+                            width: 1,
+                            height: 16,
+                            color: AppColors.line,
+                          ),
+                          const SizedBox(width: 10),
+                          Flexible(child: title),
+                        ],
+                      ],
+                    );
+                  },
                 ),
             leading: widget.showBackButton
                 ? IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back_rounded,
-                      size: 21,
-                    ),
+                    icon: const Icon(Icons.arrow_back_rounded, size: 21),
                     color: AppColors.navy,
                     tooltip: 'Kembali',
                     onPressed: () {

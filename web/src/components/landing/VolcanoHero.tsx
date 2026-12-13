@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import * as THREE from "three";
 
 const stops = [
@@ -273,6 +274,7 @@ export default function VolcanoHero() {
               </button>
             ))}
           </div>
+          <Link href="/belajar/gunung-api" className="mr-4">Belajar mitigasi gunung api →</Link>
           <a href="#tentang">Lanjut ke informasi Wero ↓</a>
         </figcaption>
       </figure>

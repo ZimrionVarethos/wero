@@ -113,10 +113,11 @@ export default function MagmaMonitor({
         setCatalog(envelope);
         setCode((prev) => {
           if (prev) return prev;
-          const merapi = envelope.data.find((item) => item.code === "MER");
-          if (merapi) {
+          const requested = new URLSearchParams(window.location.search).get("gunung")?.toUpperCase();
+          const preferred = envelope.data.find((item) => item.code === (requested || "MER"));
+          if (preferred) {
             setLoadingReports(true);
-            return merapi.code;
+            return preferred.code;
           }
           return prev;
         });
@@ -408,6 +409,12 @@ export default function MagmaMonitor({
                         <ExternalLink className="size-3.5" aria-hidden="true" />
                       </a>
                     )}
+                    <Link
+                      href={`/belajar/gunung-api?gunung=${encodeURIComponent(code)}`}
+                      className="inline-flex min-h-[40px] items-center rounded-full border border-navy bg-peach px-4 py-1.5 text-xs font-bold text-navy"
+                    >
+                      Pahami bahaya dan cara membaca laporan
+                    </Link>
                     {showBroadcast && (
                       <Link
                         href={`/admin/siaran?magma=${encodeURIComponent(report.id)}`}

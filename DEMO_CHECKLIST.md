@@ -13,6 +13,8 @@ Gunakan database uji dan akun warga, koordinator wilayah, serta relawan. Setiap 
 8. Tunjukkan kasus menunggu ketika jumlah permintaan lebih banyak dari tim.
 
 ## Pemeriksaan sebelum merekam
+
+Ruang belajar: buka `/belajar`, pilih topik gunung api dari tautan laporan MAGMA, lalu tunjukkan sumber serta tanggal pemeriksaan editorial. Kerjakan kuis dan tampilkan pembahasan/nilai aktual. Unduh paket HTML, putus jaringan, dan buka bacaan serta pembahasannya. Tunjukkan bahwa tur 3D adalah rekaan dan rekomendasi tetap berasal dari laporan MAGMA. Rencana uji pengguna ada di `docs/EDUCATION.md`; hasil harus dicatat setelah uji dilakukan.
 - [ ] Dua pengiriman ulang dengan request ID sama menghasilkan satu kasus.
 - [ ] Putus jaringan setelah server menyimpan SOS tetapi sebelum respons sampai; percobaan ulang membuka kasus yang sama.
 - [ ] Dua koordinator menawarkan kasus yang sama bersamaan; satu berhasil dan lainnya mendapat konflik.

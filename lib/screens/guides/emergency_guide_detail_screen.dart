@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/app_config.dart';
 import '../../models/emergency_guide.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -28,11 +30,64 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
           children: [
             _buildHeaderCard(),
             const SizedBox(height: AppSpacing.md),
-            _buildHotlinesCard(context),
-            const SizedBox(height: AppSpacing.md),
+            if (guide.emergencyNumbers.isNotEmpty) ...[
+              _buildHotlinesCard(context),
+              const SizedBox(height: AppSpacing.md),
+            ],
             ...guide.phases.map(_buildPhaseSection),
+            _buildSourcesCard(),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSourcesCard() {
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Sumber dan versi materi', style: AppTextStyles.cardTitle),
+          const SizedBox(height: 8),
+          Text(
+            guide.sources.isEmpty
+                ? 'Materi tambahan lama. Rujukan dan pemeriksaan editorial belum tersedia.'
+                : 'Ringkasan edukasi Wero berdasarkan rujukan berikut. Ikuti rekomendasi resmi dan arahan petugas setempat.',
+            style: AppTextStyles.bodySecondary,
+          ),
+          if (guide.reviewedAt != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Diperiksa editorial: ${guide.reviewedAt} · Versi ${guide.revision}',
+              style: AppTextStyles.caption,
+            ),
+          ],
+          for (final source in guide.sources)
+            TextButton.icon(
+              onPressed: () => launchUrl(
+                Uri.parse(source.url),
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              label: Text(source.label),
+            ),
+          if (guide.learningSlug != null)
+            OutlinedButton.icon(
+              onPressed: () => launchUrl(
+                Uri.parse(
+                  '${AppConfig.webBackendUrl}/belajar/${guide.learningSlug}#latihan',
+                ),
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.quiz_outlined, size: 18),
+              label: const Text('Latihan pemahaman di web'),
+            ),
+          const SizedBox(height: 6),
+          Text(
+            'Bacaan tersedia offline. Tautan sumber dan latihan web memerlukan internet. Materi ini tidak memuat status bahaya terkini.',
+            style: AppTextStyles.caption,
+          ),
+        ],
       ),
     );
   }
@@ -156,7 +211,10 @@ class EmergencyGuideDetailScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(phase.phaseName, style: AppTextStyles.screenTitle),
+                  child: Text(
+                    phase.phaseName,
+                    style: AppTextStyles.screenTitle,
+                  ),
                 ),
               ],
             ),

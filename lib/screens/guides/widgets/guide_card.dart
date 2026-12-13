@@ -21,6 +21,7 @@ class GuideCard extends StatelessWidget {
       GuideCategory.tsunami => Icons.waves_outlined,
       GuideCategory.landslide => Icons.terrain_outlined,
       GuideCategory.firstAid => Icons.medical_services_outlined,
+      GuideCategory.volcano => Icons.volcano_outlined,
     };
   }
 

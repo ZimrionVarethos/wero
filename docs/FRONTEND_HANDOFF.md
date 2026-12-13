@@ -11,6 +11,8 @@ Frontend final menggunakan Flutter Atlas di `lib/`. Perubahan pada prototipe `we
 | Pantauan dan inbox MAGMA | `lib/screens/magma/`, `lib/core/providers/magma_providers.dart`, `lib/services/magma_service.dart` |
 | SOS, peta posko, tugas relawan | `lib/screens/operations/`, `lib/core/providers/operations_providers.dart` |
 | Website publik | `web/src/app/page.tsx`, `web/src/app/pantauan/`, `web/src/components/landing/` |
+| Belajar, kuis, dan unduhan offline | `web/src/app/belajar/`, `web/src/components/learning/`, `web/src/lib/learning/` |
+| Materi geologi bersama | `web/src/content/learning.json`, `web/scripts/sync-learning-content.cjs`, `lib/data/geology_guides_data.dart` |
 | Dashboard petugas | `web/src/app/admin/(panel)/`, `web/src/components/admin/` |
 | Fetch dashboard | `web/src/lib/admin/client.ts`, `web/src/lib/admin/use-admin-data.ts` |
 

@@ -19,6 +19,7 @@ const destinations = [
   { label: "Kabar MAGMA", path: "/magma" },
   { label: "Peta Bantuan", path: "/evacuation" },
   { label: "Tur 3D", path: "/volcano-tour" },
+  { label: "Belajar", path: "/belajar/gunung-api" },
 ] as const;
 
 export default function PhoneMockup({

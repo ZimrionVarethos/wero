@@ -1,5 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $repoPath = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+& node (Join-Path $repoPath 'web/scripts/sync-learning-content.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Learning content sync failed' }
 $stagePath = Join-Path $repoPath '.temp\flutter-client'
 if (Test-Path -LiteralPath $stagePath) {
     $resolvedStage = (Resolve-Path -LiteralPath $stagePath).Path

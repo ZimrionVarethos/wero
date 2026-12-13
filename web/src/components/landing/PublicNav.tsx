@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export type PublicNavKey = "beranda" | "kabar" | "peta";
+export type PublicNavKey = "beranda" | "kabar" | "peta" | "belajar";
 
 export function WeroCompassSvg({
   size = 24,
@@ -111,6 +111,7 @@ const NAV_ITEMS: { key: PublicNavKey; label: string; href: string }[] = [
   { key: "beranda", label: "Beranda", href: "/" },
   { key: "kabar", label: "Kabar Merapi", href: "/pantauan" },
   { key: "peta", label: "Peta Bantuan", href: "/#peta-bantuan" },
+  { key: "belajar", label: "Belajar", href: "/belajar" },
 ];
 
 export default function PublicNav({
@@ -173,7 +174,7 @@ export default function PublicNav({
 
       <nav
         aria-label="Navigasi utama"
-        className="grid w-full grid-cols-3 items-center gap-1 rounded-full border-[1.5px] border-navy bg-surface p-1 shadow-[0_3px_0_#10263D] md:inline-flex md:w-auto md:p-1.5"
+        className="grid w-full grid-cols-4 items-center gap-1 rounded-full border-[1.5px] border-navy bg-surface p-1 shadow-[0_3px_0_#10263D] md:inline-flex md:w-auto md:p-1.5"
       >
         {NAV_ITEMS.map((item) => {
           const isCurrent = active === item.key;

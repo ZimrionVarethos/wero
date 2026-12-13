@@ -1,4 +1,18 @@
-enum GuideCategory { earthquake, flood, fire, tsunami, landslide, firstAid }
+enum GuideCategory {
+  earthquake,
+  flood,
+  fire,
+  tsunami,
+  landslide,
+  firstAid,
+  volcano,
+}
+
+final class GuideSource {
+  const GuideSource({required this.label, required this.url});
+  final String label;
+  final String url;
+}
 
 final class GuidePhase {
   const GuidePhase({required this.phaseName, required this.instructions});
@@ -16,6 +30,10 @@ final class EmergencyGuide {
     required this.phases,
     required this.emergencyNumbers,
     required this.iconName,
+    this.sources = const [],
+    this.reviewedAt,
+    this.revision,
+    this.learningSlug,
   });
 
   final String id;
@@ -25,6 +43,10 @@ final class EmergencyGuide {
   final List<GuidePhase> phases;
   final List<String> emergencyNumbers;
   final String iconName;
+  final List<GuideSource> sources;
+  final String? reviewedAt;
+  final String? revision;
+  final String? learningSlug;
 
   String get categoryLabel {
     return switch (category) {
@@ -34,6 +56,7 @@ final class EmergencyGuide {
       GuideCategory.tsunami => 'Tsunami',
       GuideCategory.landslide => 'Tanah Longsor',
       GuideCategory.firstAid => 'Pertolongan Pertama (P3K)',
+      GuideCategory.volcano => 'Gunung Api',
     };
   }
 }

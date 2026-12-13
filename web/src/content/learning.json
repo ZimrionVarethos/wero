@@ -1,0 +1,90 @@
+{
+  "version": "2026-12-13.1",
+  "reviewedAt": "2026-12-13",
+  "reviewNote": "Ringkasan edukasi diperiksa secara editorial oleh Wero berdasarkan rujukan di bawah. Ikuti rekomendasi resmi dan arahan petugas untuk lokasi Anda.",
+  "lessons": [
+    {
+      "id": "gunung-api",
+      "title": "Kenali gunung, baca rekomendasinya",
+      "category": "volcano",
+      "summary": "Hubungkan istilah pada tur 3D dengan cara membaca laporan gunung api.",
+      "minutes": 4,
+      "sections": [
+        { "title": "Pahami istilah", "bullets": ["Abu vulkanik dapat terbawa angin. Awan panas bergerak dekat permukaan sebagai campuran gas dan material vulkanik.", "Lahar merupakan campuran air dan material vulkanik; alirannya dapat mengikuti lembah sungai."] },
+        { "title": "Baca laporan dengan teliti", "bullets": ["Cocokkan nama gunung, tanggal laporan, dan rekomendasi MAGMA Indonesia, PVMBG.", "Level I–IV adalah tingkat aktivitas. Batas wilayah yang harus dihindari mengikuti rekomendasi untuk gunung tersebut."] },
+        { "title": "Siapkan langkah bersama", "bullets": ["Kenali jalur evakuasi dan titik kumpul yang ditetapkan setempat bersama keluarga.", "Ikuti pembatasan aktivitas dari otoritas. Tur 3D Wero memakai gunung rekaan dan tidak menunjukkan zona aman."] }
+      ],
+      "sources": [
+        { "label": "BNPB — Buku Saku Bencana, bagian erupsi gunung api", "url": "https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf#page=28" },
+        { "label": "USGS — Volcano Hazards Program Glossary", "url": "https://www.usgs.gov/glossary/volcano-hazards-program-glossary" }
+      ],
+      "quiz": [
+        { "id": "laporan", "prompt": "Apa yang perlu dicocokkan sebelum memakai rekomendasi?", "options": ["Warna kartu saja", "Nama gunung dan tanggal laporan", "Jumlah pembaca"], "correctIndex": 1, "explanation": "Rekomendasi melekat pada gunung dan laporan yang bersangkutan." },
+        { "id": "model", "prompt": "Rumah pada tur 3D berada di luar jalur animasi. Apa artinya?", "options": ["Ilustrasi rekaan; tidak menentukan keselamatan lokasi nyata", "Semua permukiman pasti aman", "Tidak perlu membaca laporan"], "correctIndex": 0, "explanation": "Posisi pada model edukasi bukan penilaian bahaya untuk permukiman nyata." },
+        { "id": "lahar", "prompt": "Lahar melibatkan campuran apa?", "options": ["Udara dan cahaya", "Air laut saja", "Air dan material vulkanik"], "correctIndex": 2, "explanation": "Lahar melibatkan air dan material vulkanik, berbeda dari lava." }
+      ]
+    },
+    {
+      "id": "gempa-bumi",
+      "title": "Siap sebelum guncangan",
+      "category": "earthquake",
+      "summary": "Kenali lingkungan dan pahami perlindungan diri saat gempa.",
+      "minutes": 3,
+      "sections": [
+        { "title": "Sebelum gempa", "bullets": ["Kenali pintu keluar dan tangga darurat. Amankan perabot yang dapat jatuh.", "Siapkan perlengkapan darurat dan sepakati titik berkumpul keluarga."] },
+        { "title": "Saat guncangan", "bullets": ["Lindungi kepala dan badan dari benda jatuh; berlindung di bawah meja kokoh bila tersedia.", "Di luar bangunan, jauhi benda yang dapat roboh seperti tiang dan kaca."] },
+        { "title": "Setelah guncangan", "bullets": ["Jika perlu keluar, gunakan tangga dengan hati-hati. Hindari lift dan bangunan rusak.", "Periksa informasi BMKG dan arahan petugas. Waspadai gempa susulan."] }
+      ],
+      "sources": [
+        { "label": "BMKG — Antisipasi Gempa Bumi", "url": "https://www.bmkg.go.id/gempabumi/mitigasi/antisipasi-gempabumi" }
+      ],
+      "quiz": [
+        { "id": "perabot", "prompt": "Persiapan apa yang dapat dilakukan sekarang?", "options": ["Mengamankan perabot yang mudah jatuh", "Menutup semua jalan keluar", "Menaruh benda berat di rak tertinggi"], "correctIndex": 0, "explanation": "Perabot yang diamankan membantu mengurangi bahaya benda jatuh." },
+        { "id": "berlindung", "prompt": "Apa yang diprioritaskan saat guncangan di dalam ruangan?", "options": ["Merekam video", "Melindungi kepala dan badan dari reruntuhan", "Berdiri di dekat kaca"], "correctIndex": 1, "explanation": "Perlindungan diri dari benda jatuh menjadi prioritas saat guncangan." },
+        { "id": "lift", "prompt": "Saat gedung perlu dievakuasi setelah guncangan, apa pilihannya?", "options": ["Lift", "Masuk kembali ke gedung rusak", "Tangga darurat dengan hati-hati"], "correctIndex": 2, "explanation": "Hindari lift dan perhatikan kerusakan saat keluar melalui tangga." }
+      ]
+    },
+    {
+      "id": "tsunami",
+      "title": "Kenali tanda, pahami evakuasi",
+      "category": "tsunami",
+      "summary": "Siapkan pemahaman evakuasi sebelum beraktivitas di pesisir.",
+      "minutes": 3,
+      "sections": [
+        { "title": "Kenali lingkungan pesisir", "bullets": ["Cari petunjuk jalur dan tempat evakuasi tsunami saat tiba di wilayah pesisir.", "Pelajari peringatan serta prosedur evakuasi setempat bersama keluarga."] },
+        { "title": "Tanggapi tanda alam", "bullets": ["Gempa kuat atau berlangsung lama, perubahan air laut tidak biasa, dan gemuruh laut dapat menjadi tanda bahaya.", "Setelah melindungi diri dari gempa, segera evakuasi menuju tempat tinggi sesuai jalur setempat; jangan menunggu notifikasi aplikasi."] },
+        { "title": "Tetap ikuti arahan", "bullets": ["Ikuti peringatan BMKG dan petugas. Jangan mendekati pantai untuk menonton.", "Tetap di tempat evakuasi sampai pihak berwenang mengizinkan kembali; gelombang dapat berulang."] }
+      ],
+      "sources": [
+        { "label": "BMKG — Panduan Kesiapsiagaan Gempabumi, Tsunami, dan Sistem Peringatan Dini", "url": "https://gaia.bmkg.go.id/edukasi-mkg/panduan-kesiapsiagaan-gempabumi-tsunami-dan-sistem-peringatan-dini-bmkg" },
+        { "label": "BNPB — Tips Berwisata Aman Bencana di Kawasan Pantai", "url": "https://www.bnpb.go.id/berita/tips-berwisata-aman-bencana-di-kawasan-pantai" }
+      ],
+      "quiz": [
+        { "id": "persiapan", "prompt": "Saat tiba di pesisir, apa yang perlu dikenali?", "options": ["Lokasi terbaik menonton ombak saat peringatan", "Jalur dan tempat evakuasi tsunami", "Jumlah unggahan wisata"], "correctIndex": 1, "explanation": "Mengenali jalur lebih awal membantu kesiapan evakuasi." },
+        { "id": "notifikasi", "prompt": "Ada tanda bahaya tsunami, tetapi aplikasi belum memberi notifikasi. Apa langkahnya?", "options": ["Menunggu aplikasi", "Mendekat ke pantai", "Segera evakuasi mengikuti jalur setempat setelah melindungi diri dari gempa"], "correctIndex": 2, "explanation": "Tanda bahaya alam tidak perlu menunggu konfirmasi aplikasi." },
+        { "id": "kembali", "prompt": "Kapan kembali dari tempat evakuasi?", "options": ["Setelah pihak berwenang mengizinkan", "Sesaat setelah gelombang pertama surut", "Ketika teman mengirim rumor"], "correctIndex": 0, "explanation": "Gelombang dapat berulang. Ikuti keputusan pihak berwenang." }
+      ]
+    },
+    {
+      "id": "gerakan-tanah",
+      "title": "Waspada lereng dan longsor",
+      "category": "landslide",
+      "summary": "Kenali potensi gerakan tanah dan pentingnya arahan setempat.",
+      "minutes": 3,
+      "sections": [
+        { "title": "Sebelum kejadian", "bullets": ["Kenali kawasan rawan longsor dan rencana evakuasi lingkungan.", "Waspadai kondisi lereng saat hujan tinggi; keputusan teknis bangunan memerlukan pemeriksaan ahli."] },
+        { "title": "Saat ada bahaya", "bullets": ["Jika terdengar gemuruh atau peringatan longsor, segera menjauh dari arah datangnya material menuju zona evakuasi setempat.", "Jangan mendekati lereng yang bergerak untuk mengambil gambar."] },
+        { "title": "Setelah kejadian", "bullets": ["Hindari area longsor yang masih labil. Hujan dapat memicu kejadian susulan.", "Laporkan perubahan tanah kepada petugas dan ikuti hasil pemeriksaan wilayah; materi ini tidak menetapkan lokasi aman."] }
+      ],
+      "sources": [
+        { "label": "BNPB — Buku Saku Bencana, bagian tanah longsor", "url": "https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf#page=42" },
+        { "label": "Badan Geologi — Contoh pemeriksaan gerakan tanah dan calon lahan relokasi", "url": "https://geologi.esdm.go.id/index.php/media-center/laporan-pemeriksaan-gerakan-tanah-dan-calon-lahan-relokasi-di-kecamatan-purabaya-kabupaten-sukabumi-provinsi-jawa-barat" }
+      ],
+      "quiz": [
+        { "id": "hujan", "prompt": "Hujan tinggi di sekitar lereng perlu direspons dengan apa?", "options": ["Mengabaikan kondisi sekitar", "Mendekat untuk merekam retakan", "Meningkatkan kewaspadaan dan mengikuti arahan setempat"], "correctIndex": 2, "explanation": "Kenali potensi bahaya tanpa mendekati area labil." },
+        { "id": "susulan", "prompt": "Setelah longsor berhenti, apakah area langsung aman?", "options": ["Ya, tanpa perlu pemeriksaan", "Belum tentu; tanah dapat labil dan longsor susulan mungkin terjadi", "Ya, jika tidak ada video baru"], "correctIndex": 1, "explanation": "Hindari area longsor dan ikuti pemeriksaan petugas." },
+        { "id": "teknis", "prompt": "Siapa yang menilai kelayakan teknis lokasi bangunan di lereng?", "options": ["Ahli atau petugas melalui pemeriksaan wilayah", "Animasi aplikasi", "Jumlah orang yang lewat"], "correctIndex": 0, "explanation": "Keputusan teknis memerlukan pemeriksaan kondisi setempat." }
+      ]
+    }
+  ]
+}

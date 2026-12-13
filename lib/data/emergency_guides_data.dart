@@ -1,35 +1,8 @@
 import '../models/emergency_guide.dart';
+import 'geology_guides_data.dart';
 
 const List<EmergencyGuide> defaultEmergencyGuides = [
-  EmergencyGuide(
-    id: 'guide-gempa',
-    title: 'Panduan Penyelamatan Gempa Bumi',
-    category: GuideCategory.earthquake,
-    iconName: 'landslide',
-    summary: 'Protokol perlindungan diri saat guncangan gempa tektonik atau vulkanik.',
-    emergencyNumbers: ['112 (Panggilan Darurat)', '115 (Basarnas)'],
-    phases: [
-      GuidePhase(
-        phaseName: 'Saat Terjadi Gempa',
-        instructions: [
-          'Jatuhkan diri ke lantai, lindungi kepala dan leher (Drop, Cover, Hold On).',
-          'Berlindung di bawah meja kokoh dan pegang kakinya hingga guncangan reda.',
-          'Jauhi jendela kaca, cermin, lemari tinggi, dan benda menggantung.',
-          'Jika di luar ruangan, cari tempat terbuka jauh dari tiang listrik dan pohon.',
-          'Jangan gunakan lift; gunakan tangga darurat jika gedung dievakuasi.',
-        ],
-      ),
-      GuidePhase(
-        phaseName: 'Setelah Guncangan Berhenti',
-        instructions: [
-          'Periksa potensi kebocoran gas dan matikan meteran listrik utama.',
-          'Waspadai gempa susulan (aftershock) yang berpotensi meruntuhkan struktur retak.',
-          'Gunakan sepatu tebal untuk menghindari serpihan kaca dan puing tajam.',
-          'Pantau informasi resmi BMKG dan jangan terpengaruh rumor hoaks.',
-        ],
-      ),
-    ],
-  ),
+  ...geologyEmergencyGuides,
   EmergencyGuide(
     id: 'guide-banjir',
     title: 'Panduan Evakuasi Banjir & Cuaca Ekstrem',
@@ -75,32 +48,6 @@ const List<EmergencyGuide> defaultEmergencyGuides = [
           'Raba pintu dengan punggung tangan; jika panas, jangan dibuka!',
           'Tutup pintu di belakang Anda untuk memperlambat penyebaran api dan asap.',
           'Jika pakaian terbakar: Berhenti, Jatuhkan diri, dan Berguling (Stop, Drop, Roll).',
-        ],
-      ),
-    ],
-  ),
-  EmergencyGuide(
-    id: 'guide-tsunami',
-    title: 'Protokol Evakuasi Cepat Tsunami',
-    category: GuideCategory.tsunami,
-    iconName: 'tsunami',
-    summary: 'Panduan kesiapsiagaan dan keselamatan untuk wilayah pesisir.',
-    emergencyNumbers: ['112 (Darurat)', '115 (Basarnas)'],
-    phases: [
-      GuidePhase(
-        phaseName: 'Tanda Peringatan Awal',
-        instructions: [
-          'Gempa kuat (>20 detik) di pesisir adalah peringatan alami tsunami pertama.',
-          'Air laut surut drastis secara tiba-tiba dan bau asin menyengat.',
-          'Suara gemuruh keras dari arah laut lepas.',
-        ],
-      ),
-      GuidePhase(
-        phaseName: 'Tindakan Evakuasi Segera',
-        instructions: [
-          'Segera lari menuju dataran tinggi (minimal 20 meter di atas laut) atau 2 km ke daratan.',
-          'Jangan menunggu sirine resmi berbunyi jika sudah melihat tanda alam.',
-          'Jangan gunakan mobil karena jalan pesisir rentan macet parah.',
         ],
       ),
     ],

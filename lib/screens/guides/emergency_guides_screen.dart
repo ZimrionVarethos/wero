@@ -33,7 +33,9 @@ class _EmergencyGuidesScreenState extends ConsumerState<EmergencyGuidesScreen> {
 
   static const _categories = [
     (null, 'Semua'),
+    (GuideCategory.volcano, 'Gunung Api'),
     (GuideCategory.earthquake, 'Gempa'),
+    (GuideCategory.landslide, 'Gerakan Tanah'),
     (GuideCategory.flood, 'Banjir'),
     (GuideCategory.fire, 'Kebakaran'),
     (GuideCategory.tsunami, 'Tsunami'),

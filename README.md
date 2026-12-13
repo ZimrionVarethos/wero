@@ -71,8 +71,9 @@ Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database
 ### Halaman
 
 - `/`: landing page dan demo mobile.
-- `/demo`: aplikasi Flutter interaktif, langsung membuka tur gunung 3D tanpa login.
+- `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, MAGMA, peta, tur 3D, dan belajar.
 - `/pantauan`: pantauan MAGMA publik.
+- `/belajar`: empat topik mitigasi geologi, kuis, progres perangkat, dan unduhan HTML offline tanpa login.
 - `/admin/login`: login petugas menggunakan Supabase Auth.
 - `/admin/magma`, `/admin/sos`, `/admin/siaran`: laporan resmi dan operasi petugas.
 
@@ -107,9 +108,15 @@ cd web
 npm run dev -- --port 3100
 ```
 
-Buka `http://localhost:3100/demo` atau bagian Demo di landing page. Demo memakai build Flutter yang sama dengan aplikasi, dengan viewport 390 × 844, pintasan tur 3D/MAGMA/aplikasi, dan waktu build WIB. Tur berisi enam bagian edukasi, kontrol putar/zoom/reset, serta jeda animasi; model gunung adalah rekaan. Fitur akun tetap memerlukan login. Backend demo yang dihosting di `/app/` mengikuti domain tempat demo dibuka; Android dan server pengembangan Flutter terpisah menggunakan `BACKEND_URL` dari Dart defines.
+Buka `http://localhost:3100/demo` atau bagian Demo di landing page. Demo memakai build Flutter yang sama dengan aplikasi, dengan viewport 390 × 844, pintasan layar, dan waktu build WIB. `/demo?route=/volcano-tour` membuka tur enam bagian dengan kontrol putar/zoom/reset serta jeda animasi; model gunung adalah rekaan. `/demo?route=/belajar/gunung-api` membuka panduan gunung api native. Fitur akun tetap memerlukan login. Backend demo yang dihosting di `/app/` mengikuti domain tempat demo dibuka; Android dan server pengembangan Flutter terpisah menggunakan `BACKEND_URL` dari Dart defines.
 
 Hasil pembaruan ada di `web/public/app`; sertakan folder itu dalam commit/push. Build Vercel biasa hanya membangun Next.js, sehingga perubahan `lib/` perlu dibangun melalui script di atas sebelum push. Website publik menampilkan pembaruan setelah deployment selesai. Jika server produksi lokal sudah berjalan dengan `npm start`, restart server setelah mengganti aset demo.
+
+## Materi belajar
+
+Halaman `/belajar` berisi gunung api, gempa, tsunami, dan gerakan tanah. Tiap topik memiliki rujukan, tanggal pemeriksaan editorial, tiga pertanyaan dengan pembahasan, serta tautan pantauan MAGMA. Hasil pertama, terakhir, dan terbaik disimpan hanya di browser; bukan ukuran kesiapan menghadapi keadaan darurat. Unduhan HTML memuat semua bacaan dan pembahasan tanpa script atau aset jaringan. Tautan sumber memerlukan internet dan paket tidak memuat laporan MAGMA terkini.
+
+Sumber materi bersama ada di `web/src/content/learning.json`. Setelah menyuntingnya, naikkan versi/tanggal dan jalankan `node web/scripts/sync-learning-content.cjs`; script build demo juga menyinkronkan otomatis. File `lib/data/geology_guides_data.dart` merupakan hasil generator, lalu dipakai panduan Flutter offline. Proses peninjauan dan skenario uji pengguna ada di [EDUCATION.md](docs/EDUCATION.md).
 
 APK demo memakai signing debug. Signing produksi dan uji perangkat nyata tetap diperlukan untuk distribusi produksi. Setelah mengganti kode Flutter, rebuild Flutter web dan APK agar demo yang diunduh sesuai source.
 

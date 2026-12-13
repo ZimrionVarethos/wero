@@ -152,6 +152,12 @@ class _VolcanoTourScreenState extends State<VolcanoTourScreen> {
             ),
           ),
           const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => context.push('/belajar/gunung-api'),
+            icon: const Icon(Icons.school_outlined, size: 18),
+            label: const Text('Belajar mitigasi gunung api'),
+          ),
+          const SizedBox(height: 12),
           TextButton.icon(
             onPressed: () => launchUrl(
               Uri.parse(
