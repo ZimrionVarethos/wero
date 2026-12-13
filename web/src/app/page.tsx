@@ -17,7 +17,7 @@ import PhoneMockup from "@/components/landing/PhoneMockup";
 import PublicNav, {
   DownloadAndroidCapsuleLink,
 } from "@/components/landing/PublicNav";
-import VolcanoHero from "@/components/landing/VolcanoHero";
+import DemoVideo from "@/components/landing/DemoVideo";
 import ScenicBackground, { ScenicHeroEdge } from "@/components/landing/ScenicBackground";
 import "./landing.css";
 
@@ -295,24 +295,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Seksi Simulasi Edukasi Gunung Api 3D */}
-        <section id="simulasi" className="fajar-section pt-0">
-          <div className="fajar-shell">
-            <div className="scenic-copy-surface mb-5 max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
-                Simulasi Edukasi · Gunung Rekaan
-              </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Kenali bahaya gunung api secara visual.
-              </h2>
-              <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted">
-                Gulir atau pilih bagian lereng, kawah, kolom abu, awan panas,
-                hingga jalur lahar. Ilustrasi ini murni edukasi dan bukan peta
-                kawasan rawan bencana nyata.
-              </p>
-            </div>
-            <VolcanoHero />
-          </div>
+        <section id="video-demo" className="fajar-section pt-0" aria-labelledby="video-demo-heading">
+          <DemoVideo url={process.env.YT_URL} />
         </section>
 
         {/* Seksi Tentang & Pertanyaan Umum */}

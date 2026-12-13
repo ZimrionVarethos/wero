@@ -401,120 +401,128 @@
   outline-offset: 2px;
 }
 
-/* Panggung Simulasi 3D VolcanoHero */
-.journey {
-  height: 290svh;
-  position: relative;
-}
-
-.journey-screen {
-  position: sticky;
-  top: 12px;
-  height: calc(100svh - 24px);
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
+.fajar-demo-video {
+  width: 100%;
   overflow: hidden;
-  border-radius: 20px;
-  border: 1.5px solid var(--outline);
-  box-shadow: 0 3px 0 var(--navy);
+  background: var(--surface);
+  border-block: 1.5px solid var(--outline);
 }
 
-.journey-world {
-  min-height: 0;
-  flex: 1;
-  background-size: cover;
-  background-position: center;
+.fajar-video-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  background: var(--navy-deep);
 }
 
-.journey-world canvas {
-  display: block;
+.fajar-video-screen iframe,
+.fajar-video-placeholder {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
 }
 
-.journey-screen figcaption {
-  background: var(--surface);
-  color: var(--ink);
-  text-align: left;
-  padding: clamp(14px, 2.2vw, 24px);
-  border-top: 1.5px solid var(--line);
+.fajar-video-placeholder {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
 }
 
-.journey-screen figcaption p {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: clamp(13.5px, 1.2vw, 15px);
-  line-height: 1.48;
+.fajar-video-poster {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 55%;
 }
 
-.journey-screen h3 {
-  margin-top: 4px;
-  font-size: clamp(20px, 2.4vw, 28px);
+.fajar-video-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #071b2b88, #071b2bc9);
+}
+
+.fajar-video-placeholder-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 560px;
+  padding: 24px;
+  text-align: center;
+  color: var(--on-hero);
+}
+
+.fajar-video-placeholder-copy > img {
+  width: clamp(88px, 10vw, 140px);
+  height: auto;
+}
+
+.fajar-video-symbol {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 7vw, 88px);
+  height: clamp(56px, 7vw, 88px);
+  border-radius: 50%;
+  border: 1px solid var(--on-hero-muted);
+  background: #071b2b99;
+  color: var(--on-hero);
+}
+
+.fajar-video-placeholder-title {
+  font-size: clamp(20px, 3.2vw, 42px);
   font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
-.journey-screen small {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--orange);
+.fajar-video-placeholder-copy > p:last-child {
+  max-width: 38ch;
+  font-size: clamp(12px, 1.3vw, 16px);
+  line-height: 1.6;
+  color: var(--on-hero-muted);
 }
 
-.journey-screen a {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--orange);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.volcano-controls {
-  display: flex;
-  overflow-x: auto;
-  gap: 6px;
-  margin: 12px 0 6px;
-  padding-bottom: 6px;
-}
-
-.volcano-controls button {
-  flex-shrink: 0;
-  min-height: 36px;
-  border: 1px solid var(--outline);
+.fajar-video-caption {
+  padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 36px);
+  border-top: 1px solid var(--outline);
   background: var(--surface);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.volcano-controls button[aria-pressed="true"] {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-
-.journey-screen button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+.fajar-video-caption-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px 48px;
+  max-width: 1128px;
+  margin-inline: auto;
 }
 
 @media (max-width: 639px) {
-  .journey {
-    height: 240svh;
+  .fajar-video-placeholder {
+    position: relative;
+    min-height: 280px;
   }
 
-  .journey-screen {
-    top: 8px;
-    height: calc(100svh - 16px);
+  .fajar-video-screen:has(.fajar-video-placeholder) {
+    aspect-ratio: auto;
+  }
+
+  .fajar-video-placeholder-copy {
+    gap: 12px;
+  }
+
+  .fajar-video-symbol {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fajar-video-caption-content {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 
@@ -560,8 +568,7 @@
   .wero-mulai-pill,
   .fajar-card-interactive,
   .fajar-btn-primary,
-  .fajar-btn-secondary,
-  .volcano-controls button {
+  .fajar-btn-secondary {
     transition: none;
   }
 }

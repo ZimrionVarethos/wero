@@ -48,8 +48,11 @@ Isi `web/.env.local` sebelum menjalankan backend. Next.js membaca environment di
 | `MAGMA_ACCESS_TOKEN`, `MAGMA_TOKEN_EXPIRES_AT` | Impor opsional token sah yang sudah diterbitkan agar tidak login ulang |
 | `CRON_SECRET` | Bearer rahasia untuk sinkronisasi terjadwal |
 | `WERO_BACKEND_URL` | URL backend yang disalin ke konfigurasi build mobile |
+| `YT_URL` | Link video YouTube demo Wero pada landing; opsional, tersedia fallback jika kosong atau tidak valid |
 
 Default layanan adalah `NOTIFICATION_PROVIDER=inbox` dan `AI_PROVIDER=offline`. Peta memilih Mapbox saat `NEXT_PUBLIC_MAPBOX_TOKEN` berisi token publik `pk.` yang aktif dan `MAP_PROVIDER` tidak diisi atau bernilai `mapbox`; gunakan `MAP_PROVIDER=osm` untuk memilih OpenStreetMap secara eksplisit. FCM, Mapbox, dan Gemini memerlukan konfigurasi terpisah serta pemeriksaan ketentuan lomba. Kunci server tidak boleh memakai awalan `NEXT_PUBLIC_` atau masuk ke Dart defines.
+
+Untuk video demo di landing, isi `YT_URL` dengan link YouTube pada Environment Variables Vercel, lalu redeploy. Lokal memakai `YT_URL` di `web/.env.local`. Nilai dibaca saat build, tanpa awalan `NEXT_PUBLIC_`. Jika belum diisi atau URL tidak valid, tampil poster “Video demo segera hadir”. Player mengikuti format embed dan domain [Privacy Enhanced Mode YouTube](https://support.google.com/youtube/answer/171780?hl=en), tanpa autoplay.
 
 ### Database
 

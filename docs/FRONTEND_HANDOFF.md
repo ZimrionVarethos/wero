@@ -22,6 +22,8 @@ Tema web diatur melalui `data-theme` pada elemen html, script tetap sebelum rend
 
 Bagian pratinjau pada landing menempatkan HP di tengah tanpa panel latar. Panduan “Siapkan Wero sebelum dibutuhkan” berada di bawahnya, dengan tiga kartu berikon berjajar dari kiri ke kanan. Pada layar sempit, daftar langkah digulir horizontal dengan scrollbar tema dan dapat difokuskan memakai keyboard. Bingkai HP, kontrol demo, informasi login, dan label build tetap tersedia.
 
+Landing memakai video demo selebar halaman pada `#video-demo`, menggantikan tur 3D web sebelumnya. `YT_URL` dibaca di server saat build; gunakan URL YouTube watch, youtu.be, Shorts, live, atau embed, lalu redeploy setelah mengubah env Vercel. Host dan ID divalidasi sebelum URL player dibentuk. Jika env kosong/tidak valid, tampil poster Merapi dengan pesan video segera hadir. Caption di bawah video memuat penjelasan singkat tanpa deretan tombol. Tur 3D Flutter tetap tersedia melalui aplikasi dan pratinjau HP.
+
 ## Kontrak MAGMA
 
 | Endpoint | Akses | Hasil |
