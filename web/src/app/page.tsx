@@ -18,6 +18,7 @@ import PublicNav, {
   DownloadAndroidCapsuleLink,
 } from "@/components/landing/PublicNav";
 import DemoVideo from "@/components/landing/DemoVideo";
+import VolcanoHero from "@/components/landing/VolcanoHero";
 import ScenicBackground, { ScenicHeroEdge } from "@/components/landing/ScenicBackground";
 import "./landing.css";
 
@@ -82,7 +83,7 @@ const questions = [
   ],
   [
     "Apakah Wero menerbitkan peringatan resmi?",
-    "Wero menyajikan informasi dari sumber yang disebutkan, bukan menerbitkan peringatan resmi. Laporan MAGMA, informasi BMKG, pesan petugas, dan laporan komunitas dibedakan. Materi mitigasi serta tur gunung rekaan untuk edukasi tersedia di aplikasi mobile.",
+    "Wero menyajikan informasi dari sumber yang disebutkan, bukan menerbitkan peringatan resmi. Laporan MAGMA, informasi BMKG, pesan petugas, dan laporan komunitas dibedakan. Tur gunung rekaan di situs dan aplikasi Wero hanya untuk edukasi.",
   ],
   [
     "Bagaimana privasi lokasi warga pada laporan SOS dijaga?",
@@ -218,7 +219,7 @@ export default function Home() {
         {/* Seksi Pratinjau Langsung & Unduhan */}
         <section id="demo" className="fajar-section pt-0" aria-labelledby="demo-heading">
           <div className="fajar-shell fajar-demo-layout">
-            <div className="fajar-demo-stage">
+            <div className="scenic-copy-surface fajar-demo-stage">
               <PhoneMockup className="fajar-demo-device" />
               <Link href="/demo" className="fajar-btn-secondary text-xs">
                 Buka pratinjau layar penuh
@@ -237,7 +238,7 @@ export default function Home() {
                 </h2>
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
                   Coba langsung tampilan pembuka, beranda warga, pantauan MAGMA,
-                  peta bantuan, hingga tur gunung 3D melalui pratinjau di atas.
+                  peta bantuan, hingga tur gunung 3D melalui pratinjau aplikasi.
                   Masuk dengan akun untuk mencoba aplikasi yang sama dengan versi Android.
                 </p>
               </div>
@@ -295,6 +296,26 @@ export default function Home() {
 
         <section id="video-demo" className="fajar-section pt-0" aria-labelledby="video-demo-heading">
           <DemoVideo url={process.env.YT_URL} />
+        </section>
+
+        {/* Seksi Simulasi Edukasi Gunung Api 3D */}
+        <section id="simulasi" aria-labelledby="simulasi-heading" className="fajar-section pt-0">
+          <div className="fajar-shell">
+            <div className="scenic-copy-surface mb-5 w-full text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-navy bg-peach px-3.5 py-1 text-xs font-bold tracking-wide text-navy uppercase">
+                Simulasi Edukasi · Gunung Rekaan
+              </span>
+              <h2 id="simulasi-heading" className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-4xl">
+                Kenali bahaya gunung api secara visual.
+              </h2>
+              <p className="mx-auto mt-2 max-w-3xl text-sm sm:text-base leading-relaxed text-muted">
+                Gulir atau pilih bagian lereng, kawah, kolom abu, awan panas,
+                hingga jalur lahar. Ilustrasi ini murni edukasi dan bukan peta
+                kawasan rawan bencana nyata.
+              </p>
+            </div>
+            <VolcanoHero />
+          </div>
         </section>
 
         {/* Seksi Tentang & Pertanyaan Umum */}
