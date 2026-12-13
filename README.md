@@ -58,17 +58,22 @@ Untuk database baru, terapkan migrasi berurutan. Database lama yang telah memili
 1. `20261211000100_magma_cache.sql`
 2. `20261211000200_sos_dispatch_security.sql`
 3. `20261211000300_authorization_boundaries.sql`
+4. `20261213000100_family_privacy.sql`
 
 Dari `web/`, jalankan validasi terlebih dahulu:
 
 ```powershell
 node scripts/migrate-magma.cjs
 node scripts/migrate-magma.cjs --apply
+node scripts/migrate-family.cjs
+node scripts/migrate-family.cjs --apply
 ```
 
 Perintah pertama melakukan rollback. Script menyimpan snapshot definisi database di `.temp/migration-backups` dan menguji akses dengan fixture yang seluruhnya dibatalkan. Migrasi ketiga memisahkan wilayah wewenang petugas dalam `public.admin_jurisdictions`, memperketat RLS posko/SOS, serta menyembunyikan seed bencana dan posko simulasi lama yang belum diverifikasi. Tinjau penetapan wilayah awal yang disalin dari profil petugas lama. Penetapan berikutnya harus melalui SQL/server tepercaya, bukan edit profil warga.
 
 ### Halaman
+
+Ikon bulan/matahari di sebelah navigasi mengganti tema web terang/gelap. Pilihan disimpan pada `wero-theme` di browser; kunjungan tanpa pilihan mengikuti tema perangkat. Latar lanskap pixel art SVG dan palet kartu mengikuti tema. Iframe demo Flutter tetap memakai tema aplikasinya sendiri.
 
 - `/`: landing page dan demo mobile.
 - `/demo`: aplikasi Flutter interaktif dengan pintasan layar pembuka, MAGMA, peta, tur 3D, dan belajar.
@@ -132,7 +137,7 @@ SOS baru dianggap terkirim setelah server mengonfirmasi. Retry memakai ID yang s
 
 - Simpan posko menyediakan metadata titik. Tile peta offline, navigasi jalan, dan penentuan jalur evakuasi aman belum tersedia.
 - Inbox dibaca ketika aplikasi berjalan. FCM perlu uji notifikasi pada perangkat terkunci; tidak ada jaminan pengiriman darurat.
-- Check-in/kontak keluarga masih memerlukan skema `family_checkins`/`emergency_contacts` tersendiri yang belum tersedia dalam migrasi repo. UI harus menampilkan kegagalan pengiriman; fitur ini tidak menjadi kriteria demo MAGMA/SOS. Data contoh tidak dipakai sebagai keadaan keluarga nyata.
+- Kerabat Siaga: kontak pribadi, check-in terkonfirmasi server, pratinjau, pilih penerima, lalu buka WhatsApp atau salin pesan. Pengguna mengirim sendiri; tidak ada klaim pesan sudah diterima atau notifikasi keluarga otomatis. GPS serta pembagian catatan/lokasi mati secara default. Data memakai RLS pemilik dari `20261213000100_family_privacy.sql`. Lihat [FAMILY_STATUS.md](docs/FAMILY_STATUS.md); demo `/demo?route=/family` memerlukan login.
 - Gemini bersifat opsional, membutuhkan login, memiliki batas permintaan, dan tidak menjadi sumber status gunung atau keputusan evakuasi.
 
 ## Pemeriksaan

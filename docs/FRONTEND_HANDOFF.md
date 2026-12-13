@@ -18,6 +18,8 @@ Frontend final menggunakan Flutter Atlas di `lib/`. Perubahan pada prototipe `we
 
 Pertahankan loading, kosong, gagal, salinan tersimpan, dan aksi mencoba kembali. Status penting perlu teks/ikon selain warna. Jangan menambahkan data contoh sebagai pengganti laporan resmi yang gagal dimuat.
 
+Tema web diatur melalui `data-theme` pada elemen html, script tetap sebelum render di layout, dan `ThemeToggle`. Gunakan token `--ink`, `--surface`, `--canvas`, `--outline`, `--primary`, serta `--on-primary` untuk UI baru. Warna brand `--navy` tetap gelap; kelas lama `text-navy` memakai token tinta agar teks tetap terbaca pada kedua tema. `ScenicBackground` menyediakan ornamen SVG dekoratif dengan warna dari token `--scene-*`; tidak ada data pemantauan atau permintaan API pada ornamen. Label level/status resmi tidak diubah oleh tema.
+
 ## Kontrak MAGMA
 
 | Endpoint | Akses | Hasil |
@@ -84,7 +86,7 @@ Error backend dapat mengandung `code` diagnosis seperti `DATABASE_NOT_CONFIGURED
 
 - Offline berarti laporan/panduan/metadata posko tersimpan, tanpa janji navigasi atau tile peta offline.
 - Seed bencana lama disembunyikan dan ditandai simulasi; posko contoh yang belum diverifikasi dinonaktifkan. Tambahkan data posko nyata melalui petugas, dengan sumber dan verifikasi.
-- Kontak/check-in keluarga belum memiliki skema lengkap di repo; jangan menjanjikan pengiriman berhasil. Tidak ada fallback keluarga contoh yang dianggap data nyata.
+- Kerabat Siaga memakai RLS pemilik di `20261213000100_family_privacy.sql`. Service menghasilkan `FamilySnapshot` dengan label cache/waktu; retry check-in memakai UUID tetap. Alur berbagi: simpan pribadi → pratinjau → pilih penerima → buka WhatsApp atau salin. GPS, pembagian catatan, dan pembagian lokasi mati secara default. Membuka WhatsApp tidak mengonfirmasi pengiriman/penerimaan; pengaitan akun dan notifikasi antaranggota belum tersedia. Kontrak serta pengujian ada di `docs/FAMILY_STATUS.md`. Migrasi dapat divalidasi melalui `node scripts/migrate-family.cjs` tanpa `--apply`.
 - Halaman simulasi/prototipe harus terus memakai label Simulasi.
 - Kredensial login demo lama sudah dihapus. Gunakan akun uji terpisah dan jangan menulis password di source.
 

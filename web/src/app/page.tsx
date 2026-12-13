@@ -17,6 +17,7 @@ import PublicNav, {
   DownloadAndroidCapsuleLink,
 } from "@/components/landing/PublicNav";
 import VolcanoHero from "@/components/landing/VolcanoHero";
+import ScenicBackground, { ScenicHeroEdge } from "@/components/landing/ScenicBackground";
 import "./landing.css";
 
 const apk = process.env.NEXT_PUBLIC_APK_URL ?? "/wero.apk";
@@ -129,9 +130,11 @@ export default function Home() {
             <DownloadAndroidCapsuleLink href={apk} label="Download" />
           </div>
         </div>
+        <ScenicHeroEdge />
       </section>
 
-      <main id="utama">
+      <main id="utama" className="fajar-scenic-main">
+        <ScenicBackground />
         {/* Seksi Peta Bantuan & Pilar Kesiapsiagaan */}
         <section id="peta-bantuan" className="fajar-section">
           <div className="fajar-shell">
@@ -366,7 +369,7 @@ export default function Home() {
       <footer className="border-t-[1.5px] border-navy bg-surface">
         <div className="fajar-shell flex flex-col gap-4 py-7 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <Image src="/logo-wero.png" width={88} height={36} alt="Wero" />
+            <span className="theme-brand-logo"><Image className="theme-logo-day" src="/logo-wero.png" width={88} height={36} alt="Wero" /><Image className="theme-logo-night" src="/logo-wero-white.png" width={100} height={31} alt="Wero" /></span>
             <span className="text-xs sm:text-sm">
               Kesiapsiagaan gunung api &amp; koordinasi bantuan desa
             </span>

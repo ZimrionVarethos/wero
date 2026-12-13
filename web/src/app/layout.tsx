@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Geist_Mono } from "next/font/google";
+import { themeBootstrap } from "@/lib/theme";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -33,8 +34,10 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head><script id="wero-theme-init" dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

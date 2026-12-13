@@ -1,31 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
+import '../../../core/errors/app_exceptions.dart';
 import '../../../core/providers/auth_providers.dart';
-
 import '../../../core/providers/family_providers.dart';
 import '../../../core/providers/supabase_providers.dart';
+import '../../../models/family_checkin.dart';
 import '../../../services/location_service.dart';
 import '../../../theme/app_colors.dart';
-import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import 'checkin_status_selector.dart';
 
 class CheckinActionSheet extends ConsumerStatefulWidget {
   const CheckinActionSheet({super.key});
 
-  static Future<void> show(BuildContext context) {
-    return showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.card),
-        ),
-      ),
-      builder: (_) => const CheckinActionSheet(),
-    );
-  }
+  static Future<FamilyCheckin?> show(BuildContext context) =>
+      showModalBottomSheet<FamilyCheckin>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        builder: (_) => const CheckinActionSheet(),
+      );
 
   @override
   ConsumerState<CheckinActionSheet> createState() => _CheckinActionSheetState();
@@ -33,9 +29,17 @@ class CheckinActionSheet extends ConsumerStatefulWidget {
 
 class _CheckinActionSheetState extends ConsumerState<CheckinActionSheet> {
   final _noteController = TextEditingController();
+  final _requestId = const Uuid().v4();
   String _selectedStatus = 'SAFE';
-  bool _attachLocation = true;
-  bool _isLoading = false;
+  bool _attachLocation = false;
+  bool _loading = false;
+  bool _pending = false;
+  String? _owner;
+  String? _name;
+  String? _note;
+  double? _lat;
+  double? _lng;
+  String? _error;
 
   @override
   void dispose() {
@@ -43,162 +47,188 @@ class _CheckinActionSheetState extends ConsumerState<CheckinActionSheet> {
     super.dispose();
   }
 
-  Future<void> _submitCheckin() async {
-    setState(() => _isLoading = true);
+  Future<void> _submit() async {
+    if (_loading) return;
+    final user = ref.read(currentUserProvider);
+    if (user == null || (_owner != null && user.id != _owner)) {
+      setState(() => _error = 'Masuk kembali sebelum menyimpan check-in.');
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
-      final user = ref.read(currentUserProvider);
-      final profile = ref.read(userProfileProvider).asData?.value;
-      final userId = user?.id ?? 'guest_user';
-      final userName =
-          profile?.displayName ??
-          user?.email?.split('@').first ??
-          'Warga Siaga';
-
-      double? lat;
-      double? lng;
-      String? address;
-
-      if (_attachLocation) {
-        try {
-          const locService = LocationService();
-          final pos = await locService.determinePosition();
-          lat = pos.latitude;
-          lng = pos.longitude;
-          address =
-              'Koordinat: ${lat.toStringAsFixed(4)}, ${lng.toStringAsFixed(4)}';
-        } catch (_) {}
+      if (!_pending) {
+        _owner = user.id;
+        _name =
+            ref.read(userProfileProvider).asData?.value?.displayName ?? 'Saya';
+        _note = _noteController.text.trim().isEmpty
+            ? null
+            : _noteController.text.trim();
+        if (_attachLocation) {
+          try {
+            final position = await const LocationService()
+                .determinePosition()
+                .timeout(const Duration(seconds: 15));
+            _lat = position.latitude;
+            _lng = position.longitude;
+          } catch (_) {
+            if (mounted) {
+              setState(
+                () => _error = 'Lokasi belum diperoleh. Izinkan akses lokasi atau matikan pilihan lokasi sebelum melanjutkan.',
+              );
+            }
+            return;
+          }
+        }
+        _pending = true;
       }
-
-      await ref
+      final saved = await ref
           .read(familyServiceProvider)
           .submitCheckin(
-            userId: userId,
-            userName: userName,
+            requestId: _requestId,
+            userId: _owner!,
+            userName: _name!,
             status: _selectedStatus,
-            note: _noteController.text.trim().isNotEmpty
-                ? _noteController.text.trim()
-                : null,
-            latitude: lat,
-            longitude: lng,
-            address: address,
+            note: _note,
+            latitude: _lat,
+            longitude: _lng,
           );
-
       ref.invalidate(familyCheckinsProvider);
-      if (mounted) {
-        Navigator.pop(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Status keselamatan Anda berhasil diperbarui.'),
-            backgroundColor: AppColors.chartGreen,
-          ),
-        );
+      if (mounted && ref.read(currentUserProvider)?.id == _owner) {
+        Navigator.pop(context, saved);
       }
-    } catch (e) {
+    } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Gagal: $e'),
-            backgroundColor: AppColors.chartRed,
-          ),
+        setState(
+          () => _error = error is AppException ? error.message : 'Check-in belum terkonfirmasi tersimpan. Coba lagi atau periksa riwayat.',
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.pagePadding,
-        AppSpacing.pagePadding,
-        AppSpacing.pagePadding,
-        bottomInset + AppSpacing.pagePadding,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.family_restroom_rounded,
-                color: AppColors.chartBlue,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Text('Check-in Keselamatan', style: AppTextStyles.sectionTitle),
-              const Spacer(),
-              IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.pop(context),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            'Beri tahu kondisi terkini Anda kepada keluarga dan kerabat siaga:',
-            style: AppTextStyles.bodySecondary,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          CheckinStatusSelector(
-            selectedStatus: _selectedStatus,
-            onChanged: (val) => setState(() => _selectedStatus = val),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          TextField(
-            controller: _noteController,
-            decoration: const InputDecoration(
-              labelText: 'Catatan kondisi / Lokasi Anda saat ini (opsional)',
-              hintText:
-                  'Misal: Sedang di rumah bersama keluarga, kondisi aman.',
-            ),
-            maxLines: 2,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _attachLocation,
-            title: const Text(
-              'Sertakan Koordinat GPS Terkini',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-            ),
-            subtitle: const Text(
-              'Membantu kerabat mengetahui lokasi Anda berada.',
-              style: TextStyle(fontSize: 11),
-            ),
-            onChanged: (val) => setState(() => _attachLocation = val),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ElevatedButton(
-            onPressed: _isLoading ? null : _submitCheckin,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.textPrimary,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.button),
-              ),
-            ),
-            child: _isLoading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : const Text(
-                    'Kirim Pembaruan Status',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                    ),
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          12,
+          20,
+          MediaQuery.viewInsetsOf(context).bottom + 24,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.edit_note_rounded, color: AppColors.orange),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Catat kondisi saya',
+                    style: AppTextStyles.screenTitle,
                   ),
-          ),
-        ],
+                ),
+                IconButton(
+                  tooltip: 'Tutup formulir',
+                  onPressed: _loading ? null : () => Navigator.pop(context),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+            Text(
+              'Simpan kondisi pribadi terlebih dahulu. Setelah tersimpan, Anda bisa memilih pesan dan kerabat untuk berbagi.',
+              style: AppTextStyles.bodySecondary,
+            ),
+            const SizedBox(height: 18),
+            CheckinStatusSelector(
+              selectedStatus: _selectedStatus,
+              onChanged: _loading || _pending
+                  ? null
+                  : (value) => setState(() => _selectedStatus = value),
+            ),
+            const SizedBox(height: 18),
+            TextField(
+              controller: _noteController,
+              enabled: !_loading && !_pending,
+              maxLength: 500,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                labelText: 'Catatan pribadi (opsional)',
+                hintText: 'Misalnya: bersama keluarga di titik kumpul.',
+              ),
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              value: _attachLocation,
+              title: const Text('Simpan lokasi saat check-in'),
+              subtitle: const Text(
+                'Opsional. Lokasi tidak otomatis dimasukkan ke pesan WhatsApp.',
+              ),
+              onChanged: _loading || _pending
+                  ? null
+                  : (value) => setState(() => _attachLocation = value),
+            ),
+            if (_selectedStatus == 'NEED_HELP')
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  'Check-in ini bukan permintaan SOS. Gunakan fitur SOS atau hubungi layanan darurat bila membutuhkan pertolongan.',
+                  style: AppTextStyles.bodySecondary,
+                ),
+              ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _error!,
+                    style: AppTextStyles.body.copyWith(color: AppColors.awas),
+                  ),
+                ),
+              ),
+            if (_pending && !_loading)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  'Percobaan ulang memakai catatan yang sama agar tidak membuat duplikat. Anda juga dapat menutup formulir dan memeriksa riwayat.',
+                  style: AppTextStyles.caption,
+                ),
+              ),
+            FilledButton.icon(
+              onPressed: _loading ? null : _submit,
+              icon: _loading
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Icon(Icons.check_rounded),
+              label: Text(
+                _loading
+                    ? 'Menyimpan…'
+                    : _pending
+                    ? 'Coba simpan lagi'
+                    : 'Simpan dan pratinjau pesan',
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Check-in tidak mengirim pesan otomatis dan tidak mengubah status SOS.',
+              style: AppTextStyles.caption,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -5,7 +5,7 @@
   gap: 12px;
   width: 100%;
   min-width: 0;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .badge {
@@ -14,9 +14,9 @@
   gap: 7px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   background: var(--peach);
-  border: 1px solid var(--navy);
+  border: 1px solid var(--outline);
   border-radius: 999px;
   padding: 5px 13px;
 }
@@ -54,9 +54,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--outline);
   background: var(--surface);
-  color: var(--navy);
+  color: var(--ink);
   padding: 8px 12px;
   border-radius: 999px;
   font-size: 12.5px;
@@ -70,9 +70,9 @@
 
 .routes button[aria-pressed="true"],
 .overlay button {
-  background: var(--navy);
-  color: var(--on-hero);
-  border-color: var(--navy);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
 }
 
 .routes button:hover:not([aria-pressed="true"]),
@@ -91,7 +91,7 @@
   padding: 7px;
   border-radius: 32px;
   background: var(--navy);
-  border: 1.5px solid var(--navy-deep);
+  border: 1.5px solid var(--outline);
   box-shadow: 0 4px 0 var(--navy-deep);
 }
 
@@ -105,6 +105,7 @@
 }
 
 .screen iframe {
+  color-scheme: light;
   position: absolute;
   left: 0;
   top: 0;
@@ -124,7 +125,7 @@
   padding: 24px;
   background: var(--canvas);
   text-align: center;
-  color: var(--navy);
+  color: var(--ink);
   font-size: 14px;
   line-height: 1.6;
 }

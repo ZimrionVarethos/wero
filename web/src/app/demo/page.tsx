@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PhoneMockup from "@/components/landing/PhoneMockup";
 import PublicNav from "@/components/landing/PublicNav";
+import ScenicBackground from "@/components/landing/ScenicBackground";
 
 export const metadata: Metadata = {
   title: "Pratinjau Wero Mobile",
@@ -19,7 +20,8 @@ export default async function MobileDemoPage({
   const initialRoute = resolved?.route;
 
   return (
-    <div className="min-h-screen bg-canvas text-navy flex flex-col">
+    <div className="public-scenic-page min-h-screen bg-canvas text-navy flex flex-col">
+      <ScenicBackground compact />
       <PublicNav
         active={initialRoute === "/evacuation" ? "peta" : undefined}
         variant="light"

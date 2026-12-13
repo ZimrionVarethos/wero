@@ -22,18 +22,20 @@ class FamilyCheckin {
   final DateTime createdAt;
 
   factory FamilyCheckin.fromJson(Map<String, dynamic> json) {
+    final time = DateTime.tryParse(json['created_at'] as String? ?? '');
+    if (time == null) {
+      throw const FormatException('Waktu check-in tidak valid.');
+    }
     return FamilyCheckin(
       id: json['id'] as String,
       userId: json['user_id'] as String? ?? '',
       userName: json['user_name'] as String? ?? 'Warga',
-      status: json['status'] as String? ?? 'SAFE',
+      status: json['status'] as String? ?? 'UNKNOWN',
       note: json['note'] as String?,
       latitude: (json['latitude'] as num?)?.toDouble(),
       longitude: (json['longitude'] as num?)?.toDouble(),
       address: json['address'] as String?,
-      createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'] as String) ?? DateTime.now()
-          : DateTime.now(),
+      createdAt: time,
     );
   }
 
@@ -55,7 +57,7 @@ class FamilyCheckin {
     return switch (status) {
       'SAFE' => 'Saya Aman',
       'EVACUATING' => 'Sedang Mengungsi',
-      'NEED_HELP' => 'Butuh Bantuan Ringan',
+      'NEED_HELP' => 'Butuh Bantuan',
       _ => 'Status Tidak Diketahui',
     };
   }

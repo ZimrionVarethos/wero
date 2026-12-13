@@ -1,0 +1,225 @@
+{
+  "checkedAt": "2026-12-13T05:04:46.421Z",
+  "preferencePersists": true,
+  "themeAppliedBeforeHydration": true,
+  "followsDeviceUntilExplicitChoice": true,
+  "crossTabSynchronization": true,
+  "storageDeniedToggleWorks": true,
+  "manualChoiceSurvivesSystemChange": true,
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 640,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3,
+      "path": "/"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/belajar"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/belajar/gunung-api"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/pantauan"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "light",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/demo"
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 640,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 3,
+      "path": "/"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/belajar"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/belajar/gunung-api"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/pantauan"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "theme": "dark",
+      "visibleIcons": 1,
+      "toggleOutside": false,
+      "navTextOverflow": false,
+      "scenery": 2,
+      "path": "/demo"
+    }
+  ],
+  "minimumMeasuredTextContrast": 4.764520086095488,
+  "badContrast": [],
+  "badResponsive": [],
+  "uncaughtErrors": [],
+  "productionApiBlocked": true,
+  "passed": true
+}

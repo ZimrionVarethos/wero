@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MagmaMonitor from "@/components/MagmaMonitor";
 import PublicNav from "@/components/landing/PublicNav";
+import ScenicBackground from "@/components/landing/ScenicBackground";
 
 export const metadata: Metadata = {
   title: "Kabar Merapi & Gunung Api · Wero",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 export default function PantauanPage() {
   return (
-    <div className="min-h-screen bg-canvas text-navy flex flex-col">
+    <div className="public-scenic-page min-h-screen bg-canvas text-navy flex flex-col">
+      <ScenicBackground compact />
       <PublicNav active="kabar" variant="light" />
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pb-16 pt-2 sm:px-10">
         <div className="mb-6 overflow-hidden rounded-[20px] border-[1.5px] border-navy bg-navy-deep text-white shadow-[0_3px_0_#10263D]">

@@ -1,0 +1,15 @@
+.scenic-background { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; user-select: none; background-image: radial-gradient(var(--line) .7px, transparent .7px); background-size: 24px 24px; }
+.scenic-landscape { position: absolute; width: 100%; height: clamp(360px, 36vw, 620px); min-width: 1000px; left: 50%; transform: translateX(-50%); shape-rendering: crispEdges; opacity: .82; mask-image: linear-gradient(180deg, transparent, black 13%, black 74%, transparent); }
+.scenic-landscape-top { top: -28px; }
+.scenic-landscape-middle { top: 43%; opacity: .55; transform: translateX(-50%) scaleX(-1); }
+.scenic-landscape-bottom { bottom: -30px; }
+.scenic-background-compact .scenic-landscape-top { top: 70px; opacity: .45; }
+.scenic-background-compact .scenic-landscape-bottom { opacity: .5; }
+.scenic-night { opacity: 0; }
+:root[data-theme="dark"] .scenic-night { opacity: .75; }
+:root[data-theme="dark"] .scenic-day { opacity: 0; }
+:root[data-theme="dark"] .scenic-landscape { opacity: .72; }
+.scenic-hero-edge { position: absolute; width: 100%; height: clamp(54px, 7vw, 104px); bottom: -1px; left: 0; z-index: 0; pointer-events: none; shape-rendering: crispEdges; }
+.fajar-scenic-main { position: relative; isolation: isolate; }
+.fajar-scenic-main > section { position: relative; z-index: 1; }
+@media(max-width:639px) { .scenic-landscape { left: 35%; opacity: .52; min-width: 900px; } .scenic-landscape-middle { left: 65%; } .scenic-background { background-size: 28px 28px; } }

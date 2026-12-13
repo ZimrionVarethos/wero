@@ -1,6 +1,6 @@
 .wero-site {
   background: var(--canvas);
-  color: var(--navy);
+  color: var(--ink);
   overflow-x: clip;
 }
 
@@ -39,10 +39,12 @@
 }
 
 .fajar-hero-body {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding: clamp(24px, 5vh, 56px) clamp(16px, 4vw, 32px) clamp(40px, 8vh, 84px);
+  padding: clamp(24px, 5vh, 56px) clamp(16px, 4vw, 32px) clamp(64px, 9vh, 112px);
   flex: 1;
   display: flex;
   align-items: center;
@@ -87,7 +89,7 @@
 }
 
 .wero-mulai-btn:hover .wero-mulai-pill {
-  background: #0c1f33;
+  background: var(--primary-hover);
 }
 
 .wero-mulai-btn:active {
@@ -107,8 +109,8 @@
   min-height: 48px;
   padding: 12px 46px;
   border-radius: 999px;
-  background: var(--navy);
-  color: var(--on-hero);
+  background: var(--primary);
+  color: var(--on-primary);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.1;
@@ -124,6 +126,7 @@
   border-radius: 999px;
   background: var(--peach);
   border: 1.5px solid var(--navy);
+  color: var(--orange);
 }
 
 @media (max-width: 767px) {
@@ -141,7 +144,7 @@
   .fajar-hero-body {
     align-items: flex-end;
     padding-top: 48px;
-    padding-bottom: 36px;
+    padding-bottom: 72px;
   }
 
   .fajar-hero-title {
@@ -190,7 +193,7 @@
 /* Card yang bisa dibuka / interaktif */
 .fajar-card-interactive {
   background: var(--surface);
-  border: 1px solid var(--navy);
+  border: 1px solid var(--outline);
   border-radius: 20px;
   padding: 18px;
   box-shadow: 0 2px 0 rgba(16, 38, 61, 0.16);
@@ -204,7 +207,7 @@
 /* Card aktif atau berfitur */
 .fajar-card-featured {
   background: var(--surface);
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--outline);
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 3px 0 var(--navy);
@@ -242,7 +245,7 @@
   border-radius: 999px;
   background: var(--canvas);
   border: 1px solid var(--navy);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .fajar-btn-primary {
@@ -253,10 +256,10 @@
   min-height: 48px;
   padding: 12px 22px;
   border-radius: 999px;
-  background: var(--navy);
-  border: 1.5px solid var(--navy);
+  background: var(--primary);
+  border: 1.5px solid var(--primary);
   box-shadow: 0 2px 0 var(--navy-deep);
-  color: var(--on-hero);
+  color: var(--on-primary);
   font-size: 15px;
   font-weight: 650;
   text-decoration: none;
@@ -264,7 +267,7 @@
 }
 
 .fajar-btn-primary:hover {
-  background: #173554;
+  background: var(--primary-hover);
 }
 
 .fajar-btn-primary:active {
@@ -280,8 +283,8 @@
   padding: 12px 20px;
   border-radius: 999px;
   background: var(--surface);
-  border: 1px solid var(--navy);
-  color: var(--navy);
+  border: 1px solid var(--outline);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 650;
   text-decoration: none;
@@ -289,7 +292,7 @@
 }
 
 .fajar-btn-secondary:hover {
-  background: #e7eef0;
+  background: var(--peach);
 }
 
 .fajar-btn-primary:focus-visible,
@@ -313,7 +316,7 @@
   background: var(--surface);
   overflow: hidden;
   border-radius: 20px;
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--outline);
   box-shadow: 0 3px 0 var(--navy);
 }
 
@@ -358,7 +361,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--peach);
+  color: var(--on-hero-accent);
 }
 
 .journey-screen a {
@@ -366,7 +369,7 @@
   margin-top: 4px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--peach);
+  color: var(--on-hero-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -400,7 +403,7 @@
 .volcano-controls button[aria-pressed="true"] {
   background: var(--peach);
   border-color: var(--peach);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .journey-screen button:focus-visible {
@@ -422,7 +425,7 @@
 /* Pertanyaan umum (Accordion) */
 .fajar-faq details {
   background: var(--surface);
-  border: 1px solid var(--navy);
+  border: 1px solid var(--outline);
   border-radius: 20px;
   padding: 16px 18px;
   box-shadow: 0 2px 0 rgba(16, 38, 61, 0.14);
@@ -441,7 +444,7 @@
   cursor: pointer;
   font-size: 16px;
   font-weight: 650;
-  color: var(--navy);
+  color: var(--ink);
   list-style: none;
 }
 
@@ -466,3 +469,6 @@
     transition: none;
   }
 }
+.fajar-hero-media img { filter: brightness(1.02) saturate(.96); }
+:root[data-theme="dark"] .fajar-hero-media img { filter: brightness(.76) saturate(.86); }
+:root[data-theme="dark"] .fajar-hero-scrim { background: linear-gradient(100deg, #04141dcc, #04141d44 62%, #04141d1a), linear-gradient(180deg, #04141d44, transparent 40%, #04141d66); }

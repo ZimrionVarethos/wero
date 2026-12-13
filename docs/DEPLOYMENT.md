@@ -10,7 +10,7 @@ Referensi:
 - https://vercel.com/docs/environment-variables/sensitive-environment-variables
 
 ## Sebelum deployment
-1. Simpan backup database dan uji tiga migrasi 20261211 di database uji. Tinjau RLS, pengiriman ulang, dan penugasan bersamaan.
+1. Simpan backup database dan uji tiga migrasi 20261211 serta `20261213000100_family_privacy.sql` di database uji. Tinjau RLS, pengiriman ulang, dan penugasan bersamaan.
 2. Hapus/rotasi kredensial database yang pernah ditulis dalam kode lama jika masih aktif. Menghapus Git lokal tidak mencabut kredensial.
 3. Tambahkan MAGMA_APP_ID dan MAGMA_SECRET_KEY ke environment server Vercel; alias App_ID dan Secret_Key tetap didukung.
 4. Jika memiliki token sah, impor MAGMA_ACCESS_TOKEN dan MAGMA_TOKEN_EXPIRES_AT untuk menghindari login baru. Jangan mengganti kredensial panitia atau login berulang.
@@ -38,6 +38,8 @@ Untuk lingkungan yang belum dimigrasikan, jalankan dari `web/`:
 node scripts/migrate-magma.cjs
 # Default hanya validasi dalam transaksi dan rollback.
 node scripts/migrate-magma.cjs --apply
+node scripts/migrate-family.cjs
+node scripts/migrate-family.cjs --apply
 ```
 
 Script membuat snapshot definisi fungsi/policy/constraint di `.temp/migration-backups`, membuat fixture akun/kasus hanya dalam savepoint yang selalu dibatalkan, dan memvalidasi akses cache/SOS sebelum commit. Deployment yang memakai database yang sama berbagi cache token dan budget API. Uji alur lintas akun dan penugasan bersamaan tetap diperlukan secara terpisah.

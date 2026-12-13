@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-13T04:38:02.276Z",
+  "build": "b0fab74334b5",
+  "gate": {
+    "hash": "#/login",
+    "selected": "Kerabat",
+    "logicalWidth": 390
+  },
+  "firstFrame": true,
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "flutterTestsPassed": 47,
+  "webTestsPassed": 27,
+  "databaseChecksPassed": 10,
+  "databaseFixturesPersisted": 0,
+  "privateRequestsBeforeLogin": 0,
+  "externalSharingMockedInTests": true,
+  "messagesSentByTests": 0,
+  "physicalWhatsAppTested": false,
+  "apkSha256": "c1b2872efc21ae24b1bf518af2f4a8d09a4f9e49b4f1f6f195a00db2e1e782ef",
+  "uncaughtErrors": [],
+  "passed": true
+}

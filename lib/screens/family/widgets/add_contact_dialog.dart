@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/family_providers.dart';
+import '../../../core/errors/app_exceptions.dart';
 import '../../../core/providers/supabase_providers.dart';
 import '../../../models/emergency_contact.dart';
+import '../../../utils/family_sharing.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
@@ -74,7 +76,8 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
     try {
       final service = ref.read(familyServiceProvider);
       final user = ref.read(currentUserProvider);
-      final userId = user?.id ?? 'guest_user';
+      if (user == null) throw const AppAuthException();
+      final userId = user.id;
 
       if (_isEditing) {
         final updated = widget.contactToEdit!.copyWith(
@@ -100,7 +103,11 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Gagal menyimpan: $e'),
+            content: Text(
+              e is AppException
+                  ? e.message
+                  : 'Kontak belum terkonfirmasi tersimpan.',
+            ),
             backgroundColor: AppColors.chartRed,
           ),
         );
@@ -154,8 +161,11 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
                   decoration: const InputDecoration(
                     labelText: 'Nama Lengkap / Panggilan *',
                   ),
+                  maxLength: 100,
                   validator: (v) =>
-                      v == null || v.trim().isEmpty ? 'Nama wajib diisi' : null,
+                      v == null || v.trim().isEmpty || v.trim().length > 100
+                      ? 'Isi nama maksimal 100 karakter'
+                      : null,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 TextFormField(
@@ -165,8 +175,9 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
                     hintText: 'Contoh: 081234567890',
                   ),
                   keyboardType: TextInputType.phone,
-                  validator: (v) => v == null || v.trim().length < 8
-                      ? 'Nomor telepon tidak valid'
+                  maxLength: 30,
+                  validator: (v) => normalizeFamilyPhone(v ?? '') == null
+                      ? 'Gunakan nomor valid, misalnya 0812… atau +62…'
                       : null,
                 ),
                 const SizedBox(height: AppSpacing.sm),
@@ -188,11 +199,11 @@ class _AddContactDialogState extends ConsumerState<AddContactDialog> {
                   contentPadding: EdgeInsets.zero,
                   value: _isTrusted,
                   title: const Text(
-                    'Kerabat Siaga Utama (SOS)',
+                    'Kontak prioritas',
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                   subtitle: const Text(
-                    'Menerima notifikasi darurat saat Anda mengaktifkan SOS privat.',
+                    'Ditampilkan lebih dulu saat memilih penerima. Tidak memberi akses otomatis ke data Anda.',
                     style: TextStyle(fontSize: 11),
                   ),
                   onChanged: (v) => setState(() => _isTrusted = v ?? false),

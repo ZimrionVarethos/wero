@@ -1,86 +1,31 @@
 import 'package:flutter/material.dart';
 
-import '../../../theme/app_colors.dart';
-import '../../../theme/app_spacing.dart';
-
 class CheckinStatusSelector extends StatelessWidget {
   const CheckinStatusSelector({
     super.key,
     required this.selectedStatus,
-    required this.onChanged,
+    this.onChanged,
   });
-
   final String selectedStatus;
-  final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        _buildOption(
-          'SAFE',
-          'Saya Aman',
-          Icons.check_circle_rounded,
-          AppColors.chartGreen,
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final option in const [
+        ('SAFE', 'Saya Aman', Icons.check_circle_outline),
+        ('EVACUATING', 'Mengungsi', Icons.directions_walk),
+        ('NEED_HELP', 'Butuh Bantuan', Icons.help_outline),
+      ])
+        ChoiceChip(
+          showCheckmark: false,
+          selected: selectedStatus == option.$1,
+          avatar: Icon(option.$3, size: 17),
+          label: Text(option.$2),
+          onSelected: onChanged == null ? null : (_) => onChanged!(option.$1),
         ),
-
-        const SizedBox(width: AppSpacing.xs),
-        _buildOption(
-          'EVACUATING',
-          'Mengungsi',
-          Icons.directions_run_rounded,
-          AppColors.chartBlue,
-        ),
-        const SizedBox(width: AppSpacing.xs),
-        _buildOption(
-          'NEED_HELP',
-          'Butuh Bantuan',
-          Icons.warning_rounded,
-          AppColors.accentOrange,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildOption(String value, String label, IconData icon, Color color) {
-    final isSelected = selectedStatus == value;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => onChanged(value),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? color.withValues(alpha: 0.15)
-                : AppColors.canvasBlue,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(
-              color: isSelected ? color : AppColors.border,
-              width: isSelected ? 2 : 1,
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                color: isSelected ? color : AppColors.textSecondary,
-                size: 24,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected ? color : AppColors.textPrimary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+    ],
+  );
 }
